@@ -1,0 +1,421 @@
+{
+  "scenario": "the-collapse-1990",
+  "note": "Real events that change the map state or the player's situation. Events marked anchor describe the start date and have no effects. Dates come from the project event register and are marked in 'source_status' as either package-sourced (a URL is given) or not yet independently sourced.",
+  "events": [
+    {
+      "id": "evt_1990_03_11_lithuania_declaration",
+      "date": "1990-03-11",
+      "anchor": true,
+      "scope": "region",
+      "category": "Political",
+      "headline": "Lithuania declares the restoration of its independence",
+      "body": "The Supreme Council of Lithuania adopts the Act of the Re-Establishment of the State of Lithuania. Moscow does not recognise the declaration and continues to treat Lithuania as a Soviet republic, so who actually administers the territory is contested.",
+      "affects": [
+        "lithuania_1990",
+        "ussr_1990"
+      ],
+      "related": [],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_03_11_chile_aylwin",
+      "date": "1990-03-11",
+      "anchor": true,
+      "scope": "country",
+      "category": "Political",
+      "headline": "Patricio Aylwin takes office as president of Chile",
+      "body": "Chile returns to elected civilian government after more than 16 years of military rule. Augusto Pinochet leaves the presidency but stays on as commander-in-chief of the army.",
+      "affects": [
+        "chile_1990"
+      ],
+      "related": [],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_03_15_gorbachev_president",
+      "date": "1990-03-15",
+      "scope": "region",
+      "category": "Political",
+      "headline": "Gorbachev is elected President of the Soviet Union",
+      "body": "The Congress of People's Deputies elects Mikhail Gorbachev to the newly created post of executive president of the USSR.",
+      "affects": [
+        "ussr_1990"
+      ],
+      "related": [
+        "lithuania_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_03_18_east_german_election",
+      "date": "1990-03-18",
+      "scope": "region",
+      "category": "Political",
+      "headline": "East Germany holds its first free parliamentary election",
+      "body": "A CDU-led alliance that favours rapid unification with West Germany wins. The result opens the way to negotiations on unification.",
+      "affects": [
+        "east_germany_1990"
+      ],
+      "related": [
+        "west_germany_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_03_21_namibia_independence",
+      "date": "1990-03-21",
+      "scope": "region",
+      "category": "Political",
+      "headline": "Namibia becomes independent",
+      "body": "After a UN-supervised transition, Namibia gains independence from South African administration. South Africa keeps the Walvis Bay enclave for now.",
+      "affects": [
+        "namibia_1990",
+        "south_africa_1990"
+      ],
+      "related": [],
+      "effects": [
+        {
+          "op": "set",
+          "entity": "namibia_1990",
+          "fields": {
+            "sovereignty": "sovereign",
+            "administration": "self_administered",
+            "parent_id": null
+          }
+        },
+        {
+          "op": "note",
+          "entity": "namibia_1990",
+          "tag": "independence",
+          "text": "Independent since 21 March 1990."
+        },
+        {
+          "op": "note",
+          "entity": "south_africa_1990",
+          "tag": "walvis_bay",
+          "text": "Keeps the Walvis Bay enclave until 1 March 1994."
+        }
+      ],
+      "confidence": "firm",
+      "source_status": "package-sourced",
+      "sources": [
+        "https://namibia.un.org/en/175155-uns-role-namibian-independence"
+      ]
+    },
+    {
+      "id": "evt_1990_03_30_estonia_transition",
+      "date": "1990-03-30",
+      "scope": "region",
+      "category": "Political",
+      "headline": "Estonia begins a transition to restored independence",
+      "body": "Estonia's Supreme Council declares Soviet rule illegal and starts a transition to independence. Estonia stays a Soviet republic on the map; there is no separate overlay for it in this scenario.",
+      "affects": [
+        "ussr_1990"
+      ],
+      "related": [
+        "lithuania_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "package-sourced",
+      "sources": [
+        "https://riga.mfa.ee/timeline-of-estonian-latvian-relations/"
+      ]
+    },
+    {
+      "id": "evt_1990_04_25_nicaragua_chamorro",
+      "date": "1990-04-25",
+      "scope": "country",
+      "category": "Political",
+      "headline": "Violeta Chamorro takes office as president of Nicaragua",
+      "body": "The Sandinista government hands over power after losing the February 1990 election.",
+      "affects": [
+        "nicaragua_1990"
+      ],
+      "related": [],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_05_04_latvia_declaration",
+      "date": "1990-05-04",
+      "scope": "region",
+      "category": "Political",
+      "headline": "Latvia declares the restoration of independence",
+      "body": "Latvia's Supreme Council declares the restoration of independence, subject to a transition period. Latvia stays a Soviet republic on the map.",
+      "affects": [
+        "ussr_1990"
+      ],
+      "related": [
+        "lithuania_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "package-sourced",
+      "sources": [
+        "https://riga.mfa.ee/timeline-of-estonian-latvian-relations/"
+      ]
+    },
+    {
+      "id": "evt_1990_05_22_yemen_unification",
+      "date": "1990-05-22",
+      "scope": "region",
+      "category": "Political",
+      "headline": "North and South Yemen unify as the Republic of Yemen",
+      "body": "The two states merge into one republic with its capital at Sana'a.",
+      "affects": [
+        "north_yemen_1990",
+        "south_yemen_1990"
+      ],
+      "related": [
+        "saudi_arabia_1990"
+      ],
+      "effects": [
+        {
+          "op": "merge",
+          "from": [
+            "north_yemen_1990",
+            "south_yemen_1990"
+          ],
+          "into": {
+            "id": "yemen_1990",
+            "common_name": "Yemen",
+            "official_name": "Republic of Yemen",
+            "historical_name": "Republic of Yemen",
+            "capital_id": "capital:sana_a:north_yemen_1990:122",
+            "sovereignty": "sovereign",
+            "administration": "self_administered",
+            "autonomy": "none",
+            "disputed": false,
+            "label_from": "north_yemen_1990",
+            "briefing": "North and South Yemen unified on 22 May 1990 as the Republic of Yemen, with its capital at Sana'a."
+          }
+        }
+      ],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_07_01_german_monetary_union",
+      "date": "1990-07-01",
+      "scope": "region",
+      "category": "Economic",
+      "headline": "East and West Germany form a monetary, economic and social union",
+      "body": "The West German mark becomes the currency of East Germany.",
+      "affects": [
+        "east_germany_1990",
+        "west_germany_1990"
+      ],
+      "related": [],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_08_02_iraq_invades_kuwait",
+      "date": "1990-08-02",
+      "scope": "world",
+      "category": "Military",
+      "headline": "Iraq invades and occupies Kuwait",
+      "body": "Iraqi forces occupy Kuwait. The UN Security Council demands an immediate withdrawal. Kuwait remains a sovereign state in law, but its territory is now under foreign administration.",
+      "affects": [
+        "kuwait_1990",
+        "iraq_1990"
+      ],
+      "related": [
+        "saudi_arabia_1990"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "entity": "kuwait_1990",
+          "fields": {
+            "administration": "foreign_administered"
+          }
+        },
+        {
+          "op": "note",
+          "entity": "kuwait_1990",
+          "tag": "occupation",
+          "text": "Occupied by Iraq since 2 August 1990."
+        },
+        {
+          "op": "note",
+          "entity": "iraq_1990",
+          "tag": "kuwait",
+          "text": "Occupying Kuwait since 2 August 1990."
+        }
+      ],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_09_12_two_plus_four",
+      "date": "1990-09-12",
+      "scope": "region",
+      "category": "International",
+      "headline": "The Two Plus Four Treaty is signed in Moscow",
+      "body": "The two German states and the four wartime Allies (United States, Soviet Union, United Kingdom, France) sign the treaty that settles the external aspects of German unification and ends Allied rights in Germany.",
+      "affects": [
+        "east_germany_1990",
+        "west_germany_1990",
+        "ussr_1990"
+      ],
+      "related": [
+        "france_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1990_10_03_german_reunification",
+      "date": "1990-10-03",
+      "scope": "world",
+      "category": "Political",
+      "headline": "Germany is reunified",
+      "body": "East Germany joins the Federal Republic and ceases to exist. The division of Germany that began in 1949 ends. If you were playing East Germany, you now govern the united Germany.",
+      "affects": [
+        "east_germany_1990",
+        "west_germany_1990"
+      ],
+      "related": [],
+      "effects": [
+        {
+          "op": "merge",
+          "from": [
+            "west_germany_1990",
+            "east_germany_1990"
+          ],
+          "into": {
+            "id": "germany_1990",
+            "common_name": "Germany",
+            "official_name": "Federal Republic of Germany",
+            "historical_name": "Germany (reunified)",
+            "capital_id": "capital:east_berlin:east_germany_1990:44",
+            "capital_name": "Berlin",
+            "sovereignty": "sovereign",
+            "administration": "self_administered",
+            "autonomy": "none",
+            "disputed": false,
+            "label_from": "west_germany_1990",
+            "briefing": "East Germany acceded to the Federal Republic on 3 October 1990, ending the division of Germany. Berlin is the capital of the united country."
+          }
+        },
+        {
+          "op": "org_leave",
+          "org": "comecon",
+          "entities": [
+            "east_germany_1990"
+          ]
+        }
+      ],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1991_01_17_gulf_war_air_campaign",
+      "date": "1991-01-17",
+      "scope": "world",
+      "category": "Military",
+      "headline": "A coalition air campaign against Iraq begins",
+      "body": "A US-led coalition acting under a UN mandate begins air operations to force Iraq out of Kuwait.",
+      "affects": [
+        "iraq_1990",
+        "kuwait_1990"
+      ],
+      "related": [
+        "saudi_arabia_1990"
+      ],
+      "effects": [],
+      "confidence": "firm",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1991_02_26_kuwait_liberated",
+      "date": "1991-02-26",
+      "scope": "world",
+      "category": "Military",
+      "headline": "Kuwait is liberated",
+      "body": "Coalition forces retake Kuwait City and Iraq announces its withdrawal. A ceasefire follows on 28 February. Exact dates of the final days should be double-checked.",
+      "affects": [
+        "kuwait_1990",
+        "iraq_1990"
+      ],
+      "related": [],
+      "effects": [
+        {
+          "op": "set",
+          "entity": "kuwait_1990",
+          "fields": {
+            "administration": "self_administered"
+          }
+        },
+        {
+          "op": "clear_note",
+          "entity": "kuwait_1990",
+          "tag": "occupation"
+        },
+        {
+          "op": "clear_note",
+          "entity": "iraq_1990",
+          "tag": "kuwait"
+        }
+      ],
+      "confidence": "check",
+      "source_status": "not yet independently sourced",
+      "sources": []
+    },
+    {
+      "id": "evt_1994_03_01_walvis_bay_transfer",
+      "date": "1994-03-01",
+      "scope": "region",
+      "category": "Political",
+      "headline": "Walvis Bay passes from South Africa to Namibia",
+      "body": "The treaty transferring Walvis Bay and 13 offshore islands takes effect.",
+      "affects": [
+        "namibia_1990",
+        "south_africa_1990"
+      ],
+      "related": [],
+      "effects": [
+        {
+          "op": "clear_note",
+          "entity": "south_africa_1990",
+          "tag": "walvis_bay"
+        },
+        {
+          "op": "note",
+          "entity": "namibia_1990",
+          "tag": "walvis_bay",
+          "text": "Gained the Walvis Bay enclave on 1 March 1994."
+        }
+      ],
+      "confidence": "firm",
+      "source_status": "package-sourced",
+      "sources": [
+        "https://data.geodata.state.gov/guidance/DoS_Bulletin_14-Walvis-Bay-1994.pdf"
+      ]
+    }
+  ]
+}

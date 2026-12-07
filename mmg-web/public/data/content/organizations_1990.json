@@ -1,0 +1,82 @@
+{
+ "note": "Memberships as of 11 March 1990. Sources for later changes are in the event register.",
+ "organizations": [
+  {
+   "id": "nato",
+   "name": "North Atlantic Treaty Organization",
+   "short": "NATO",
+   "kind": "alliance",
+   "members": [
+    "united_states_1990",
+    "canada_1990",
+    "united_kingdom_1990",
+    "france_1990",
+    "west_germany_1990",
+    "italy_1990",
+    "spain_1990",
+    "portugal_1990",
+    "netherlands_1990",
+    "belgium_1990",
+    "luxembourg_1990",
+    "denmark_1990",
+    "norway_1990",
+    "iceland_1990",
+    "greece_1990",
+    "turkey_1990"
+   ]
+  },
+  {
+   "id": "eu",
+   "name": "European Communities",
+   "short": "EC",
+   "kind": "union",
+   "members": [
+    "belgium_1990",
+    "france_1990",
+    "west_germany_1990",
+    "italy_1990",
+    "luxembourg_1990",
+    "netherlands_1990",
+    "denmark_1990",
+    "ireland_1990",
+    "united_kingdom_1990",
+    "greece_1990",
+    "spain_1990",
+    "portugal_1990"
+   ]
+  },
+  {
+   "id": "warsaw_pact",
+   "name": "Warsaw Pact",
+   "short": "Warsaw Pact",
+   "kind": "alliance",
+   "members": [
+    "ussr_1990",
+    "poland_1990",
+    "east_germany_1990",
+    "czechoslovakia_1990",
+    "hungary_1990",
+    "romania_1990",
+    "bulgaria_1990"
+   ]
+  },
+  {
+   "id": "comecon",
+   "name": "Council for Mutual Economic Assistance (Comecon)",
+   "short": "Comecon",
+   "kind": "economic",
+   "members": [
+    "ussr_1990",
+    "bulgaria_1990",
+    "czechoslovakia_1990",
+    "cuba_1990",
+    "east_germany_1990",
+    "hungary_1990",
+    "mongolia_1990",
+    "poland_1990",
+    "romania_1990",
+    "vietnam_1990"
+   ]
+  }
+ ]
+}

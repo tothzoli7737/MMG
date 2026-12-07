@@ -1,0 +1,4326 @@
+{
+  "scenario_date": "1990-03-11",
+  "entities": [
+    {
+      "id": "afghanistan_1990",
+      "common_name": "Afghanistan",
+      "historical_name": "Afghanistan",
+      "official_name": "Afghanistan",
+      "aliases": [],
+      "capital_id": "capital:kabul:afghanistan_1990:129",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:700:1919-05-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "albania_1990",
+      "common_name": "Albania",
+      "historical_name": "Albania",
+      "official_name": "Albania",
+      "aliases": [],
+      "capital_id": "capital:tirane:albania_1990:51",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:339:1920-02-11"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "algeria_1990",
+      "common_name": "Algeria",
+      "historical_name": "Algeria",
+      "official_name": "Algeria",
+      "aliases": [],
+      "capital_id": "capital:algiers:algeria_1990:109",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:615:1962-07-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "andorra_1990",
+      "common_name": "Andorra",
+      "historical_name": "Andorra",
+      "official_name": "Andorra",
+      "aliases": [],
+      "capital_id": "capital:andorra_la_vella:andorra_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:AND"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "angola_1990",
+      "common_name": "Angola",
+      "historical_name": "Angola",
+      "official_name": "Angola",
+      "aliases": [],
+      "capital_id": "capital:luanda:angola_1990:94",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:540:1975-11-11"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_1990",
+      "common_name": "Antigua and Barbuda",
+      "historical_name": "Antigua and Barbuda",
+      "official_name": "Antigua and Barbuda",
+      "aliases": [
+        "Antigua & Barbuda"
+      ],
+      "capital_id": "capital:st_john_s:antigua_and_barbuda_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:ATG"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "argentina_1990",
+      "common_name": "Argentina",
+      "historical_name": "Argentina",
+      "official_name": "Argentina",
+      "aliases": [],
+      "capital_id": "capital:buenos_aires:argentina_1990:32",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:160:1902-11-20"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "australia_1990",
+      "common_name": "Australia",
+      "historical_name": "Australia",
+      "official_name": "Australia",
+      "aliases": [],
+      "capital_id": "capital:canberra:australia_1990:153",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:900:1927-05-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: source geometry for Australia was repaired with polygonal make_valid output because the supplied CShapes feature was invalid."
+      ]
+    },
+    {
+      "id": "austria_1990",
+      "common_name": "Austria",
+      "historical_name": "Austria",
+      "official_name": "Austria",
+      "aliases": [],
+      "capital_id": "capital:vienna:austria_1990:46",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:305:1919-09-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bahamas_1990",
+      "common_name": "Bahamas",
+      "historical_name": "Bahamas",
+      "official_name": "Bahamas",
+      "aliases": [],
+      "capital_id": "capital:nassau:bahamas_1990:4",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:31:1973-07-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bahrain_1990",
+      "common_name": "Bahrain",
+      "historical_name": "Bahrain",
+      "official_name": "Bahrain",
+      "aliases": [],
+      "capital_id": "capital:manama:bahrain_1990:125",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:692:1971-08-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bangladesh_1990",
+      "common_name": "Bangladesh",
+      "historical_name": "Bangladesh",
+      "official_name": "Bangladesh",
+      "aliases": [],
+      "capital_id": "capital:dhaka:bangladesh_1990:139",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:771:1971-12-16"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "barbados_1990",
+      "common_name": "Barbados",
+      "historical_name": "Barbados",
+      "official_name": "Barbados",
+      "aliases": [],
+      "capital_id": "capital:bridgetown:barbados_1990:10",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:53:1966-11-30"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "belgium_1990",
+      "common_name": "Belgium",
+      "historical_name": "Belgium",
+      "official_name": "Belgium",
+      "aliases": [],
+      "capital_id": "capital:brussels:belgium_1990:37",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:211:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "belize_1990",
+      "common_name": "Belize",
+      "historical_name": "Belize",
+      "official_name": "Belize",
+      "aliases": [],
+      "capital_id": "capital:belmopan:belize_1990:14",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:80:1981-09-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "benin_1990",
+      "common_name": "Benin",
+      "historical_name": "Benin",
+      "official_name": "Benin",
+      "aliases": [],
+      "capital_id": "capital:porto_novo:benin_1990:69",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:434:1960-08-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bhutan_1990",
+      "common_name": "Bhutan",
+      "historical_name": "Bhutan",
+      "official_name": "Bhutan",
+      "aliases": [],
+      "capital_id": "capital:thimphu:bhutan_1990:137",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:760:1949-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bolivia_1990",
+      "common_name": "Bolivia",
+      "historical_name": "Bolivia",
+      "official_name": "Bolivia",
+      "aliases": [],
+      "capital_id": "capital:la_paz:bolivia_1990:29",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:145:1938-07-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "botswana_1990",
+      "common_name": "Botswana",
+      "historical_name": "Botswana",
+      "official_name": "Botswana",
+      "aliases": [],
+      "capital_id": "capital:gaborone:botswana_1990:102",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:571:1966-09-30"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "brazil_1990",
+      "common_name": "Brazil",
+      "historical_name": "Brazil",
+      "official_name": "Brazil",
+      "aliases": [],
+      "capital_id": "capital:brasilia:brazil_1990:28",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:140:1960-04-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "brunei_1990",
+      "common_name": "Brunei",
+      "historical_name": "Brunei",
+      "official_name": "Brunei",
+      "aliases": [],
+      "capital_id": "capital:bandar_seri_begawan:brunei_1990:150",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:835:1984-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "bulgaria_1990",
+      "common_name": "Bulgaria",
+      "historical_name": "Bulgaria",
+      "official_name": "Bulgaria",
+      "aliases": [],
+      "capital_id": "capital:sofia:bulgaria_1990:55",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:355:1940-09-07"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "burkina_faso_1990",
+      "common_name": "Burkina Faso",
+      "historical_name": "Burkina Faso (Upper Volta)",
+      "official_name": "Burkina Faso (Upper Volta)",
+      "aliases": [],
+      "capital_id": "capital:ouagadougou:burkina_faso_1990:74",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:439:1960-08-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "burma_1990",
+      "common_name": "Burma",
+      "historical_name": "Myanmar (Burma)",
+      "official_name": "Myanmar (Burma)",
+      "aliases": [
+        "Myanmar"
+      ],
+      "capital_id": "capital:rangoon:burma_1990:140",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:775:1948-01-04"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "burundi_1990",
+      "common_name": "Burundi",
+      "historical_name": "Burundi",
+      "official_name": "Burundi",
+      "aliases": [],
+      "capital_id": "capital:bujumbura:burundi_1990:89",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:516:1962-07-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cambodia_1990",
+      "common_name": "Cambodia",
+      "historical_name": "Cambodia (Kampuchea)",
+      "official_name": "Cambodia (Kampuchea)",
+      "aliases": [],
+      "capital_id": "capital:phnom_penh:cambodia_1990:145",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:811:1953-11-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cameroon_1990",
+      "common_name": "Cameroon",
+      "historical_name": "Cameroon",
+      "official_name": "Cameroon",
+      "aliases": [],
+      "capital_id": "capital:yaounde:cameroon_1990:79",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:471:1961-10-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "canada_1990",
+      "common_name": "Canada",
+      "historical_name": "Canada",
+      "official_name": "Canada",
+      "aliases": [],
+      "capital_id": "capital:ottawa:canada_1990:3",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:20:1948-07-22"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cape_verde_1990",
+      "common_name": "Cape Verde",
+      "historical_name": "Cape Verde",
+      "official_name": "Cape Verde",
+      "aliases": [],
+      "capital_id": "capital:praia:cape_verde_1990:63",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:402:1975-07-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "central_african_republic_1990",
+      "common_name": "Central African Republic",
+      "historical_name": "Central African Republic",
+      "official_name": "Central African Republic",
+      "aliases": [],
+      "capital_id": "capital:bangui:central_african_republic_1990:82",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:482:1960-08-13"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "chad_1990",
+      "common_name": "Chad",
+      "historical_name": "Chad",
+      "official_name": "Chad",
+      "aliases": [],
+      "capital_id": "capital:n_djamena:chad_1990:83",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:483:1960-08-11"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "chile_1990",
+      "common_name": "Chile",
+      "historical_name": "Chile",
+      "official_name": "Chile",
+      "aliases": [],
+      "capital_id": "capital:santiago:chile_1990:31",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:155:1902-11-20"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "china_1990",
+      "common_name": "China",
+      "historical_name": "China",
+      "official_name": "China",
+      "aliases": [],
+      "capital_id": "capital:beijing:china_1990:130",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:710:1950-10-02"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "colombia_1990",
+      "common_name": "Colombia",
+      "historical_name": "Colombia",
+      "official_name": "Colombia",
+      "aliases": [],
+      "capital_id": "capital:bogota:colombia_1990:21",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:100:1922-03-24"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "comoros_1990",
+      "common_name": "Comoros",
+      "historical_name": "Comoros",
+      "official_name": "Comoros",
+      "aliases": [],
+      "capital_id": "capital:moroni:comoros_1990:105",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:581:1975-07-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "republic_of_congo_1990",
+      "common_name": "Congo",
+      "historical_name": "Congo",
+      "official_name": "Congo",
+      "aliases": [
+        "Congo-Brazzaville",
+        "Republic of the Congo"
+      ],
+      "capital_id": "capital:brazzaville:republic_of_congo_1990:84",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:484:1960-08-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "costa_rica_1990",
+      "common_name": "Costa Rica",
+      "historical_name": "Costa Rica",
+      "official_name": "Costa Rica",
+      "aliases": [],
+      "capital_id": "capital:san_jose:costa_rica_1990:19",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:94:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cuba_1990",
+      "common_name": "Cuba",
+      "historical_name": "Cuba",
+      "official_name": "Cuba",
+      "aliases": [],
+      "capital_id": "capital:havana:cuba_1990:5",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:40:1902-05-20"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cyprus_1990",
+      "common_name": "Cyprus",
+      "historical_name": "Cyprus",
+      "official_name": "Cyprus",
+      "aliases": [],
+      "capital_id": "capital:nicosia:cyprus_1990:54",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:352:1960-08-16"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "czechoslovakia_1990",
+      "common_name": "Czechoslovakia",
+      "historical_name": "Czechoslovakia",
+      "official_name": "Czechoslovakia",
+      "aliases": [],
+      "capital_id": "capital:prague:czechoslovakia_1990:48",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:315:1947-02-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "cote_divoire_1990",
+      "common_name": "Côte d'Ivoire",
+      "historical_name": "Cote D'Ivoire",
+      "official_name": "Cote D'Ivoire",
+      "aliases": [
+        "Cote d'Ivoire",
+        "Ivory Coast"
+      ],
+      "capital_id": "capital:yamoussoukro:cote_divoire_1990:72",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:437:1983-03-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "denmark_1990",
+      "common_name": "Denmark",
+      "historical_name": "Denmark",
+      "official_name": "Denmark",
+      "aliases": [],
+      "capital_id": "capital:copenhagen:denmark_1990:61",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:390:1920-02-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "djibouti_1990",
+      "common_name": "Djibouti",
+      "historical_name": "Djibouti",
+      "official_name": "Djibouti",
+      "aliases": [],
+      "capital_id": "capital:djibouti:djibouti_1990:92",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:522:1977-06-27"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "dominica_1990",
+      "common_name": "Dominica",
+      "historical_name": "Dominica",
+      "official_name": "Dominica",
+      "aliases": [],
+      "capital_id": "capital:roseau:dominica_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:DMA"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "dominican_republic_1990",
+      "common_name": "Dominican Republic",
+      "historical_name": "Dominican Republic",
+      "official_name": "Dominican Republic",
+      "aliases": [],
+      "capital_id": "capital:santo_domingo:dominican_republic_1990:7",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:42:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "east_germany_1990",
+      "common_name": "East Germany",
+      "historical_name": "German Democratic Republic",
+      "official_name": "German Democratic Republic",
+      "aliases": [
+        "GDR",
+        "German Democratic Republic"
+      ],
+      "capital_id": "capital:east_berlin:east_germany_1990:44",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The German Democratic Republic remained a sovereign state. The Berlin Wall had opened in November 1989, but reunification had not yet occurred.",
+      "geometry_ids": [
+        "geom:cshapes:265:1949-10-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "ecuador_1990",
+      "common_name": "Ecuador",
+      "historical_name": "Ecuador",
+      "official_name": "Ecuador",
+      "aliases": [],
+      "capital_id": "capital:quito:ecuador_1990:26",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:130:1942-01-29"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "egypt_1990",
+      "common_name": "Egypt",
+      "historical_name": "Egypt",
+      "official_name": "Egypt",
+      "aliases": [],
+      "capital_id": "capital:cairo:egypt_1990:116",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:651:1979-05-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "el_salvador_1990",
+      "common_name": "El Salvador",
+      "historical_name": "El Salvador",
+      "official_name": "El Salvador",
+      "aliases": [],
+      "capital_id": "capital:san_salvador:el_salvador_1990:17",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:92:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "equatorial_guinea_1990",
+      "common_name": "Equatorial Guinea",
+      "historical_name": "Equatorial Guinea",
+      "official_name": "Equatorial Guinea",
+      "aliases": [],
+      "capital_id": "capital:malabo:equatorial_guinea_1990:65",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:411:1968-10-12"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "ethiopia_1990",
+      "common_name": "Ethiopia",
+      "historical_name": "Ethiopia",
+      "official_name": "Ethiopia",
+      "aliases": [],
+      "capital_id": "capital:addis_ababa:ethiopia_1990:93",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:530:1952-09-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "federated_states_of_micronesia_1990",
+      "common_name": "Federated States of Micronesia",
+      "historical_name": "Federated States of Micronesia",
+      "official_name": "Federated States of Micronesia",
+      "aliases": [
+        "FSM",
+        "Micronesia"
+      ],
+      "capital_id": "capital:palikir:federated_states_of_micronesia_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:FSM"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "fiji_1990",
+      "common_name": "Fiji",
+      "historical_name": "Fiji",
+      "official_name": "Fiji",
+      "aliases": [],
+      "capital_id": "capital:suva:fiji_1990:158",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:950:1970-10-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "finland_1990",
+      "common_name": "Finland",
+      "historical_name": "Finland",
+      "official_name": "Finland",
+      "aliases": [],
+      "capital_id": "capital:helsinki:finland_1990:58",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:375:1940-03-12"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "gabon_1990",
+      "common_name": "Gabon",
+      "historical_name": "Gabon",
+      "official_name": "Gabon",
+      "aliases": [],
+      "capital_id": "capital:libreville:gabon_1990:81",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:481:1960-08-17"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "gambia_1990",
+      "common_name": "Gambia",
+      "historical_name": "Gambia",
+      "official_name": "Gambia",
+      "aliases": [],
+      "capital_id": "capital:banjul:gambia_1990:66",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:420:1965-02-18"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "ghana_1990",
+      "common_name": "Ghana",
+      "historical_name": "Ghana",
+      "official_name": "Ghana",
+      "aliases": [],
+      "capital_id": "capital:accra:ghana_1990:77",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:452:1957-03-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "greece_1990",
+      "common_name": "Greece",
+      "historical_name": "Greece",
+      "official_name": "Greece",
+      "aliases": [],
+      "capital_id": "capital:athens:greece_1990:53",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:350:1919-11-27"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "greenland_1990",
+      "common_name": "Greenland",
+      "historical_name": "Greenland",
+      "official_name": "Greenland",
+      "aliases": [],
+      "capital_id": "capital:nuuk:greenland_1990",
+      "parent_id": "denmark_1990",
+      "selectable": true,
+      "sovereignty": "dependent",
+      "administration": "self_administered",
+      "autonomy": "self_governing",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Greenland was part of the Kingdom of Denmark and had home-rule status. The displayed geometry is a modern Natural Earth approximation.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:greenland_1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth 10m administrative geometry used as a clearly labelled approximation for the 11 March 1990 scenario."
+      ]
+    },
+    {
+      "id": "grenada_1990",
+      "common_name": "Grenada",
+      "historical_name": "Grenada",
+      "official_name": "Grenada",
+      "aliases": [],
+      "capital_id": "capital:st_george_s:grenada_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:GRD"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "france_1990",
+      "common_name": "France",
+      "historical_name": "French Republic",
+      "official_name": "French Republic",
+      "aliases": [
+        "French Republic",
+        "Republic of France",
+        "Guadeloupe",
+        "French Guiana",
+        "French Guyana",
+        "French Polynesia",
+        "Martinique",
+        "New Caledonia and Dependencies",
+        "Réunion",
+        "Reunion"
+      ],
+      "capital_id": "capital:paris:france_1990:39",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "France was a sovereign republic on 11 March 1990. The CShapes features for metropolitan France and several French overseas territories are grouped under this France entity in this package; those overseas features are not separate sovereign states.",
+      "geometry_ids": [
+        "geom:cshapes:120:1946-03-19",
+        "geom:cshapes:220:1919-06-28",
+        "geom:cshapes:585:1886-01-01",
+        "geom:cshapes:65:1886-01-01",
+        "geom:cshapes:66:1886-01-01",
+        "geom:cshapes:930:1886-01-01",
+        "geom:cshapes:960:1903-05-19"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes source features for France, Guadeloupe, French Guiana, Martinique, Réunion, New Caledonia and French Polynesia are grouped under the France entity according to the package dependency rule.",
+        "The Paris capital point is the national capital; additional CShapes points are territorial centres for overseas parts of France."
+      ]
+    },
+    {
+      "id": "guatemala_1990",
+      "common_name": "Guatemala",
+      "historical_name": "Guatemala",
+      "official_name": "Guatemala",
+      "aliases": [],
+      "capital_id": "capital:guatemala_city:guatemala_1990:15",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:90:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "guinea_1990",
+      "common_name": "Guinea",
+      "historical_name": "Guinea",
+      "official_name": "Guinea",
+      "aliases": [],
+      "capital_id": "capital:conakry:guinea_1990:73",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:438:1958-10-02"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "guinea_bissau_1990",
+      "common_name": "Guinea-Bissau",
+      "historical_name": "Guinea-Bissau",
+      "official_name": "Guinea-Bissau",
+      "aliases": [],
+      "capital_id": "capital:bissau:guinea_bissau_1990:64",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:404:1974-09-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "guyana_1990",
+      "common_name": "Guyana",
+      "historical_name": "Guyana",
+      "official_name": "Guyana",
+      "aliases": [],
+      "capital_id": "capital:georgetown:guyana_1990:23",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:110:1966-05-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "haiti_1990",
+      "common_name": "Haiti",
+      "historical_name": "Haiti",
+      "official_name": "Haiti",
+      "aliases": [],
+      "capital_id": "capital:port_au_prince:haiti_1990:6",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:41:1934-08-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "honduras_1990",
+      "common_name": "Honduras",
+      "historical_name": "Honduras",
+      "official_name": "Honduras",
+      "aliases": [],
+      "capital_id": "capital:tegucigalpa:honduras_1990:16",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:91:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "hong_kong_1990",
+      "common_name": "Hong Kong",
+      "historical_name": "Hong Kong",
+      "official_name": "Hong Kong",
+      "aliases": [],
+      "capital_id": "capital:hong_kong:hong_kong_1990",
+      "parent_id": "united_kingdom_1990",
+      "selectable": true,
+      "sovereignty": "dependent",
+      "administration": "parent_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Hong Kong was under British administration on the scenario start date. The displayed outline is a modern Natural Earth approximation.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:hong_kong_1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth 10m administrative geometry used as a clearly labelled approximation for the 11 March 1990 scenario."
+      ]
+    },
+    {
+      "id": "hungary_1990",
+      "common_name": "Hungary",
+      "historical_name": "Hungary",
+      "official_name": "Hungary",
+      "aliases": [],
+      "capital_id": "capital:budapest:hungary_1990:47",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:310:1947-02-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "iceland_1990",
+      "common_name": "Iceland",
+      "historical_name": "Iceland",
+      "official_name": "Iceland",
+      "aliases": [],
+      "capital_id": "capital:reykjavik:iceland_1990:62",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:395:1944-06-17"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "india_1990",
+      "common_name": "India",
+      "historical_name": "India",
+      "official_name": "India",
+      "aliases": [],
+      "capital_id": "capital:new_delhi_delhi:india_1990:136",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:750:1949-01-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "indonesia_1990",
+      "common_name": "Indonesia",
+      "historical_name": "Indonesia",
+      "official_name": "Indonesia",
+      "aliases": [],
+      "capital_id": "capital:jakarta:indonesia_1990:152",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:850:1976-07-17"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "iran_1990",
+      "common_name": "Iran",
+      "historical_name": "Iran (Persia)",
+      "official_name": "Iran (Persia)",
+      "aliases": [],
+      "capital_id": "capital:tehran:iran_1990:113",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:630:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "iraq_1990",
+      "common_name": "Iraq",
+      "historical_name": "Iraq",
+      "official_name": "Iraq",
+      "aliases": [],
+      "capital_id": "capital:baghdad:iraq_1990:115",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:645:1932-10-03"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "ireland_1990",
+      "common_name": "Ireland",
+      "historical_name": "Ireland",
+      "official_name": "Ireland",
+      "aliases": [],
+      "capital_id": "capital:dublin:ireland_1990:35",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:205:1921-12-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "israel_1990",
+      "common_name": "Israel",
+      "historical_name": "Israel",
+      "official_name": "Israel",
+      "aliases": [],
+      "capital_id": "capital:jerusalem:israel_1990:120",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:666:1979-05-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: source geometry for Israel was repaired with polygonal make_valid output because the supplied CShapes feature was invalid."
+      ]
+    },
+    {
+      "id": "italy_1990",
+      "common_name": "Italy",
+      "historical_name": "Italy/Sardinia",
+      "official_name": "Italy/Sardinia",
+      "aliases": [],
+      "capital_id": "capital:rome:italy_1990:49",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:325:1919-09-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "jamaica_1990",
+      "common_name": "Jamaica",
+      "historical_name": "Jamaica",
+      "official_name": "Jamaica",
+      "aliases": [],
+      "capital_id": "capital:kingston:jamaica_1990:8",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:51:1962-08-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "japan_1990",
+      "common_name": "Japan",
+      "historical_name": "Japan",
+      "official_name": "Japan",
+      "aliases": [],
+      "capital_id": "capital:tokyo:japan_1990:135",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:740:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "jordan_1990",
+      "common_name": "Jordan",
+      "historical_name": "Jordan",
+      "official_name": "Jordan",
+      "aliases": [],
+      "capital_id": "capital:amman:jordan_1990:119",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:663:1946-05-25"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "kenya_1990",
+      "common_name": "Kenya",
+      "historical_name": "Kenya",
+      "official_name": "Kenya",
+      "aliases": [],
+      "capital_id": "capital:nairobi:kenya_1990:87",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:501:1963-12-12"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "kiribati_1990",
+      "common_name": "Kiribati",
+      "historical_name": "Kiribati",
+      "official_name": "Kiribati",
+      "aliases": [],
+      "capital_id": "capital:south_tarawa:kiribati_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:KIR"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "kuwait_1990",
+      "common_name": "Kuwait",
+      "historical_name": "Kuwait",
+      "official_name": "Kuwait",
+      "aliases": [],
+      "capital_id": "capital:kuwait:kuwait_1990:124",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:690:1961-06-19"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "laos_1990",
+      "common_name": "Laos",
+      "historical_name": "Laos",
+      "official_name": "Laos",
+      "aliases": [],
+      "capital_id": "capital:vientiane:laos_1990:146",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:812:1954-05-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "lebanon_1990",
+      "common_name": "Lebanon",
+      "historical_name": "Lebanon",
+      "official_name": "Lebanon",
+      "aliases": [],
+      "capital_id": "capital:beirut:lebanon_1990:118",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:660:1944-11-22"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "lesotho_1990",
+      "common_name": "Lesotho",
+      "historical_name": "Lesotho",
+      "official_name": "Lesotho",
+      "aliases": [],
+      "capital_id": "capital:maseru:lesotho_1990:101",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:570:1966-10-04"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "liberia_1990",
+      "common_name": "Liberia",
+      "historical_name": "Liberia",
+      "official_name": "Liberia",
+      "aliases": [],
+      "capital_id": "capital:monrovia:liberia_1990:75",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:450:1892-12-08"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "libya_1990",
+      "common_name": "Libya",
+      "historical_name": "Libya",
+      "official_name": "Libya",
+      "aliases": [],
+      "capital_id": "capital:tripoli:libya_1990:111",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:620:1951-12-24"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "liechtenstein_1990",
+      "common_name": "Liechtenstein",
+      "historical_name": "Liechtenstein",
+      "official_name": "Liechtenstein",
+      "aliases": [],
+      "capital_id": "capital:vaduz:liechtenstein_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:LIE"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "lithuania_1990",
+      "common_name": "Lithuania",
+      "historical_name": "Republic of Lithuania",
+      "official_name": "Republic of Lithuania",
+      "aliases": [],
+      "capital_id": "capital:vilnius:lithuania_1990",
+      "parent_id": "ussr_1990",
+      "selectable": true,
+      "sovereignty": "declared_independence",
+      "administration": "contested",
+      "autonomy": "self_governing",
+      "claims": [
+        {
+          "claimant_id": "ussr_1990",
+          "description": "The Soviet Union continued to regard Lithuania as a constituent Soviet republic and did not recognize the 11 March 1990 restoration declaration."
+        }
+      ],
+      "disputed": true,
+      "briefing": "On 11 March 1990, Lithuania declared the restoration of its independent state. This declaration was not recognized by the Soviet Union on the scenario start date. The supplied territorial outline is approximate.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:lithuania_1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth 10m administrative geometry used as a clearly labelled approximation for the 11 March 1990 scenario."
+      ]
+    },
+    {
+      "id": "luxembourg_1990",
+      "common_name": "Luxembourg",
+      "historical_name": "Luxembourg",
+      "official_name": "Luxembourg",
+      "aliases": [],
+      "capital_id": "capital:luxembourg:luxembourg_1990:38",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:212:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "macao_1990",
+      "common_name": "Macau",
+      "historical_name": "Macau",
+      "official_name": "Macau",
+      "aliases": [],
+      "capital_id": "capital:macau:macao_1990",
+      "parent_id": "portugal_1990",
+      "selectable": true,
+      "sovereignty": "dependent",
+      "administration": "parent_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Macau was under Portuguese administration on the scenario start date. The displayed outline is a modern Natural Earth approximation.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:macao_1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth 10m administrative geometry used as a clearly labelled approximation for the 11 March 1990 scenario."
+      ]
+    },
+    {
+      "id": "madagascar_1990",
+      "common_name": "Madagascar",
+      "historical_name": "Madagascar (Malagasy)",
+      "official_name": "Madagascar (Malagasy)",
+      "aliases": [],
+      "capital_id": "capital:antananarivo:madagascar_1990:104",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:580:1960-06-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "malawi_1990",
+      "common_name": "Malawi",
+      "historical_name": "Malawi",
+      "official_name": "Malawi",
+      "aliases": [],
+      "capital_id": "capital:lilongwe:malawi_1990:98",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:553:1964-07-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "malaysia_1990",
+      "common_name": "Malaysia",
+      "historical_name": "Malaysia",
+      "official_name": "Malaysia",
+      "aliases": [],
+      "capital_id": "capital:kuala_lumpur:malaysia_1990:148",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:820:1965-08-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "maldives_1990",
+      "common_name": "Maldives",
+      "historical_name": "Maldives",
+      "official_name": "Maldives",
+      "aliases": [],
+      "capital_id": "capital:male:maldives_1990:142",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:781:1965-05-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "mali_1990",
+      "common_name": "Mali",
+      "historical_name": "Mali",
+      "official_name": "Mali",
+      "aliases": [],
+      "capital_id": "capital:bamako:mali_1990:67",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:432:1960-09-22"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "malta_1990",
+      "common_name": "Malta",
+      "historical_name": "Malta",
+      "official_name": "Malta",
+      "aliases": [],
+      "capital_id": "capital:valletta:malta_1990:50",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:338:1964-09-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "marshall_islands_1990",
+      "common_name": "Marshall Islands",
+      "historical_name": "Marshall Islands",
+      "official_name": "Marshall Islands",
+      "aliases": [
+        "Republic of the Marshall Islands"
+      ],
+      "capital_id": "capital:majuro:marshall_islands_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:MHL"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "mauritania_1990",
+      "common_name": "Mauritania",
+      "historical_name": "Mauritania",
+      "official_name": "Mauritania",
+      "aliases": [],
+      "capital_id": "capital:nouakchott:mauritania_1990:70",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:435:1979-08-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "mauritius_1990",
+      "common_name": "Mauritius",
+      "historical_name": "Mauritius",
+      "official_name": "Mauritius",
+      "aliases": [],
+      "capital_id": "capital:port_louis:mauritius_1990:107",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:590:1968-03-12"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "mexico_1990",
+      "common_name": "Mexico",
+      "historical_name": "Mexico",
+      "official_name": "Mexico",
+      "aliases": [],
+      "capital_id": "capital:mexico_city:mexico_1990:13",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:70:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "monaco_1990",
+      "common_name": "Monaco",
+      "historical_name": "Monaco",
+      "official_name": "Monaco",
+      "aliases": [],
+      "capital_id": "capital:monaco:monaco_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:MCO"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "mongolia_1990",
+      "common_name": "Mongolia",
+      "historical_name": "Mongolia",
+      "official_name": "Mongolia",
+      "aliases": [],
+      "capital_id": "capital:ulan_bator:mongolia_1990:131",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:712:1921-03-13"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "morocco_1990",
+      "common_name": "Morocco",
+      "historical_name": "Morocco",
+      "official_name": "Morocco",
+      "aliases": [],
+      "capital_id": "capital:rabat:morocco_1990:108",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:600:1979-08-05"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "mozambique_1990",
+      "common_name": "Mozambique",
+      "historical_name": "Mozambique",
+      "official_name": "Mozambique",
+      "aliases": [],
+      "capital_id": "capital:maputo:mozambique_1990:95",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:541:1975-06-25"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "namibia_1990",
+      "common_name": "Namibia",
+      "historical_name": "Namibia",
+      "official_name": "Namibia",
+      "aliases": [],
+      "capital_id": "capital:windhoek:namibia_1990:100",
+      "parent_id": "south_africa_1990",
+      "selectable": true,
+      "sovereignty": "transitional",
+      "administration": "foreign_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "On 11 March 1990, Namibia was in the final stage of the UN-supervised transition to independence. South African administration continued during the transition; Namibia became independent on 21 March 1990. Walvis Bay remained under South African control and was transferred on 1 March 1994.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:namibia:1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION/GAP: CShapes does not separately delineate the South African Walvis Bay enclave within this Namibia geometry.",
+        "GAP: CShapes Namibia geometry does not independently delineate the South African Walvis Bay enclave. A label annotation is supplied, not a fabricated enclave polygon.",
+        "The parent_id references South Africa as the administering authority for hierarchy/context; it must not be interpreted as an assertion of internationally recognized South African sovereignty over Namibia.",
+        "The United Nations supervised the transition to independence; the registry uses foreign_administered to describe continued South African administration on the scenario date."
+      ]
+    },
+    {
+      "id": "nauru_1990",
+      "common_name": "Nauru",
+      "historical_name": "Nauru",
+      "official_name": "Nauru",
+      "aliases": [],
+      "capital_id": "capital:yaren_seat_of_government:nauru_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:NRU"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "nepal_1990",
+      "common_name": "Nepal",
+      "historical_name": "Nepal",
+      "official_name": "Nepal",
+      "aliases": [],
+      "capital_id": "capital:kathmandu:nepal_1990:143",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:790:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "netherlands_1990",
+      "common_name": "Netherlands",
+      "historical_name": "Netherlands",
+      "official_name": "Netherlands",
+      "aliases": [],
+      "capital_id": "capital:amsterdam:netherlands_1990:36",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:210:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "new_zealand_1990",
+      "common_name": "New Zealand",
+      "historical_name": "New Zealand",
+      "official_name": "New Zealand",
+      "aliases": [],
+      "capital_id": "capital:wellington:new_zealand_1990:155",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:920:1907-09-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "nicaragua_1990",
+      "common_name": "Nicaragua",
+      "historical_name": "Nicaragua",
+      "official_name": "Nicaragua",
+      "aliases": [],
+      "capital_id": "capital:managua:nicaragua_1990:18",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:93:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "niger_1990",
+      "common_name": "Niger",
+      "historical_name": "Niger",
+      "official_name": "Niger",
+      "aliases": [],
+      "capital_id": "capital:niamey:niger_1990:71",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:436:1960-08-03"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "nigeria_1990",
+      "common_name": "Nigeria",
+      "historical_name": "Nigeria",
+      "official_name": "Nigeria",
+      "aliases": [],
+      "capital_id": "capital:lagos:nigeria_1990:80",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:475:1961-10-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "north_korea_1990",
+      "common_name": "North Korea",
+      "historical_name": "Korea, People's Republic of",
+      "official_name": "Korea, People's Republic of",
+      "aliases": [
+        "DPRK",
+        "Democratic People's Republic of Korea"
+      ],
+      "capital_id": "capital:pyongyang:north_korea_1990:133",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:731:1948-09-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "north_yemen_1990",
+      "common_name": "North Yemen",
+      "historical_name": "Yemen (Arab Republic of Yemen)",
+      "official_name": "Yemen (Arab Republic of Yemen)",
+      "aliases": [
+        "YAR",
+        "Yemen Arab Republic"
+      ],
+      "capital_id": "capital:sana_a:north_yemen_1990:122",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The Yemen Arab Republic remained a separate sovereign state. Unification with South Yemen occurred on 22 May 1990.",
+      "geometry_ids": [
+        "geom:cshapes:678:1934-06-14"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "norway_1990",
+      "common_name": "Norway",
+      "historical_name": "Norway",
+      "official_name": "Norway",
+      "aliases": [],
+      "capital_id": "capital:oslo:norway_1990:60",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:385:1905-08-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "oman_1990",
+      "common_name": "Oman",
+      "historical_name": "Oman",
+      "official_name": "Oman",
+      "aliases": [],
+      "capital_id": "capital:masqat:oman_1990:128",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:698:1990-02-23"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "pakistan_1990",
+      "common_name": "Pakistan",
+      "historical_name": "Pakistan",
+      "official_name": "Pakistan",
+      "aliases": [],
+      "capital_id": "capital:islamabad:pakistan_1990:138",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:770:1971-12-16"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "panama_1990",
+      "common_name": "Panama",
+      "historical_name": "Panama",
+      "official_name": "Panama",
+      "aliases": [],
+      "capital_id": "capital:panama_city:panama_1990:20",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:95:1903-11-03"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "papua_new_guinea_1990",
+      "common_name": "Papua New Guinea",
+      "historical_name": "Papua New Guinea",
+      "official_name": "Papua New Guinea",
+      "aliases": [],
+      "capital_id": "capital:port_moresby:papua_new_guinea_1990:154",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:910:1975-09-16"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "paraguay_1990",
+      "common_name": "Paraguay",
+      "historical_name": "Paraguay",
+      "official_name": "Paraguay",
+      "aliases": [],
+      "capital_id": "capital:asuncion:paraguay_1990:30",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:150:1938-07-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "peru_1990",
+      "common_name": "Peru",
+      "historical_name": "Peru",
+      "official_name": "Peru",
+      "aliases": [],
+      "capital_id": "capital:lima:peru_1990:27",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:135:1942-01-29"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "philippines_1990",
+      "common_name": "Philippines",
+      "historical_name": "Philippines",
+      "official_name": "Philippines",
+      "aliases": [],
+      "capital_id": "capital:manila:philippines_1990:151",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:840:1976-05-29"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "poland_1990",
+      "common_name": "Poland",
+      "historical_name": "Poland",
+      "official_name": "Poland",
+      "aliases": [],
+      "capital_id": "capital:warsaw:poland_1990:45",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:290:1945-05-08"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "portugal_1990",
+      "common_name": "Portugal",
+      "historical_name": "Portugal",
+      "official_name": "Portugal",
+      "aliases": [],
+      "capital_id": "capital:lisbon:portugal_1990:42",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:235:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "puerto_rico_1990",
+      "common_name": "Puerto Rico",
+      "historical_name": "Puerto Rico",
+      "official_name": "Puerto Rico",
+      "aliases": [],
+      "capital_id": "capital:san_juan:puerto_rico_1990:2",
+      "parent_id": "united_states_1990",
+      "selectable": true,
+      "sovereignty": "dependent",
+      "administration": "parent_administered",
+      "autonomy": "self_governing",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:6:1898-12-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "qatar_1990",
+      "common_name": "Qatar",
+      "historical_name": "Qatar",
+      "official_name": "Qatar",
+      "aliases": [],
+      "capital_id": "capital:doha:qatar_1990:126",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:694:1971-09-03"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "romania_1990",
+      "common_name": "Romania",
+      "historical_name": "Rumania",
+      "official_name": "Rumania",
+      "aliases": [],
+      "capital_id": "capital:bukarest:romania_1990:56",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:360:1940-09-07"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "rwanda_1990",
+      "common_name": "Rwanda",
+      "historical_name": "Rwanda",
+      "official_name": "Rwanda",
+      "aliases": [],
+      "capital_id": "capital:kigali:rwanda_1990:90",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:517:1962-07-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_1990",
+      "common_name": "Saint Kitts and Nevis",
+      "historical_name": "Saint Kitts and Nevis",
+      "official_name": "Saint Kitts and Nevis",
+      "aliases": [
+        "St Kitts and Nevis"
+      ],
+      "capital_id": "capital:basseterre:saint_kitts_and_nevis_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:KNA"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "saint_lucia_1990",
+      "common_name": "Saint Lucia",
+      "historical_name": "Saint Lucia",
+      "official_name": "Saint Lucia",
+      "aliases": [
+        "St Lucia"
+      ],
+      "capital_id": "capital:castries:saint_lucia_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:LCA"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_1990",
+      "common_name": "Saint Vincent and the Grenadines",
+      "historical_name": "Saint Vincent and the Grenadines",
+      "official_name": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "St Vincent and the Grenadines"
+      ],
+      "capital_id": "capital:kingstown:saint_vincent_and_the_grenadines_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:VCT"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "samoa_1990",
+      "common_name": "Samoa",
+      "historical_name": "Samoa",
+      "official_name": "Samoa",
+      "aliases": [],
+      "capital_id": "capital:apia:samoa_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:WSM"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "san_marino_1990",
+      "common_name": "San Marino",
+      "historical_name": "San Marino",
+      "official_name": "San Marino",
+      "aliases": [],
+      "capital_id": "capital:san_marino:san_marino_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:SMR"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "saudi_arabia_1990",
+      "common_name": "Saudi Arabia",
+      "historical_name": "Saudi Arabia",
+      "official_name": "Saudi Arabia",
+      "aliases": [],
+      "capital_id": "capital:riyadh:saudi_arabia_1990:121",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:670:1935-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "senegal_1990",
+      "common_name": "Senegal",
+      "historical_name": "Senegal",
+      "official_name": "Senegal",
+      "aliases": [],
+      "capital_id": "capital:dakar:senegal_1990:68",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:433:1960-06-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "seychelles_1990",
+      "common_name": "Seychelles",
+      "historical_name": "Seychelles",
+      "official_name": "Seychelles",
+      "aliases": [],
+      "capital_id": "capital:victoria:seychelles_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:SYC"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "sierra_leone_1990",
+      "common_name": "Sierra Leone",
+      "historical_name": "Sierra Leone",
+      "official_name": "Sierra Leone",
+      "aliases": [],
+      "capital_id": "capital:freetown:sierra_leone_1990:76",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:451:1961-04-27"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "singapore_1990",
+      "common_name": "Singapore",
+      "historical_name": "Singapore",
+      "official_name": "Singapore",
+      "aliases": [],
+      "capital_id": "capital:singapore_city:singapore_1990:149",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:830:1965-08-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "solomon_islands_1990",
+      "common_name": "Solomon Islands",
+      "historical_name": "Solomon Islands",
+      "official_name": "Solomon Islands",
+      "aliases": [],
+      "capital_id": "capital:honiara:solomon_islands_1990:157",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:940:1978-07-07"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "somalia_1990",
+      "common_name": "Somalia",
+      "historical_name": "Somalia",
+      "official_name": "Somalia",
+      "aliases": [],
+      "capital_id": "capital:mogadishu:somalia_1990:91",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:520:1960-07-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "south_africa_1990",
+      "common_name": "South Africa",
+      "historical_name": "South Africa",
+      "official_name": "South Africa",
+      "aliases": [],
+      "capital_id": "capital:pretoria:south_africa_1990:99",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:560:1910-05-31"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "south_korea_1990",
+      "common_name": "South Korea",
+      "historical_name": "Korea, Republic of",
+      "official_name": "Korea, Republic of",
+      "aliases": [
+        "ROK",
+        "Republic of Korea"
+      ],
+      "capital_id": "capital:seoul:south_korea_1990:134",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:732:1948-08-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "south_yemen_1990",
+      "common_name": "South Yemen",
+      "historical_name": "Yemen, People's Republic of",
+      "official_name": "Yemen, People's Republic of",
+      "aliases": [
+        "PDR Yemen",
+        "People's Democratic Republic of Yemen"
+      ],
+      "capital_id": "capital:aden:south_yemen_1990:123",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The People’s Democratic Republic of Yemen remained a separate sovereign state. Unification with North Yemen occurred on 22 May 1990.",
+      "geometry_ids": [
+        "geom:cshapes:680:1967-11-30"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "ussr_1990",
+      "common_name": "Soviet Union",
+      "historical_name": "Russia (Soviet Union)",
+      "official_name": "Union of Soviet Socialist Republics",
+      "aliases": [
+        "Russia (Soviet Union)",
+        "USSR",
+        "Union of Soviet Socialist Republics"
+      ],
+      "capital_id": "capital:moscow:ussr_1990:57",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The Soviet Union remained an intact union on 11 March 1990. Lithuania’s Supreme Council adopted the Act on the Re-Establishment of the State of Lithuania that day; Moscow did not recognize the declaration. Estonia and Latvia also remained constituent Soviet republics on this date; their respective restoration decisions came later in 1990. The Soviet Union polygon represents the internationally recognized outer boundary, not the internal boundaries of its union republics.",
+      "geometry_ids": [
+        "geom:cshapes:365:1945-08-15"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990.",
+        "The Estonian SSR and Latvian SSR are not separately mapped or selectable entities in this starting package; they remain within the Soviet Union geometry. No independence overlays are supplied for them."
+      ]
+    },
+    {
+      "id": "spain_1990",
+      "common_name": "Spain",
+      "historical_name": "Spain",
+      "official_name": "Spain",
+      "aliases": [],
+      "capital_id": "capital:madrid:spain_1990:41",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:230:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "sri_lanka_1990",
+      "common_name": "Sri Lanka",
+      "historical_name": "Sri Lanka (Ceylon)",
+      "official_name": "Sri Lanka (Ceylon)",
+      "aliases": [
+        "Ceylon"
+      ],
+      "capital_id": "capital:colombo:sri_lanka_1990:141",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:780:1948-02-04"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "sudan_1990",
+      "common_name": "Sudan",
+      "historical_name": "Sudan",
+      "official_name": "Sudan",
+      "aliases": [],
+      "capital_id": "capital:khartoum:sudan_1990:112",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:625:1956-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "suriname_1990",
+      "common_name": "Suriname",
+      "historical_name": "Surinam",
+      "official_name": "Republic of Suriname",
+      "aliases": [
+        "Surinam"
+      ],
+      "capital_id": "capital:paramaribo:suriname_1990:24",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:115:1975-11-25"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "swaziland_1990",
+      "common_name": "Swaziland",
+      "historical_name": "Swaziland (Eswatini)",
+      "official_name": "Swaziland (Eswatini)",
+      "aliases": [
+        "Eswatini"
+      ],
+      "capital_id": "capital:mbabane:swaziland_1990:103",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:572:1968-09-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "sweden_1990",
+      "common_name": "Sweden",
+      "historical_name": "Sweden",
+      "official_name": "Sweden",
+      "aliases": [],
+      "capital_id": "capital:stockholm:sweden_1990:59",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:380:1905-08-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "switzerland_1990",
+      "common_name": "Switzerland",
+      "historical_name": "Switzerland",
+      "official_name": "Switzerland",
+      "aliases": [],
+      "capital_id": "capital:bern:switzerland_1990:40",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:225:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "syria_1990",
+      "common_name": "Syria",
+      "historical_name": "Syria",
+      "official_name": "Syria",
+      "aliases": [],
+      "capital_id": "capital:damascus:syria_1990:117",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:652:1967-06-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "sao_tome_and_principe_1990",
+      "common_name": "São Tomé and Principe",
+      "historical_name": "São Tomé and Principe",
+      "official_name": "São Tomé and Principe",
+      "aliases": [
+        "Sao Tome and Principe",
+        "São Tomé and Príncipe"
+      ],
+      "capital_id": "capital:sao_tome:sao_tome_and_principe_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:STP"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "taiwan_1990",
+      "common_name": "Taiwan",
+      "historical_name": "Taiwan",
+      "official_name": "Taiwan",
+      "aliases": [],
+      "capital_id": "capital:taipei:taiwan_1990:132",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "disputed",
+      "administration": "self_administered",
+      "autonomy": "self_governing",
+      "claims": [
+        {
+          "claimant_id": "china_1990",
+          "description": "The People’s Republic of China claimed Taiwan; the Republic of China government administered the island."
+        }
+      ],
+      "disputed": true,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:713:1949-12-08"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "tanzania_1990",
+      "common_name": "Tanzania",
+      "historical_name": "Tanzania (Tanganyika)",
+      "official_name": "Tanzania (Tanganyika)",
+      "aliases": [],
+      "capital_id": "capital:dodoma:tanzania_1990:88",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:510:1964-04-26"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "thailand_1990",
+      "common_name": "Thailand",
+      "historical_name": "Thailand",
+      "official_name": "Thailand",
+      "aliases": [],
+      "capital_id": "capital:bangkok:thailand_1990:144",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:800:1909-03-10"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "togo_1990",
+      "common_name": "Togo",
+      "historical_name": "Togo",
+      "official_name": "Togo",
+      "aliases": [],
+      "capital_id": "capital:lome:togo_1990:78",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:461:1960-04-27"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "tonga_1990",
+      "common_name": "Tonga",
+      "historical_name": "Tonga",
+      "official_name": "Tonga",
+      "aliases": [],
+      "capital_id": "capital:nuku_alofa:tonga_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:TON"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "trinidad_and_tobago_1990",
+      "common_name": "Trinidad and Tobago",
+      "historical_name": "Trinidad and Tobago",
+      "official_name": "Trinidad and Tobago",
+      "aliases": [],
+      "capital_id": "capital:port_of_spain:trinidad_and_tobago_1990:9",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:52:1962-08-31"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "tunisia_1990",
+      "common_name": "Tunisia",
+      "historical_name": "Tunisia",
+      "official_name": "Tunisia",
+      "aliases": [],
+      "capital_id": "capital:tunis:tunisia_1990:110",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:616:1956-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "turkey_1990",
+      "common_name": "Turkey",
+      "historical_name": "Republic of Turkey",
+      "official_name": "Republic of Turkey",
+      "aliases": [
+        "Türkiye"
+      ],
+      "capital_id": "capital:ankara:turkey_1990:114",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The Republic of Turkey was the sovereign state on 11 March 1990. The Ottoman Empire had ended decades earlier.",
+      "geometry_ids": [
+        "geom:cshapes:640:1923-10-14"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990.",
+        "The source dataset's source_feature_ref retains its original source label; the registry display name is corrected to the Republic of Turkey for the 1990 scenario."
+      ]
+    },
+    {
+      "id": "tuvalu_1990",
+      "common_name": "Tuvalu",
+      "historical_name": "Tuvalu",
+      "official_name": "Tuvalu",
+      "aliases": [],
+      "capital_id": "capital:funafuti:tuvalu_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:TUV"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "uganda_1990",
+      "common_name": "Uganda",
+      "historical_name": "Uganda",
+      "official_name": "Uganda",
+      "aliases": [],
+      "capital_id": "capital:kampala:uganda_1990:86",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:500:1962-10-09"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "united_arab_emirates_1990",
+      "common_name": "United Arab Emirates",
+      "historical_name": "United Arab Emirates",
+      "official_name": "United Arab Emirates",
+      "aliases": [],
+      "capital_id": "capital:abu_dhabi:united_arab_emirates_1990:127",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:696:1971-12-02"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "united_kingdom_1990",
+      "common_name": "United Kingdom",
+      "historical_name": "United Kingdom",
+      "official_name": "United Kingdom",
+      "aliases": [],
+      "capital_id": "capital:london:united_kingdom_1990:34",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:200:1921-12-06"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "united_states_1990",
+      "common_name": "United States",
+      "historical_name": "United States of America",
+      "official_name": "United States of America",
+      "aliases": [
+        "USA",
+        "United States of America"
+      ],
+      "capital_id": "capital:washington:united_states_1990:1",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:2:1959-08-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "uruguay_1990",
+      "common_name": "Uruguay",
+      "historical_name": "Uruguay",
+      "official_name": "Uruguay",
+      "aliases": [],
+      "capital_id": "capital:montevideo:uruguay_1990:33",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:165:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "vanuatu_1990",
+      "common_name": "Vanuatu",
+      "historical_name": "Vanuatu",
+      "official_name": "Vanuatu",
+      "aliases": [],
+      "capital_id": "capital:port_vila:vanuatu_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:VUT"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "vatican_1990",
+      "common_name": "Vatican",
+      "historical_name": "Vatican",
+      "official_name": "Vatican",
+      "aliases": [
+        "Holy See",
+        "Vatican City"
+      ],
+      "capital_id": "capital:vatican_city:vatican_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Playable sovereign state. Its outline is taken from modern Natural Earth 10m administrative geometry and is an approximation for 11 March 1990.",
+      "geometry_ids": [
+        "geom:ne10m:VAT"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth administrative geometry is used because a corresponding CShapes 1990 feature was not present in the supplied date-filtered dataset."
+      ]
+    },
+    {
+      "id": "venezuela_1990",
+      "common_name": "Venezuela",
+      "historical_name": "Venezuela",
+      "official_name": "Venezuela",
+      "aliases": [],
+      "capital_id": "capital:caracas:venezuela_1990:22",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:101:1886-01-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "vietnam_1990",
+      "common_name": "Vietnam",
+      "historical_name": "Vietnam, Democratic Republic of",
+      "official_name": "Vietnam, Democratic Republic of",
+      "aliases": [],
+      "capital_id": "capital:hanoi:vietnam_1990:147",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:816:1975-05-01"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "APPROXIMATION: source geometry for Vietnam, Democratic Republic of was repaired with polygonal make_valid output because the supplied CShapes feature was invalid."
+      ]
+    },
+    {
+      "id": "walvis_bay_1990",
+      "common_name": "Walvis Bay",
+      "historical_name": "Walvis Bay enclave",
+      "official_name": "Walvis Bay",
+      "aliases": [
+        "Walvisbaai"
+      ],
+      "capital_id": null,
+      "parent_id": "south_africa_1990",
+      "selectable": false,
+      "sovereignty": "dependent",
+      "administration": "parent_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Walvis Bay was a South African enclave on 11 March 1990. South African control ended when the transfer to Namibia took effect on 1 March 1994. No verified 1990 enclave polygon is included; this record is a non-selectable locality annotation only.",
+      "geometry_ids": [],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "GAP: no verified 11 March 1990 boundary polygon is included. Only a locality annotation is displayed.",
+        "South Africa is recorded as the parent/administering entity for this enclave annotation.",
+        "No separate territorial geometry is supplied; do not render this locality point as a boundary."
+      ]
+    },
+    {
+      "id": "west_germany_1990",
+      "common_name": "West Germany",
+      "historical_name": "German Federal Republic",
+      "official_name": "German Federal Republic",
+      "aliases": [
+        "FRG",
+        "Federal Republic of Germany",
+        "German Federal Republic"
+      ],
+      "capital_id": "capital:bonn:west_germany_1990:43",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "The Federal Republic of Germany remained a sovereign state with Bonn as its capital. German reunification had not yet occurred.",
+      "geometry_ids": [
+        "geom:cshapes:260:1949-09-21"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "western_sahara_1990",
+      "common_name": "Western Sahara",
+      "historical_name": "Western Sahara",
+      "official_name": "Western Sahara",
+      "aliases": [],
+      "capital_id": "capital:laayoune_claimed_capital:western_sahara_1990",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "disputed",
+      "administration": "contested",
+      "autonomy": "limited",
+      "claims": [
+        {
+          "claimant_id": "morocco_1990",
+          "description": "Morocco claimed and administered much of Western Sahara after Mauritania withdrew its claim in 1979."
+        },
+        {
+          "claimant_id": "sadr_1990",
+          "description": "The Sahrawi Arab Democratic Republic, proclaimed by the Sahrawi movement, asserted sovereignty over Western Sahara."
+        }
+      ],
+      "disputed": true,
+      "briefing": "Western Sahara was a disputed territory. The package uses a modern Natural Earth outline as an approximate visualization, not a verified 1990 boundary.",
+      "geometry_ids": [],
+      "overlay_ids": [
+        "overlay:western_sahara_1990"
+      ],
+      "confidence_notes": [
+        "APPROXIMATION: modern Natural Earth 10m administrative geometry used as a clearly labelled approximation for the 11 March 1990 scenario."
+      ]
+    },
+    {
+      "id": "yugoslavia_1990",
+      "common_name": "Yugoslavia",
+      "historical_name": "Yugoslavia",
+      "official_name": "Yugoslavia",
+      "aliases": [],
+      "capital_id": "capital:belgrade:yugoslavia_1990:52",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:345:1920-06-04"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "zaire_1990",
+      "common_name": "Zaire",
+      "historical_name": "Congo, Democratic Republic of (Zaire)",
+      "official_name": "Republic of Zaire",
+      "aliases": [
+        "Congo-Kinshasa",
+        "Democratic Republic of the Congo"
+      ],
+      "capital_id": "capital:kinshasa_leopoldville:zaire_1990:85",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:490:1960-06-30"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "zambia_1990",
+      "common_name": "Zambia",
+      "historical_name": "Zambia",
+      "official_name": "Zambia",
+      "aliases": [],
+      "capital_id": "capital:lusaka:zambia_1990:96",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:551:1964-01-22"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "zimbabwe_1990",
+      "common_name": "Zimbabwe",
+      "historical_name": "Zimbabwe (Rhodesia)",
+      "official_name": "Zimbabwe (Rhodesia)",
+      "aliases": [],
+      "capital_id": "capital:harare:zimbabwe_1990:97",
+      "parent_id": null,
+      "selectable": true,
+      "sovereignty": "sovereign",
+      "administration": "self_administered",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": false,
+      "briefing": "Historical entity represented as of 11 March 1990. The supplied starting geography is derived from CShapes 2.0 where available.",
+      "geometry_ids": [
+        "geom:cshapes:552:1965-11-11"
+      ],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "CShapes 2.0 historical geometry, date-filtered to 11 March 1990."
+      ]
+    },
+    {
+      "id": "sadr_1990",
+      "common_name": "Sahrawi Arab Democratic Republic",
+      "historical_name": "Sahrawi Arab Democratic Republic",
+      "official_name": "Sahrawi Arab Democratic Republic",
+      "aliases": [
+        "SADR",
+        "Sahrawi Republic"
+      ],
+      "capital_id": null,
+      "parent_id": null,
+      "selectable": false,
+      "sovereignty": "disputed",
+      "administration": "contested",
+      "autonomy": "none",
+      "claims": [],
+      "disputed": true,
+      "briefing": "Reference-only claimant record for the Sahrawi Arab Democratic Republic, which asserted sovereignty over Western Sahara. It is included to identify a claimant in the Western Sahara dossier, not as a separately mapped or playable entity in this geographical package.",
+      "geometry_ids": [],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "No separate geometry or capital point is supplied for this reference-only claimant record.",
+        "The Western Sahara overlay is an approximate modern outline and does not depict detailed 1990 areas of control."
+      ]
+    },
+    {
+      "id": "estonia_ssr_1990",
+      "common_name": "Estonia",
+      "historical_name": "Estonian Soviet Socialist Republic",
+      "official_name": "Estonian Soviet Socialist Republic",
+      "aliases": [
+        "Estonian SSR"
+      ],
+      "capital_id": null,
+      "parent_id": "ussr_1990",
+      "selectable": false,
+      "sovereignty": "constituent",
+      "administration": "parent_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "On 11 March 1990, Estonia remained the Estonian Soviet Socialist Republic, a constituent republic of the Soviet Union. Its restoration transition decision was adopted on 30 March 1990, after this scenario begins. It is retained here as a searchable historical reference, not a separate sovereign or playable map entity.",
+      "geometry_ids": [],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "No separate polygon, label point or capital point is supplied; the territory remains included within the Soviet Union geometry.",
+        "No independence overlay is supplied for Estonia on 11 March 1990."
+      ]
+    },
+    {
+      "id": "latvia_ssr_1990",
+      "common_name": "Latvia",
+      "historical_name": "Latvian Soviet Socialist Republic",
+      "official_name": "Latvian Soviet Socialist Republic",
+      "aliases": [
+        "Latvian SSR"
+      ],
+      "capital_id": null,
+      "parent_id": "ussr_1990",
+      "selectable": false,
+      "sovereignty": "constituent",
+      "administration": "parent_administered",
+      "autonomy": "limited",
+      "claims": [],
+      "disputed": false,
+      "briefing": "On 11 March 1990, Latvia remained the Latvian Soviet Socialist Republic, a constituent republic of the Soviet Union. Its declaration on the restoration of independence was adopted on 4 May 1990, after this scenario begins. It is retained here as a searchable historical reference, not a separate sovereign or playable map entity.",
+      "geometry_ids": [],
+      "overlay_ids": [],
+      "confidence_notes": [
+        "No separate polygon, label point or capital point is supplied; the territory remains included within the Soviet Union geometry.",
+        "No independence overlay is supplied for Latvia on 11 March 1990."
+      ]
+    }
+  ]
+}

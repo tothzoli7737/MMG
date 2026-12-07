@@ -1,0 +1,133 @@
+{
+  "manifest_version": 1,
+  "scenario_date": "1990-03-11",
+  "notes": [
+    "This package is a personal prototype asset bundle. CShapes-derived content is under CC BY-NC-SA 4.0 and is not suitable for commercial redistribution without separate permission or replacement.",
+    "Natural Earth physical and administrative datasets are public domain under Natural Earth's terms. Supplementary modern outlines used for 1990 are explicitly approximate.",
+    "Mapof world-capital coordinates are GeoNames-derived and carry CC BY 4.0 attribution as described by the source; points are approximate and must be checked before being treated as authoritative historical capitals.",
+    "The Walvis Bay enclave boundary is not independently polygonized in this package. The point annotation is not a territorial boundary.",
+    "Registry correction pass (2026-12-03): administration values normalized to the application contract; France/Turkey display-name anomalies corrected; claim records converted to structured claimant objects; historical notes retained as briefings where they are not claims.",
+    "Historical context references: UN MINURSO Western Sahara background (https://minurso.unmissions.org/en/background); United Nations in Namibia (https://namibia.un.org/en/175155-uns-role-namibian-independence); UN Treaty Collection Walvis Bay transfer agreement (https://treaties.un.org/pages/showDetails.aspx?objid=0800000280209176); Greenland Home Rule (https://stm.dk/en/the-prime-ministers-office/the-unity-of-the-realm/greenland/); Estonia/Latvia diplomatic timeline (https://riga.mfa.ee/timeline-of-estonian-latvian-relations/); Hong Kong Basic Law background (https://www.basiclaw.gov.hk/en/basiclaw/facts.html/1000)."
+  ],
+  "files": [
+    {
+      "filename": "land-base.geojson",
+      "original_dataset": "Natural Earth 10m Physical Land 5.1.1",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "license": "Public domain (Natural Earth terms of use)",
+      "derived": true,
+      "attribution": "Natural Earth; public domain",
+      "share_alike": false,
+      "reference_date": "Modern physical geography, version 5.1.1",
+      "known_inaccuracies": [
+        "Land polygons simplified by 0.03 degrees with topology preservation for map background."
+      ],
+      "commercial_restrictions": "No Natural Earth copyright restrictions; verify any other bundled assets separately.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "political-boundaries-1990-03-11.geojson",
+      "original_dataset": "CShapes 2.0 GW historical boundaries; Natural Earth 10m Admin 0 Countries 5.1.1 for missing microstate supplements",
+      "source_url": "https://icr.ethz.ch/data/cshapes/ ; https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "license": "Mixed: CShapes CC BY-NC-SA 4.0; Natural Earth public domain",
+      "derived": true,
+      "attribution": "CShapes 2.0: Schvitz et al. (2022), Journal of Conflict Resolution 66(1), 144–161; Natural Earth",
+      "share_alike": true,
+      "reference_date": "1990-03-11 for CShapes features; modern Natural Earth approximations for supplementary small states",
+      "known_inaccuracies": [
+        "CShapes date filter uses inclusive GW start/end date fields.",
+        "Natural Earth supplement geometry is approximate for 1990.",
+        "Three invalid CShapes inputs were repaired with polygonal make_valid output and are flagged approximate.",
+        "French overseas dependencies represented in CShapes are grouped under the France entity.",
+        "The Namibian CShapes feature has no separately verified Walvis Bay enclave boundary in this package."
+      ],
+      "commercial_restrictions": "CShapes-derived geometries are CC BY-NC-SA 4.0; non-commercial only and share-alike. Replace or separately license these assets before commercial distribution.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "territorial-overlays-1990-03-11.geojson",
+      "original_dataset": "Natural Earth 10m Admin 0 Countries 5.1.1; CShapes 2.0 for Namibia",
+      "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/ ; https://icr.ethz.ch/data/cshapes/",
+      "license": "Mixed: Natural Earth public domain; Namibia CShapes CC BY-NC-SA 4.0",
+      "derived": true,
+      "attribution": "Natural Earth; CShapes 2.0: Schvitz et al. (2022)",
+      "share_alike": true,
+      "reference_date": "Modern Natural Earth outlines used as approximations for the 1990 scenario; Namibia CShapes period includes 1990-03-11",
+      "known_inaccuracies": [
+        "Lithuania, Greenland, Hong Kong, Macau and Western Sahara use modern Natural Earth outline approximations.",
+        "Namibia geometry is CShapes 1990 geometry; Walvis Bay is not separately delineated.",
+        "Western Sahara status and boundaries were contested; modern outline is not asserted as authoritative 1990 control."
+      ],
+      "commercial_restrictions": "CShapes-derived Namibia outline remains subject to CC BY-NC-SA 4.0. Natural Earth outlines are public domain.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "entity-label-points.geojson",
+      "original_dataset": "CShapes 2.0, Natural Earth 10m Admin 0 5.1.1, and manually placed locality annotation",
+      "source_url": "https://icr.ethz.ch/data/cshapes/ ; https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/ ; https://mapof.net/world-capitals/",
+      "license": "Mixed: CShapes CC BY-NC-SA 4.0; Natural Earth public domain; Mapof lists GeoNames-derived data under CC BY 4.0",
+      "derived": true,
+      "attribution": "CShapes 2.0; Natural Earth; GeoNames (via Mapof); manually placed Walvis Bay annotation",
+      "share_alike": true,
+      "reference_date": "1990-03-11 scenario labels; supplement outlines/coordinates may be modern approximations",
+      "known_inaccuracies": [
+        "Most label positions are algorithmically generated (polylabel/point-on-surface) and have not been manually cartographically reviewed.",
+        "Walvis Bay point is a locality annotation, not an enclave polygon.",
+        "Special overlay labels are approximate where their outlines are modern."
+      ],
+      "commercial_restrictions": "CShapes-derived label positions tied to CShapes geometry may be derivative; Mapof/GeoNames-derived capital coordinates require CC BY 4.0 attribution.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "capital-points.geojson",
+      "original_dataset": "CShapes 2.0 capital fields; GeoNames-derived world-capital coordinates via Mapof for supplementary entities/overlays",
+      "source_url": "https://icr.ethz.ch/data/cshapes/ ; https://mapof.net/world-capitals/",
+      "license": "Mixed: CShapes CC BY-NC-SA 4.0; GeoNames CC BY 4.0 (per Mapof source disclosure)",
+      "derived": true,
+      "attribution": "CShapes 2.0; GeoNames (via Mapof world capitals)",
+      "share_alike": true,
+      "reference_date": "CShapes capital metadata for 1990 period; supplementary points are current/reference coordinates and may need historical confirmation",
+      "known_inaccuracies": [
+        "CShapes capital metadata may not perfectly reflect every capital/seat-of-government distinction on 1990-03-11.",
+        "Nigeria capital manually corrected to Lagos for 1990; verify against a primary historical source.",
+        "Microstate and special-territory capital coordinates are approximate.",
+        "Nauru uses Yaren as seat of government; Nauru has no formally designated capital."
+      ],
+      "commercial_restrictions": "CShapes-derived coordinate data is NC-SA; GeoNames coordinates require CC BY 4.0 attribution.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "entity-registry-1990-03-11.json",
+      "original_dataset": "Derived crosswalk from CShapes 2.0 and Natural Earth 10m Admin 0 Countries 5.1.1, with hand-authored historical status notes",
+      "source_url": "https://icr.ethz.ch/data/cshapes/ ; https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/ ; https://data.geodata.state.gov/guidance/DoS_Bulletin_14-Walvis-Bay-1994.pdf ; https://minurso.unmissions.org/en/background ; https://namibia.un.org/en/175155-uns-role-namibian-independence ; https://treaties.un.org/pages/showDetails.aspx?objid=0800000280209176 ; https://riga.mfa.ee/timeline-of-estonian-latvian-relations/",
+      "license": "Mixed derived database; CShapes-derived records retain CC BY-NC-SA 4.0 requirements; Natural Earth attributes public domain; original factual notes cited in README",
+      "derived": true,
+      "attribution": "CShapes 2.0; Natural Earth; U.S. Department of State Guidance Bulletin No. 14 (1994); other references listed in README",
+      "share_alike": true,
+      "reference_date": "1990-03-11; some geometry and capital supplements are modern approximations",
+      "known_inaccuracies": [
+        "Political status classifications are concise game data, not a full legal history.",
+        "CShapes data does not always include every microstate; 21 supplementary entities are added from Natural Earth approximations.",
+        "Walvis Bay has no independent polygon in this package and remains a locality-only annotation.",
+        "France source geometries include metropolitan France and grouped overseas territories; the entity display name is France.",
+        "Estonia and Latvia are documented as Soviet constituent republics in the USSR briefing, without separate geometry or independence overlays.",
+        "The SADR is a non-selectable claimant reference without separate geometry; Western Sahara itself uses an approximate modern outline."
+      ],
+      "commercial_restrictions": "CShapes-derived registry facts/geometries may be subject to CC BY-NC-SA 4.0; review exact derivative database obligations before commercial distribution.",
+      "accessed_on": "2026-12-03"
+    },
+    {
+      "filename": "successor-states.geojson / successor-entities.json",
+      "original_dataset": "CShapes 2.0 (post-1991 outlines of the Soviet, Yugoslav and Czechoslovak successors, Eritrea, Timor-Leste, South Sudan, Kosovo)",
+      "source_url": "https://icr.ethz.ch/data/cshapes/",
+      "license": "CC BY-NC-SA 4.0",
+      "derived": true,
+      "attribution": "Schvitz et al., CShapes 2.0 (ETH Zurich). Derived files built by tools/build_successors.py.",
+      "share_alike": true,
+      "reference_date": "as stated per outline",
+      "known_inaccuracies": "Country-level outlines only; no internal republic or region borders.",
+      "commercial_restrictions": "Non-commercial use only",
+      "accessed_on": "2026-12"
+    }
+  ]
+}

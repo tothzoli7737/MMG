@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+mmg-web/dist/
+.vite/
+*.tsbuildinfo
+
+# Environment & local editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

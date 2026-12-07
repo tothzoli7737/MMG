@@ -1,0 +1,1505 @@
+{
+ "entities": [
+  {
+   "id": "russia_1991",
+   "common_name": "Russia",
+   "historical_name": "Russian SFSR / Russian Federation",
+   "official_name": "Russian Federation",
+   "aliases": [
+    "Russian Federation",
+    "RSFSR"
+   ],
+   "capital_id": "capital:moscow:russia_1991:365",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Russia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-21. Continuing state of the Soviet Union (game rule, matches the UN seat).",
+   "geometry_ids": [
+    "geom:cshapes:365:1991-12-21"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-12-21 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "ukraine_1991",
+   "common_name": "Ukraine",
+   "historical_name": "Ukrainian SSR",
+   "official_name": "Ukraine",
+   "aliases": [
+    "Ukrainian SSR"
+   ],
+   "capital_id": "capital:kiev:ukraine_1991:369",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Ukraine exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:369:1991-12-26"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-12-26 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "belarus_1991",
+   "common_name": "Belarus",
+   "historical_name": "Byelorussian SSR",
+   "official_name": "Republic of Belarus",
+   "aliases": [
+    "Byelorussia",
+    "Belorussia"
+   ],
+   "capital_id": "capital:minsk:belarus_1991:370",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Belarus exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:370:1991-08-25"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-08-25 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "moldova_1991",
+   "common_name": "Moldova",
+   "historical_name": "Moldavian SSR",
+   "official_name": "Republic of Moldova",
+   "aliases": [
+    "Moldavia"
+   ],
+   "capital_id": "capital:chisinau:moldova_1991:359",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Moldova exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:359:1991-08-25"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-08-25 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "georgia_1991",
+   "common_name": "Georgia",
+   "historical_name": "Georgian SSR",
+   "official_name": "Georgia",
+   "aliases": [
+    "Georgian SSR"
+   ],
+   "capital_id": "capital:t_bilisi:georgia_1991:372",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Georgia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:372:1991-09-06"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-06 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "armenia_1991",
+   "common_name": "Armenia",
+   "historical_name": "Armenian SSR",
+   "official_name": "Republic of Armenia",
+   "aliases": [
+    "Armenian SSR"
+   ],
+   "capital_id": "capital:yerevan:armenia_1991:371",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Armenia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:371:1991-12-26"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-12-26 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "azerbaijan_1991",
+   "common_name": "Azerbaijan",
+   "historical_name": "Azerbaijan SSR",
+   "official_name": "Republic of Azerbaijan",
+   "aliases": [
+    "Azerbaijan SSR"
+   ],
+   "capital_id": "capital:baku:azerbaijan_1991:373",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Azerbaijan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:373:1991-12-26"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-12-26 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "kazakhstan_1991",
+   "common_name": "Kazakhstan",
+   "historical_name": "Kazakh SSR",
+   "official_name": "Republic of Kazakhstan",
+   "aliases": [
+    "Kazakh SSR"
+   ],
+   "capital_id": "capital:almaty:kazakhstan_1991:705",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Kazakhstan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:705:1991-12-26"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-12-26 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "uzbekistan_1991",
+   "common_name": "Uzbekistan",
+   "historical_name": "Uzbek SSR",
+   "official_name": "Republic of Uzbekistan",
+   "aliases": [
+    "Uzbek SSR"
+   ],
+   "capital_id": "capital:tashkent:uzbekistan_1991:704",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Uzbekistan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:704:1991-09-01"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-01 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "turkmenistan_1991",
+   "common_name": "Turkmenistan",
+   "historical_name": "Turkmen SSR",
+   "official_name": "Turkmenistan",
+   "aliases": [
+    "Turkmen SSR"
+   ],
+   "capital_id": "capital:ashgabat:turkmenistan_1991:701",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Turkmenistan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:701:1991-10-27"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-10-27 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "tajikistan_1991",
+   "common_name": "Tajikistan",
+   "historical_name": "Tajik SSR",
+   "official_name": "Republic of Tajikistan",
+   "aliases": [
+    "Tajik SSR"
+   ],
+   "capital_id": "capital:dushanbe:tajikistan_1991:702",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Tajikistan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:702:1991-09-06"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-06 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "kyrgyzstan_1991",
+   "common_name": "Kyrgyzstan",
+   "historical_name": "Kirghiz SSR",
+   "official_name": "Kyrgyz Republic",
+   "aliases": [
+    "Kirghizia",
+    "Kyrgyz Republic"
+   ],
+   "capital_id": "capital:bishkek:kyrgyzstan_1991:703",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Kyrgyzstan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-12-26.",
+   "geometry_ids": [
+    "geom:cshapes:703:1991-09-01"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-01 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "estonia_1991",
+   "common_name": "Estonia",
+   "historical_name": "Estonian SSR",
+   "official_name": "Republic of Estonia",
+   "aliases": [
+    "Estonian SSR"
+   ],
+   "capital_id": "capital:tallinn:estonia_1991:366",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Estonia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-09-06.",
+   "geometry_ids": [
+    "geom:cshapes:366:1991-09-06"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-06 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "latvia_1991",
+   "common_name": "Latvia",
+   "historical_name": "Latvian SSR",
+   "official_name": "Republic of Latvia",
+   "aliases": [
+    "Latvian SSR"
+   ],
+   "capital_id": "capital:riga:latvia_1991:367",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Latvia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1991-09-06.",
+   "geometry_ids": [
+    "geom:cshapes:367:1991-09-06"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-09-06 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "slovenia_1991",
+   "common_name": "Slovenia",
+   "historical_name": "Socialist Republic of Slovenia",
+   "official_name": "Republic of Slovenia",
+   "aliases": [],
+   "capital_id": "capital:ljubljana:slovenia_1991:349",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Slovenia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1992-04-27.",
+   "geometry_ids": [
+    "geom:cshapes:349:1992-04-27"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1992-04-27 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "croatia_1991",
+   "common_name": "Croatia",
+   "historical_name": "Socialist Republic of Croatia",
+   "official_name": "Republic of Croatia",
+   "aliases": [],
+   "capital_id": "capital:zagreb:croatia_1991:344",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Croatia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1992-04-27.",
+   "geometry_ids": [
+    "geom:cshapes:344:1992-04-27"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1992-04-27 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "macedonia_1991",
+   "common_name": "North Macedonia",
+   "historical_name": "Republic of Macedonia",
+   "official_name": "Republic of North Macedonia",
+   "aliases": [
+    "Macedonia",
+    "FYROM"
+   ],
+   "capital_id": "capital:skopje:macedonia_1991:343",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "North Macedonia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2019-01-01. Outline is CShapes' current one; the name dispute with Greece is a status note.",
+   "geometry_ids": [
+    "geom:cshapes:343:1991-11-20"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1991-11-20 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "bosnia_1992",
+   "common_name": "Bosnia and Herzegovina",
+   "historical_name": "Socialist Republic of Bosnia and Herzegovina",
+   "official_name": "Bosnia and Herzegovina",
+   "aliases": [
+    "Bosnia"
+   ],
+   "capital_id": "capital:sarajevo:bosnia_1992:346",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Bosnia and Herzegovina exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1992-04-27.",
+   "geometry_ids": [
+    "geom:cshapes:346:1992-04-27"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1992-04-27 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "fr_yugoslavia_1992",
+   "common_name": "Yugoslavia (Serbia and Montenegro)",
+   "historical_name": "Federal Republic of Yugoslavia",
+   "official_name": "Federal Republic of Yugoslavia",
+   "aliases": [
+    "FR Yugoslavia",
+    "Serbia and Montenegro"
+   ],
+   "capital_id": "capital:belgrade:fr_yugoslavia_1992:345",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Yugoslavia (Serbia and Montenegro) exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1992-04-27. Claimed continuity with the SFRY; the UN did not accept this until 2000.",
+   "geometry_ids": [
+    "geom:cshapes:345:1992-04-27"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1992-04-27 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "serbia_2006",
+   "common_name": "Serbia",
+   "historical_name": "Republic of Serbia",
+   "official_name": "Republic of Serbia",
+   "aliases": [],
+   "capital_id": "capital:belgrade:serbia_2006:340",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Serbia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2006-06-06.",
+   "geometry_ids": [
+    "geom:cshapes:340:2006-06-06"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 2006-06-06 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "montenegro_2006",
+   "common_name": "Montenegro",
+   "historical_name": "Republic of Montenegro",
+   "official_name": "Montenegro",
+   "aliases": [],
+   "capital_id": "capital:podgorica:montenegro_2006:341",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Montenegro exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2006-06-12.",
+   "geometry_ids": [
+    "geom:cshapes:341:2006-06-12"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 2006-06-12 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "kosovo_2008",
+   "common_name": "Kosovo",
+   "historical_name": "Kosovo",
+   "official_name": "Republic of Kosovo",
+   "aliases": [],
+   "capital_id": "capital:pristina:kosovo_2008:347",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Kosovo exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2008-02-20. Independence is recognised by some states and rejected by others.",
+   "geometry_ids": [
+    "geom:cshapes:347:2008-02-20"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 2008-02-20 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "czech_republic_1993",
+   "common_name": "Czech Republic",
+   "historical_name": "Czech Socialist Republic",
+   "official_name": "Czech Republic",
+   "aliases": [
+    "Czechia"
+   ],
+   "capital_id": "capital:prague:czech_republic_1993:316",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Czech Republic exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1993-01-01.",
+   "geometry_ids": [
+    "geom:cshapes:316:1993-01-01"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1993-01-01 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "slovakia_1993",
+   "common_name": "Slovakia",
+   "historical_name": "Slovak Socialist Republic",
+   "official_name": "Slovak Republic",
+   "aliases": [],
+   "capital_id": "capital:bratislava:slovakia_1993:317",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Slovakia exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1993-01-01.",
+   "geometry_ids": [
+    "geom:cshapes:317:1993-01-01"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1993-01-01 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "eritrea_1993",
+   "common_name": "Eritrea",
+   "historical_name": "Eritrea",
+   "official_name": "State of Eritrea",
+   "aliases": [],
+   "capital_id": "capital:asmara:eritrea_1993:531",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Eritrea exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 1993-05-24.",
+   "geometry_ids": [
+    "geom:cshapes:531:1993-05-24"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 1993-05-24 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "east_timor_2002",
+   "common_name": "Timor-Leste",
+   "historical_name": "East Timor",
+   "official_name": "Democratic Republic of Timor-Leste",
+   "aliases": [
+    "East Timor"
+   ],
+   "capital_id": "capital:dili:east_timor_2002:860",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "Timor-Leste exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2002-05-20.",
+   "geometry_ids": [
+    "geom:cshapes:860:2002-05-20"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 2002-05-20 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "south_sudan_2011",
+   "common_name": "South Sudan",
+   "historical_name": "Southern Sudan",
+   "official_name": "Republic of South Sudan",
+   "aliases": [],
+   "capital_id": "capital:juba:south_sudan_2011:626",
+   "parent_id": null,
+   "selectable": true,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "briefing": "South Sudan exists as a state from the date an event in the register creates it. Outline: CShapes 2.0 as of 2011-07-09.",
+   "geometry_ids": [
+    "geom:cshapes:626:2011-07-09"
+   ],
+   "overlay_ids": [],
+   "confidence_notes": [
+    "CShapes 2.0 outline valid 2011-07-09 onward; borders shown are the post-split ones."
+   ]
+  },
+  {
+   "id": "european_federation_hypothetical",
+   "common_name": "European Federation",
+   "historical_name": "European Federation",
+   "official_name": "European Federation (hypothetical)",
+   "aliases": [],
+   "capital_id": null,
+   "parent_id": null,
+   "selectable": false,
+   "sovereignty": "sovereign",
+   "administration": "self_administered",
+   "autonomy": "none",
+   "claims": [],
+   "disputed": false,
+   "dormant": true,
+   "geometry_ids": [],
+   "overlay_ids": [],
+   "briefing": "A hypothetical federal state; it exists only in the what-if where the EU federalises.",
+   "confidence_notes": [
+    "Hypothetical; has no outline of its own."
+   ]
+  }
+ ],
+ "capitals": [
+  {
+   "id": "capital:moscow:russia_1991:365",
+   "entity_id": "russia_1991",
+   "name": "Moscow",
+   "lon": 37.6156,
+   "lat": 55.7522,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:kiev:ukraine_1991:369",
+   "entity_id": "ukraine_1991",
+   "name": "Kiev",
+   "lon": 30.5167,
+   "lat": 50.4333,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:minsk:belarus_1991:370",
+   "entity_id": "belarus_1991",
+   "name": "Minsk",
+   "lon": 27.5667,
+   "lat": 53.9,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:chisinau:moldova_1991:359",
+   "entity_id": "moldova_1991",
+   "name": "Chisinau",
+   "lon": 28.8575,
+   "lat": 47.0056,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:t_bilisi:georgia_1991:372",
+   "entity_id": "georgia_1991",
+   "name": "T'bilisi",
+   "lon": 44.7908,
+   "lat": 41.725,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:yerevan:armenia_1991:371",
+   "entity_id": "armenia_1991",
+   "name": "Yerevan",
+   "lon": 44.5136,
+   "lat": 40.1811,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:baku:azerbaijan_1991:373",
+   "entity_id": "azerbaijan_1991",
+   "name": "Baku",
+   "lon": 49.8822,
+   "lat": 40.3953,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:almaty:kazakhstan_1991:705",
+   "entity_id": "kazakhstan_1991",
+   "name": "Almaty",
+   "lon": 76.915,
+   "lat": 43.325,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:tashkent:uzbekistan_1991:704",
+   "entity_id": "uzbekistan_1991",
+   "name": "Tashkent",
+   "lon": 69.25,
+   "lat": 41.3167,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:ashgabat:turkmenistan_1991:701",
+   "entity_id": "turkmenistan_1991",
+   "name": "Ashgabat",
+   "lon": 58.3833,
+   "lat": 37.95,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:dushanbe:tajikistan_1991:702",
+   "entity_id": "tajikistan_1991",
+   "name": "Dushanbe",
+   "lon": 68.7739,
+   "lat": 38.56,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:bishkek:kyrgyzstan_1991:703",
+   "entity_id": "kyrgyzstan_1991",
+   "name": "Bishkek",
+   "lon": 74.6003,
+   "lat": 42.8731,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:tallinn:estonia_1991:366",
+   "entity_id": "estonia_1991",
+   "name": "Tallinn",
+   "lon": 24.7281,
+   "lat": 59.4339,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:riga:latvia_1991:367",
+   "entity_id": "latvia_1991",
+   "name": "Riga",
+   "lon": 24.1333,
+   "lat": 56.9667,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:ljubljana:slovenia_1991:349",
+   "entity_id": "slovenia_1991",
+   "name": "Ljubljana",
+   "lon": 14.5144,
+   "lat": 46.0553,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:zagreb:croatia_1991:344",
+   "entity_id": "croatia_1991",
+   "name": "Zagreb",
+   "lon": 15.9819,
+   "lat": 45.815,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:skopje:macedonia_1991:343",
+   "entity_id": "macedonia_1991",
+   "name": "Skopje",
+   "lon": 21.428,
+   "lat": 41.9973,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:sarajevo:bosnia_1992:346",
+   "entity_id": "bosnia_1992",
+   "name": "Sarajevo",
+   "lon": 18.3833,
+   "lat": 43.85,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:belgrade:fr_yugoslavia_1992:345",
+   "entity_id": "fr_yugoslavia_1992",
+   "name": "Belgrade",
+   "lon": 20.4681,
+   "lat": 44.8186,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:belgrade:serbia_2006:340",
+   "entity_id": "serbia_2006",
+   "name": "Belgrade",
+   "lon": 20.4681,
+   "lat": 44.8186,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:podgorica:montenegro_2006:341",
+   "entity_id": "montenegro_2006",
+   "name": "Podgorica",
+   "lon": 19.2636,
+   "lat": 42.4411,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:pristina:kosovo_2008:347",
+   "entity_id": "kosovo_2008",
+   "name": "Pristina",
+   "lon": 21.1667,
+   "lat": 42.6667,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:prague:czech_republic_1993:316",
+   "entity_id": "czech_republic_1993",
+   "name": "Prague",
+   "lon": 14.4667,
+   "lat": 50.0833,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:bratislava:slovakia_1993:317",
+   "entity_id": "slovakia_1993",
+   "name": "Bratislava",
+   "lon": 17.1167,
+   "lat": 48.15,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:asmara:eritrea_1993:531",
+   "entity_id": "eritrea_1993",
+   "name": "Asmara",
+   "lon": 38.9333,
+   "lat": 15.3333,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:dili:east_timor_2002:860",
+   "entity_id": "east_timor_2002",
+   "name": "Dili",
+   "lon": 125.574,
+   "lat": -8.55861,
+   "approximate": true,
+   "point_type": "capital"
+  },
+  {
+   "id": "capital:juba:south_sudan_2011:626",
+   "entity_id": "south_sudan_2011",
+   "name": "Juba",
+   "lon": 31.6,
+   "lat": 4.85,
+   "approximate": true,
+   "point_type": "capital"
+  }
+ ],
+ "labels": [
+  {
+   "type": "Feature",
+   "id": "label:russia_1991",
+   "properties": {
+    "id": "label:russia_1991",
+    "entity_id": "russia_1991",
+    "text": "Russia",
+    "priority": 1,
+    "min_zoom": 2.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     60.0,
+     61.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:ukraine_1991",
+   "properties": {
+    "id": "label:ukraine_1991",
+    "entity_id": "ukraine_1991",
+    "text": "Ukraine",
+    "priority": 2,
+    "min_zoom": 3.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.1649115,
+     48.378877
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:belarus_1991",
+   "properties": {
+    "id": "label:belarus_1991",
+    "entity_id": "belarus_1991",
+    "text": "Belarus",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.952727000000003,
+     53.709668
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:moldova_1991",
+   "properties": {
+    "id": "label:moldova_1991",
+    "entity_id": "moldova_1991",
+    "text": "Moldova",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.3831395,
+     46.962189
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:georgia_1991",
+   "properties": {
+    "id": "label:georgia_1991",
+    "entity_id": "georgia_1991",
+    "text": "Georgia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     43.356890500000006,
+     42.316381500000006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:armenia_1991",
+   "properties": {
+    "id": "label:armenia_1991",
+    "entity_id": "armenia_1991",
+    "text": "Armenia",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.037334,
+     40.069849500000004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:azerbaijan_1991",
+   "properties": {
+    "id": "label:azerbaijan_1991",
+    "entity_id": "azerbaijan_1991",
+    "text": "Azerbaijan",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.698968,
+     40.1447795
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:kazakhstan_1991",
+   "properties": {
+    "id": "label:kazakhstan_1991",
+    "entity_id": "kazakhstan_1991",
+    "text": "Kazakhstan",
+    "priority": 1,
+    "min_zoom": 2.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     67.0,
+     48.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:uzbekistan_1991",
+   "properties": {
+    "id": "label:uzbekistan_1991",
+    "entity_id": "uzbekistan_1991",
+    "text": "Uzbekistan",
+    "priority": 2,
+    "min_zoom": 3.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     64.582518,
+     41.377353
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:turkmenistan_1991",
+   "properties": {
+    "id": "label:turkmenistan_1991",
+    "entity_id": "turkmenistan_1991",
+    "text": "Turkmenistan",
+    "priority": 2,
+    "min_zoom": 3.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     59.556782,
+     38.971082
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:tajikistan_1991",
+   "properties": {
+    "id": "label:tajikistan_1991",
+    "entity_id": "tajikistan_1991",
+    "text": "Tajikistan",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     71.27641600000001,
+     38.8605495
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:kyrgyzstan_1991",
+   "properties": {
+    "id": "label:kyrgyzstan_1991",
+    "entity_id": "kyrgyzstan_1991",
+    "text": "Kyrgyzstan",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     74.765541,
+     41.2061865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:estonia_1991",
+   "properties": {
+    "id": "label:estonia_1991",
+    "entity_id": "estonia_1991",
+    "text": "Estonia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.80225,
+     58.593951000000004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:latvia_1991",
+   "properties": {
+    "id": "label:latvia_1991",
+    "entity_id": "latvia_1991",
+    "text": "Latvia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.602286,
+     56.8793995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:slovenia_1991",
+   "properties": {
+    "id": "label:slovenia_1991",
+    "entity_id": "slovenia_1991",
+    "text": "Slovenia",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.991943,
+     46.1510315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:croatia_1991",
+   "properties": {
+    "id": "label:croatia_1991",
+    "entity_id": "croatia_1991",
+    "text": "Croatia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.9819,
+     45.815
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:macedonia_1991",
+   "properties": {
+    "id": "label:macedonia_1991",
+    "entity_id": "macedonia_1991",
+    "text": "North Macedonia",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.7448955,
+     41.6074225
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:bosnia_1992",
+   "properties": {
+    "id": "label:bosnia_1992",
+    "entity_id": "bosnia_1992",
+    "text": "Bosnia and Herzegovina",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.6801865,
+     43.917277
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:fr_yugoslavia_1992",
+   "properties": {
+    "id": "label:fr_yugoslavia_1992",
+    "entity_id": "fr_yugoslavia_1992",
+    "text": "Yugoslavia (Serbia and Montenegro)",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.7249315,
+     44.0150545
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:serbia_2006",
+   "properties": {
+    "id": "label:serbia_2006",
+    "entity_id": "serbia_2006",
+    "text": "Serbia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.9048735,
+     44.01875
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:montenegro_2006",
+   "properties": {
+    "id": "label:montenegro_2006",
+    "entity_id": "montenegro_2006",
+    "text": "Montenegro",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.408027500000003,
+     42.7024865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:kosovo_2008",
+   "properties": {
+    "id": "label:kosovo_2008",
+    "entity_id": "kosovo_2008",
+    "text": "Kosovo",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.906008,
+     42.5647675
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:czech_republic_1993",
+   "properties": {
+    "id": "label:czech_republic_1993",
+    "entity_id": "czech_republic_1993",
+    "text": "Czech Republic",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.475488499999999,
+     49.817419
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:slovakia_1993",
+   "properties": {
+    "id": "label:slovakia_1993",
+    "entity_id": "slovakia_1993",
+    "text": "Slovakia",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.703739,
+     48.669163499999996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:eritrea_1993",
+   "properties": {
+    "id": "label:eritrea_1993",
+    "entity_id": "eritrea_1993",
+    "text": "Eritrea",
+    "priority": 2,
+    "min_zoom": 4.0,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.9333,
+     15.3333
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:east_timor_2002",
+   "properties": {
+    "id": "label:east_timor_2002",
+    "entity_id": "east_timor_2002",
+    "text": "Timor-Leste",
+    "priority": 2,
+    "min_zoom": 4.5,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.1264045,
+     -8.880341999999999
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "label:south_sudan_2011",
+   "properties": {
+    "id": "label:south_sudan_2011",
+    "entity_id": "south_sudan_2011",
+    "text": "South Sudan",
+    "priority": 2,
+    "min_zoom": 3.2,
+    "method": "centre of largest part",
+    "verified": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.036572,
+     7.8353175
+    ]
+   }
+  }
+ ],
+ "source": "CShapes 2.0 (CC BY-NC-SA 4.0), see data-source-manifest.json"
+}
