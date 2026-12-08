@@ -132,16 +132,31 @@ export function AtlasMap({
   const onSelectRef = useRef(onSelectEntity);
   onSelectRef.current = onSelectEntity;
 
+  const isGermanyUnified = !gameState.countries['east_germany_1990'];
+  const isUssrDissolved = gameState.triggeredEventIds.includes('evt_ussr_dissolved');
+  const independentRepIdsKey = Object.values(gameState.republics)
+    .filter((r) => r.status === 'independent' && r.id !== 'lithuania_1990')
+    .map((r) => r.id)
+    .sort()
+    .join(',');
+
   const visibleLabels = useMemo(() => {
-    return geo.labels.filter((l) => {
-      if (l.properties.entity_id === 'east_germany_1990' && !gameState.countries['east_germany_1990']) {
-        return false;
-      }
+    const indepSet = new Set(independentRepIdsKey ? independentRepIdsKey.split(',') : []);
+    const baseLabels = geo.labels.filter((l) => {
+      const eid = l.properties.entity_id;
+      if (eid === 'east_germany_1990' && isGermanyUnified) return false;
+      if (eid === 'ussr_1990' && isUssrDissolved) return false;
+      return true;
+    });
+    const activeRepLabels = geo.republicLabels.filter((l) => indepSet.has(l.properties.entity_id));
+    const combined = [...baseLabels, ...activeRepLabels];
+
+    return combined.filter((l) => {
       if (zoom < 2.6) return l.properties.priority === 1 && l.properties.min_zoom <= 2.5;
       if (zoom < 4.2) return l.properties.min_zoom <= 4.0;
       return l.properties.min_zoom <= zoom + 0.5;
     });
-  }, [geo.labels, zoom, gameState.countries]);
+  }, [geo.labels, geo.republicLabels, zoom, isGermanyUnified, isUssrDissolved, independentRepIdsKey]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -284,9 +299,9 @@ export function AtlasMap({
             ['get', 'entity_id'],
             'lithuania_1990',
             '#92400e',
-            '#475569',
+            '#64748b',
           ],
-          'line-width': 1.8,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.7, 6, 1.6],
         },
       });
 
@@ -326,8 +341,12 @@ export function AtlasMap({
           return String(overlayHits[0].properties?.entity_id ?? '');
         }
         const repHits = map.queryRenderedFeatures(point, { layers: ['republics-fill'] });
-        if (repHits.length > 0 && map.getZoom() >= 2.2) {
-          return String(repHits[0].properties?.entity_id ?? '');
+        if (repHits.length > 0) {
+          const repEid = String(repHits[0].properties?.entity_id ?? '');
+          const repState = gameStateRef.current.republics[repEid];
+          if (repState?.status === 'independent' || map.getZoom() >= 2.2) {
+            return repEid;
+          }
         }
         const countryHits = map.queryRenderedFeatures(point, { layers: ['countries-fill'] });
         if (countryHits.length > 0) {
@@ -341,7 +360,8 @@ export function AtlasMap({
         const eid = pickLayerEntity(e.point);
         map.getCanvas().style.cursor = eid ? 'pointer' : '';
         if (eid && geo.entitiesById[eid]) {
-          setHoveredName(geo.entitiesById[eid].common_name);
+          const simName = gameStateRef.current.countries[eid]?.name ?? gameStateRef.current.republics[eid]?.name;
+          setHoveredName(simName ?? geo.entitiesById[eid].common_name);
         } else {
           setHoveredName(null);
         }
@@ -375,13 +395,8 @@ export function AtlasMap({
     };
   }, [geo]);
 
-  const isGermanyUnified = !gameState.countries['east_germany_1990'];
-  const isUssrDissolved = gameState.triggeredEventIds.includes('evt_ussr_dissolved');
-  const independentRepIdsKey = Object.values(gameState.republics)
-    .filter((r) => r.status === 'independent' && r.id !== 'lithuania_1990')
-    .map((r) => r.id)
-    .sort()
-    .join(',');
+  const gameStateRef = useRef(gameState);
+  gameStateRef.current = gameState;
 
   // Update GeoJSON sources when major border-changing events occur (German reunification / USSR dissolution)
   useEffect(() => {
@@ -429,6 +444,13 @@ export function AtlasMap({
         : ltRep?.blockadedByMoscow
           ? '#ef4444'
           : '#facc15';
+    map.setPaintProperty('overlays-border', 'line-color', [
+      'match',
+      ['get', 'entity_id'],
+      'lithuania_1990',
+      ltRep?.status === 'independent' ? '#334155' : '#92400e',
+      '#64748b',
+    ]);
     map.setPaintProperty('overlays-fill', 'fill-color', [
       'match',
       ['get', 'entity_id'],

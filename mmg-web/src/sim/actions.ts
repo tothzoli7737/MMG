@@ -1,3 +1,4 @@
+import { activateSuccessorCountry } from './engine';
 import type {
   ActionResult,
   BlocId,
@@ -818,6 +819,7 @@ export function negotiateRepublic(
   }
   rep.status = 'independent';
   rep.blockadedByMoscow = false;
+  activateSuccessorCountry(next, rep);
   player.economy.gdpBn = Number((player.economy.gdpBn * (1 - rep.gdpSharePct / 100)).toFixed(1));
   player.economy.populationM = Number((player.economy.populationM - rep.populationM).toFixed(2));
   if (republicId === 'lithuania_1990' && next.relations['lithuania_1990']) {

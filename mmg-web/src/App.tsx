@@ -23,7 +23,7 @@ import { loadGeographyBundle, type LoadedGeographyBundle } from './map/geoData';
 import { deleteSave, listSaves, saveGame, validateImportedSave, type SaveSlot } from './persistence/saves';
 import { formatSimDate } from './sim/calendar';
 import { advanceDays, resolveEventChoice } from './sim/engine';
-import { createInitialGameState } from './sim/initialData';
+import { createInitialGameState, ensureRegistryCountries } from './sim/initialData';
 import type { ActionResult, GameSettings, GameState, NotificationCategory, PlayableCountryId, SpeedSetting } from './sim/types';
 import { CampaignSummaryModal } from './ui/CampaignSummaryModal';
 import { DiplomacyPanel } from './ui/DiplomacyPanel';
@@ -205,7 +205,7 @@ export function App() {
   }, [geo, searchQuery]);
 
   const handleStartNew = (playerId: PlayableCountryId) => {
-    const initial = createInitialGameState(playerId);
+    const initial = createInitialGameState(playerId, 19900311, geo?.searchableEntities ?? []);
     setGameState(initial);
     setSelectedEntityId(playerId);
     setActiveTab('politics');
@@ -235,7 +235,10 @@ export function App() {
   const handleImportJson = async (file: File) => {
     try {
       const text = await file.text();
-      const validated = validateImportedSave(JSON.parse(text));
+      const validated = ensureRegistryCountries(
+        validateImportedSave(JSON.parse(text)),
+        geo?.searchableEntities ?? []
+      );
       setGameState(validated);
       setSelectedEntityId(validated.playerId);
       setToast({ ok: true, text: 'Imported campaign JSON (paused for safety).' });
@@ -284,8 +287,12 @@ export function App() {
           saves={saves}
           onStartNew={handleStartNew}
           onLoadSave={(slot) => {
-            setGameState({ ...structuredClone(slot.state), speed: 0 });
-            setSelectedEntityId(slot.state.playerId);
+            const loaded = ensureRegistryCountries(
+              { ...structuredClone(slot.state), speed: 0 },
+              geo.searchableEntities
+            );
+            setGameState(loaded);
+            setSelectedEntityId(loaded.playerId);
             void audioManager.playIfUnmuted();
           }}
           onImportJson={handleImportJson}

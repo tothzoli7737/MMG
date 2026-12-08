@@ -19,7 +19,7 @@ export function gradeFromScore(score: number): InfraGrade {
   return 'F';
 }
 
-function makeDefaultTier1Country(
+export function makeDefaultTier1Country(
   id: string,
   name: string,
   opts: {
@@ -331,7 +331,7 @@ function createInitialRepublics(): Record<string, SovietRepublicState> {
   return Object.fromEntries(list.map((r) => [r.id, r]));
 }
 
-function makeRelation(
+export function makeRelation(
   targetId: string,
   stance: number,
   overrides: Partial<BilateralRelation> = {}
@@ -355,9 +355,64 @@ function makeRelation(
   };
 }
 
+export const DORMANT_SUCCESSOR_IDS = new Set([
+  'russia_1991',
+  'ukraine_1991',
+  'belarus_1991',
+  'moldova_1991',
+  'georgia_1991',
+  'armenia_1991',
+  'azerbaijan_1991',
+  'kazakhstan_1991',
+  'uzbekistan_1991',
+  'turkmenistan_1991',
+  'tajikistan_1991',
+  'kyrgyzstan_1991',
+  'estonia_1991',
+  'latvia_1991',
+]);
+
+export function ensureRegistryCountries(
+  state: GameState,
+  entities: Array<{ id: string; common_name: string; selectable?: boolean }>
+): GameState {
+  const next = state;
+  const isPlayerUssr = next.playerId === 'ussr_1990';
+  for (const ent of entities) {
+    if (ent.selectable === false) continue;
+    if (ent.id === next.playerId) continue;
+    if (DORMANT_SUCCESSOR_IDS.has(ent.id)) continue;
+    if (!next.countries[ent.id]) {
+      next.countries[ent.id] = {
+        ...makeDefaultTier1Country(ent.id, ent.common_name, {
+          gdpBn: 18,
+          popM: 8.0,
+          growth: 2.0,
+          inflation: 6.0,
+          unemp: 6.5,
+          debtBn: 6,
+          power: 22,
+          liberties: 55,
+          ownership: 'mixed',
+          blocs: [],
+          infraScore: 52,
+        }),
+        tier: 'tier2',
+      };
+    }
+    if (!next.relations[ent.id]) {
+      next.relations[ent.id] = makeRelation(ent.id, 5, {
+        recognizedPlayer: isPlayerUssr,
+      });
+    }
+  }
+  return next;
+}
+
 export function createInitialGameState(
   playerId: PlayableCountryId,
-  seed = 19900311
+  seed = 19900311,
+  registryEntities: Array<{ id: string; common_name: string; selectable?: boolean }> = []
 ): GameState {
   const lithuania = createLithuaniaPlayer();
   const ussr = createUssrPlayer();
@@ -504,54 +559,57 @@ export function createInitialGameState(
           body: 'Vilnius has broken ranks on 11 March 1990. Consumer shortages are biting across the Union, Estonia and Latvia are watching closely, and the Congress of People’s Deputies faces an existential constitutional crisis.',
         };
 
-  return {
-    version: 1,
-    playerId,
-    date: { ...START_DATE },
-    dayCount: 0,
-    speed: 0,
-    endlessMode: false,
-    arcCompleted: false,
-    countries,
-    republics: createInitialRepublics(),
-    relations,
-    blocMembers,
-    triggeredEventIds: ['evt_1990_03_11_start'],
-    notifications: [
-      {
-        id: openingHeadline.id,
-        dayCount: 0,
-        date: { ...START_DATE },
-        title: openingHeadline.title,
-        body: openingHeadline.body,
-        category: 'political',
-        severity: 'critical',
-        affectedIds: ['lithuania_1990', 'ussr_1990'],
-        requiresDecision: false,
-        resolved: true,
-      },
-    ],
-    historyLog: [
-      {
-        dayCount: 0,
-        date: { ...START_DATE },
-        category: 'political',
-        summary: openingHeadline.title,
-      },
-    ],
-    historySnapshots: [
-      {
-        dayCount: 0,
-        date: { ...START_DATE },
-        gdpBn: countries[playerId].economy.gdpBn,
-        inflationPct: countries[playerId].economy.inflationPct,
-        stability: countries[playerId].politics.stability,
-        legitimacy: countries[playerId].politics.legitimacy,
-        recognizedCount: Object.values(relations).filter((r) => r.recognizedPlayer).length,
-        energySupply: countries[playerId].economy.energySupply,
-        goodsSupply: countries[playerId].economy.goodsSupply,
-      },
-    ],
-    rngState: seed,
-  };
+  return ensureRegistryCountries(
+    {
+      version: 1,
+      playerId,
+      date: { ...START_DATE },
+      dayCount: 0,
+      speed: 0,
+      endlessMode: false,
+      arcCompleted: false,
+      countries,
+      republics: createInitialRepublics(),
+      relations,
+      blocMembers,
+      triggeredEventIds: ['evt_1990_03_11_start'],
+      notifications: [
+        {
+          id: openingHeadline.id,
+          dayCount: 0,
+          date: { ...START_DATE },
+          title: openingHeadline.title,
+          body: openingHeadline.body,
+          category: 'political',
+          severity: 'critical',
+          affectedIds: ['lithuania_1990', 'ussr_1990'],
+          requiresDecision: false,
+          resolved: true,
+        },
+      ],
+      historyLog: [
+        {
+          dayCount: 0,
+          date: { ...START_DATE },
+          category: 'political',
+          summary: openingHeadline.title,
+        },
+      ],
+      historySnapshots: [
+        {
+          dayCount: 0,
+          date: { ...START_DATE },
+          gdpBn: countries[playerId].economy.gdpBn,
+          inflationPct: countries[playerId].economy.inflationPct,
+          stability: countries[playerId].politics.stability,
+          legitimacy: countries[playerId].politics.legitimacy,
+          recognizedCount: Object.values(relations).filter((r) => r.recognizedPlayer).length,
+          energySupply: countries[playerId].economy.energySupply,
+          goodsSupply: countries[playerId].economy.goodsSupply,
+        },
+      ],
+      rngState: seed,
+    },
+    registryEntities
+  );
 }

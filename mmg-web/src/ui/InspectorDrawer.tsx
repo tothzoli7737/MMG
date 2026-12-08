@@ -23,13 +23,17 @@ export function InspectorDrawer({ entity, gameState, onClose, onApply }: Props) 
   const simRepublic = gameState.republics[entity.id];
   const rel = gameState.relations[entity.id];
   const isPlayer = entity.id === gameState.playerId;
+  const displayName = simCountry?.name ?? simRepublic?.name ?? entity.common_name;
+  const isLithuaniaIndependent =
+    gameState.playerId === 'lithuania_1990' &&
+    gameState.republics['lithuania_1990']?.status === 'independent';
 
   return (
     <aside className="flex h-full w-80 shrink-0 flex-col border-l border-slate-800 bg-slate-900/95 text-xs text-slate-200 shadow-2xl">
       <div className="flex items-start justify-between border-b border-slate-800 px-3.5 py-3">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-slate-100">{entity.common_name}</h2>
+            <h2 className="text-sm font-bold text-slate-100">{displayName}</h2>
             {isPlayer && (
               <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200">
                 PLAYER
@@ -170,7 +174,7 @@ export function InspectorDrawer({ entity, gameState, onClose, onApply }: Props) 
               </span>
             </div>
             <div className="grid grid-cols-2 gap-1 text-[10px]">
-              {gameState.playerId === 'lithuania_1990' && !rel.recognizedPlayer && (
+              {gameState.playerId === 'lithuania_1990' && !isLithuaniaIndependent && !rel.recognizedPlayer && (
                 <button
                   onClick={() => {
                     const { state, result } = seekRecognition(gameState, rel.targetId);

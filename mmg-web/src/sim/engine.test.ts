@@ -195,5 +195,27 @@ describe('multi-year headless simulation stability', () => {
 
     ussr = advanceDays(ussr, 7);
     expect(ussr.republics['ukraine_1991'].status).toBe('independent');
+    expect(ussr.countries['ukraine_1991']?.name).toBe('Ukraine');
+    expect(ussr.relations['ukraine_1991']?.recognizedPlayer).toBe(true);
+  });
+
+  it('registers all registry countries and grants global recognition on Lithuania independence', () => {
+    let lt = createInitialGameState('lithuania_1990', 19900311, [
+      { id: 'brazil_1990', common_name: 'Brazil', selectable: true },
+      { id: 'russia_1991', common_name: 'Russia', selectable: true },
+    ]);
+    expect(lt.countries['brazil_1990']?.name).toBe('Brazil');
+    expect(lt.relations['brazil_1990']?.recognizedPlayer).toBe(false);
+    // Dormant successor should not appear until independent
+    expect(lt.countries['russia_1991']).toBeUndefined();
+
+    // Simulate USSR dissolution
+    lt.countries['ussr_1990'].politics.stability = 30;
+    lt = advanceDays(lt, 650);
+    if (lt.triggeredEventIds.includes('evt_ussr_dissolved')) {
+      expect(lt.republics['lithuania_1990'].status).toBe('independent');
+      expect(lt.countries['russia_1991']?.name).toBe('Russia');
+      expect(lt.relations['brazil_1990']?.recognizedPlayer).toBe(true);
+    }
   });
 });

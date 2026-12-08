@@ -49,6 +49,7 @@ export interface LoadedGeographyBundle {
   sovietRepublics: GeoJSON.FeatureCollection;
   capitals: GeoJSON.FeatureCollection;
   labels: LabelPointFeature[];
+  republicLabels: LabelPointFeature[];
   entitiesById: Record<string, EntityRecord>;
   searchableEntities: EntityRecord[];
 }
@@ -162,6 +163,38 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       .filter((e) => e.selectable)
       .sort((a, b) => a.common_name.localeCompare(b.common_name));
 
+    const REP_LABEL_COORDS: Record<string, { text: string; coords: [number, number]; minZoom: number; prio: number }> = {
+      russia_1991: { text: 'Russia', coords: [60, 61], minZoom: 1.5, prio: 1 },
+      ukraine_1991: { text: 'Ukraine', coords: [31.5, 49.0], minZoom: 2.8, prio: 1 },
+      belarus_1991: { text: 'Belarus', coords: [28.0, 53.7], minZoom: 3.4, prio: 2 },
+      moldova_1991: { text: 'Moldova', coords: [28.5, 47.2], minZoom: 4.4, prio: 2 },
+      estonia_1991: { text: 'Estonia', coords: [25.5, 58.7], minZoom: 3.6, prio: 2 },
+      latvia_1991: { text: 'Latvia', coords: [24.9, 56.9], minZoom: 3.6, prio: 2 },
+      georgia_1991: { text: 'Georgia', coords: [43.5, 42.1], minZoom: 4.0, prio: 2 },
+      armenia_1991: { text: 'Armenia', coords: [44.8, 40.3], minZoom: 4.5, prio: 2 },
+      azerbaijan_1991: { text: 'Azerbaijan', coords: [47.8, 40.3], minZoom: 4.2, prio: 2 },
+      kazakhstan_1991: { text: 'Kazakhstan', coords: [67.0, 48.5], minZoom: 2.4, prio: 1 },
+      uzbekistan_1991: { text: 'Uzbekistan', coords: [64.5, 41.5], minZoom: 3.4, prio: 2 },
+      turkmenistan_1991: { text: 'Turkmenistan', coords: [59.0, 39.2], minZoom: 3.6, prio: 2 },
+      tajikistan_1991: { text: 'Tajikistan', coords: [71.0, 38.8], minZoom: 4.2, prio: 2 },
+      kyrgyzstan_1991: { text: 'Kyrgyzstan', coords: [74.5, 41.4], minZoom: 4.0, prio: 2 },
+    };
+
+    const republicLabels: LabelPointFeature[] = Object.entries(REP_LABEL_COORDS).map(([eid, info]) => ({
+      type: 'Feature',
+      id: `label:${eid}`,
+      properties: {
+        id: `label:${eid}`,
+        entity_id: eid,
+        text: info.text,
+        priority: info.prio,
+        min_zoom: info.minZoom,
+        method: 'republic-anchor',
+        verified: true,
+      },
+      geometry: { type: 'Point', coordinates: info.coords },
+    }));
+
     return {
       land,
       lakes,
@@ -171,6 +204,7 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       sovietRepublics,
       capitals: capitalsJson,
       labels: labelsJson.features,
+      republicLabels,
       entitiesById,
       searchableEntities,
     };

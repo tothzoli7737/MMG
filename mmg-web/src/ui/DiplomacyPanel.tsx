@@ -32,8 +32,19 @@ const BLOC_LABELS: { id: BlocId; name: string }[] = [
 export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
   const [tab, setTab] = useState<'bilateral' | 'blocs' | 'republics'>('bilateral');
   const [filter, setFilter] = useState<'all' | 'partners' | 'hostile'>('all');
+  const [countrySearch, setCountrySearch] = useState('');
   const player = gameState.countries[gameState.playerId];
-  const allRelations = Object.values(gameState.relations).sort((a, b) => b.stance - a.stance);
+  const isLithuaniaIndependent =
+    gameState.playerId === 'lithuania_1990' &&
+    gameState.republics['lithuania_1990']?.status === 'independent';
+
+  const allRelations = Object.values(gameState.relations).sort((a, b) => {
+    const ca = gameState.countries[a.targetId];
+    const cb = gameState.countries[b.targetId];
+    const tierDiff = (ca?.tier === 'tier1' ? 0 : 1) - (cb?.tier === 'tier1' ? 0 : 1);
+    if (tierDiff !== 0) return tierDiff;
+    return b.stance - a.stance;
+  });
   const tradeCount = allRelations.filter((r) => r.tradePact).length;
   const energyCount = allRelations.filter((r) => r.energyDeal).length;
   const guaranteeCount = allRelations.filter((r) => r.securityGuarantee).length;
@@ -41,11 +52,17 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
     (r) => r.atWar || r.sanctionsOnTarget || r.sanctionsFromTarget || r.blockadeFromTarget || r.blockadeOnTarget
   ).length;
 
-  const relations = allRelations.filter((r) => {
-    if (filter === 'partners') return r.recognizedPlayer || r.tradePact || r.energyDeal || r.securityGuarantee;
-    if (filter === 'hostile') return r.atWar || r.sanctionsOnTarget || r.sanctionsFromTarget || r.blockadeFromTarget || r.stance < -20;
-    return true;
-  });
+  const q = countrySearch.trim().toLowerCase();
+  const relations = allRelations
+    .filter((r) => {
+      const target = gameState.countries[r.targetId];
+      if (!target) return false;
+      if (q && !target.name.toLowerCase().includes(q)) return false;
+      if (filter === 'partners') return r.recognizedPlayer || r.tradePact || r.energyDeal || r.securityGuarantee;
+      if (filter === 'hostile') return r.atWar || r.sanctionsOnTarget || r.sanctionsFromTarget || r.blockadeFromTarget || r.stance < -20;
+      return true;
+    })
+    .slice(0, q ? 40 : 25);
 
   return (
     <div className="space-y-3 text-xs text-slate-200">
@@ -98,8 +115,21 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
         );
       })()}
 
+      {isLithuaniaIndependent && (
+        <div className="rounded border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200">
+          <strong>Sovereign Independence Secured:</strong> Global recognition achieved. Focus on bilateral trade, energy security, and EU / NATO accession.
+        </div>
+      )}
+
       {tab === 'bilateral' && (
         <div className="space-y-2">
+          <input
+            type="text"
+            value={countrySearch}
+            onChange={(e) => setCountrySearch(e.target.value)}
+            placeholder={`Search all ${allRelations.length} countries...`}
+            className="w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs placeholder:text-slate-500"
+          />
           <div className="flex flex-wrap items-center justify-between gap-1 rounded border border-slate-800 bg-slate-950/70 px-2.5 py-1.5 text-[10px] text-slate-300">
             <span>
               Trade <strong className="text-teal-300">{tradeCount}</strong> · Energy{' '}
@@ -155,7 +185,7 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
                 </div>
 
                 <div className="mt-2 flex flex-wrap gap-1 text-[10px]">
-                  {gameState.playerId === 'lithuania_1990' && !rel.recognizedPlayer && (() => {
+                  {gameState.playerId === 'lithuania_1990' && !isLithuaniaIndependent && !rel.recognizedPlayer && (() => {
                     const prev = previewRecognition(gameState, rel.targetId);
                     const badgeClass =
                       prev.likelihood === 'Likely'

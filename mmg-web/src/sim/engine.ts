@@ -1,5 +1,5 @@
 import { addDays, compareDates, CORE_ARC_END_DATE, toIsoDate } from './calendar';
-import { gradeFromScore } from './initialData';
+import { gradeFromScore, makeDefaultTier1Country, makeRelation } from './initialData';
 import type {
   ActivePressure,
   CampaignSummary,
@@ -8,8 +8,76 @@ import type {
   GameState,
   NotificationCategory,
   SimNotification,
+  SovietRepublicState,
   SovereigntyProgress,
 } from './types';
+
+const CLEAN_SUCCESSOR_NAMES: Record<string, string> = {
+  russia_1991: 'Russia',
+  ukraine_1991: 'Ukraine',
+  belarus_1991: 'Belarus',
+  moldova_1991: 'Moldova',
+  georgia_1991: 'Georgia',
+  armenia_1991: 'Armenia',
+  azerbaijan_1991: 'Azerbaijan',
+  kazakhstan_1991: 'Kazakhstan',
+  uzbekistan_1991: 'Uzbekistan',
+  turkmenistan_1991: 'Turkmenistan',
+  tajikistan_1991: 'Tajikistan',
+  kyrgyzstan_1991: 'Kyrgyzstan',
+  estonia_1991: 'Estonia',
+  latvia_1991: 'Latvia',
+};
+
+export function grantGlobalIndependenceRecognition(state: GameState): void {
+  if (state.playerId !== 'lithuania_1990') return;
+  const lt = state.countries['lithuania_1990'];
+  for (const rel of Object.values(state.relations)) {
+    if (!rel.atWar && !rel.recognizedPlayer) {
+      rel.recognizedPlayer = true;
+      rel.stance = clamp(rel.stance + 12, -100, 100);
+    }
+  }
+  if (lt) {
+    lt.politics.legitimacy = clamp(lt.politics.legitimacy + 12, 0, 100);
+    lt.politics.stability = clamp(lt.politics.stability + 6, 0, 100);
+  }
+}
+
+export function activateSuccessorCountry(state: GameState, rep: SovietRepublicState): void {
+  if (rep.id === 'lithuania_1990') {
+    grantGlobalIndependenceRecognition(state);
+    return;
+  }
+  if (state.playerId === 'ussr_1990' && rep.id === 'russia_1991') {
+    return;
+  }
+  const cleanName = CLEAN_SUCCESSOR_NAMES[rep.id] ?? rep.name;
+  if (!state.countries[rep.id]) {
+    const estGdp = Math.max(2, Number(((2660 * rep.gdpSharePct) / 100).toFixed(1)));
+    state.countries[rep.id] = makeDefaultTier1Country(rep.id, cleanName, {
+      gdpBn: estGdp,
+      popM: rep.populationM,
+      growth: -6.0,
+      inflation: 35.0,
+      unemp: 5.5,
+      debtBn: Number((estGdp * 0.25).toFixed(1)),
+      power: rep.id === 'russia_1991' ? 78 : rep.id === 'ukraine_1991' ? 52 : 24,
+      nuclear: rep.id === 'russia_1991',
+      liberties: rep.isBaltic ? 76 : 52,
+      ownership: 'mixed',
+      blocs: [],
+      infraScore: rep.isBaltic ? 56 : 48,
+    });
+  }
+  if (!state.relations[rep.id]) {
+    const baseStance = rep.isBaltic && state.playerId === 'lithuania_1990' ? 72 : 20;
+    state.relations[rep.id] = makeRelation(rep.id, baseStance, {
+      recognizedPlayer: true,
+      tradePact: rep.isBaltic && state.playerId === 'lithuania_1990',
+    });
+  }
+}
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
@@ -82,6 +150,7 @@ function runWeeklyTick(state: GameState): void {
     ) {
       rep.status = 'independent';
       rep.blockadedByMoscow = false;
+      activateSuccessorCountry(state, rep);
       if (ussr) {
         ussr.economy.gdpBn = Number((ussr.economy.gdpBn * (1 - rep.gdpSharePct / 100)).toFixed(1));
         ussr.economy.populationM = Number(Math.max(10, ussr.economy.populationM - rep.populationM).toFixed(2));
@@ -761,24 +830,32 @@ function checkDynamicHistoricalEvents(state: GameState): void {
       for (const rep of Object.values(state.republics)) {
         rep.status = 'independent';
         rep.blockadedByMoscow = false;
+        activateSuccessorCountry(state, rep);
       }
-      if (state.relations['ussr_1990']) {
-        state.relations['ussr_1990'].recognizedPlayer = true;
-        state.relations['ussr_1990'].blockadeFromTarget = false;
-        state.relations['ussr_1990'].stance = clamp(state.relations['ussr_1990'].stance + 35, -100, 100);
-      }
-      if (ussr) {
-        ussr.name = 'Russia (RSFSR)';
+      if (state.playerId === 'lithuania_1990') {
+        const oldUssrRel = state.relations['ussr_1990'];
+        if (state.relations['russia_1991'] && oldUssrRel) {
+          state.relations['russia_1991'].stance = clamp(oldUssrRel.stance + 35, -100, 100);
+          state.relations['russia_1991'].recognizedPlayer = true;
+        }
+        delete state.relations['ussr_1990'];
+        delete state.countries['ussr_1990'];
+        grantGlobalIndependenceRecognition(state);
+      } else if (ussr) {
+        ussr.name = 'Russia';
         ussr.economy.gdpBn = Number((ussr.economy.gdpBn * 0.58).toFixed(1));
         ussr.economy.populationM = 148.3;
       }
       pushNotification(state, {
         id: 'evt_ussr_dissolved_notif',
         title: 'Dissolution of the Soviet Union',
-        body: 'The union republics have signed dissolution accords. All 15 republics emerge as independent states, with Russia assuming the continuing seat.',
+        body:
+          state.playerId === 'lithuania_1990'
+            ? 'The USSR has dissolved! All 15 republics are now independent states, Lithuania has achieved full international recognition, and EU/NATO integration is open.'
+            : 'The union republics have signed dissolution accords. All 15 republics emerge as independent states, with Russia assuming the continuing seat.',
         category: 'political',
         severity: 'critical',
-        affectedIds: ['ussr_1990', 'lithuania_1990'],
+        affectedIds: ['russia_1991', 'ukraine_1991', 'lithuania_1990'],
         requiresDecision: false,
         resolved: true,
       });
