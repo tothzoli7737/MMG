@@ -201,19 +201,24 @@ export function PoliticsPanel({ gameState, onApply }: Props) {
               const { state, result } = callSnapElection(gameState);
               onApply(state, result);
             }}
+            title="Reallocates seats by popularity, +8 Legitimacy, -6 Unrest (10 PC)"
             className="flex-1 rounded bg-sky-700/80 px-2 py-1.5 font-medium text-white hover:bg-sky-600"
           >
-            Call Snap Election (10 PC)
+            Snap Election (10 PC · +8 Legit)
           </button>
           <button
             onClick={() => {
               const { state, result } = orderSecurityCrackdown(gameState);
               onApply(state, result);
             }}
+            title="Suppresses -16 Unrest, cuts -14 Liberties & -10 Legitimacy; fails if Army Loyalty < 42"
             className="flex-1 rounded bg-rose-800/80 px-2 py-1.5 font-medium text-white hover:bg-rose-700"
           >
-            Security Crackdown (10 PC)
+            Crackdown (10 PC · -16 Unrest)
           </button>
+        </div>
+        <div className="text-[10px] text-slate-400">
+          State axes directly govern goods supply, republic unrest, bloc eligibility (EU/NATO require Multiparty &amp; Lib ≥ 68), and election mechanics.
         </div>
       </section>
 

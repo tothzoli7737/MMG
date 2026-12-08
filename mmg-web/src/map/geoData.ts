@@ -1,4 +1,4 @@
-import { feature } from 'topojson-client';
+import { feature, merge } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 
 export interface EntityRecord {
@@ -44,6 +44,7 @@ export interface LoadedGeographyBundle {
   land: GeoJSON.FeatureCollection;
   lakes: GeoJSON.FeatureCollection;
   boundaries: GeoJSON.FeatureCollection;
+  unifiedGermanyFeature: GeoJSON.Feature | null;
   overlays: GeoJSON.FeatureCollection;
   sovietRepublics: GeoJSON.FeatureCollection;
   capitals: GeoJSON.FeatureCollection;
@@ -119,6 +120,26 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
     const overlays = unpackTopo(overlaysTopo, 'overlays');
     const allSuccessors = unpackTopo(successorsTopo, 'successors');
 
+    // Pre-merge West + East Germany polygons using TopoJSON topology so reunification erases the internal border
+    const boundariesObj = boundariesTopo.objects['boundaries'] as GeometryCollection;
+    const germanyGeoms = boundariesObj.geometries.filter((g) => {
+      const eid = (g.properties as Record<string, unknown> | undefined)?.entity_id;
+      return eid === 'west_germany_1990' || eid === 'east_germany_1990';
+    });
+    const unifiedGermanyFeature: GeoJSON.Feature | null =
+      germanyGeoms.length === 2
+        ? {
+            type: 'Feature',
+            id: 'west_germany_1990',
+            properties: {
+              id: 'geom:unified_germany_1990',
+              entity_id: 'west_germany_1990',
+              approximate: false,
+            },
+            geometry: merge(boundariesTopo, germanyGeoms as never) as unknown as GeoJSON.Geometry,
+          }
+        : null;
+
     const sovietRepublics: GeoJSON.FeatureCollection = {
       type: 'FeatureCollection',
       features: allSuccessors.features.filter((f) => {
@@ -145,6 +166,7 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       land,
       lakes,
       boundaries,
+      unifiedGermanyFeature,
       overlays,
       sovietRepublics,
       capitals: capitalsJson,

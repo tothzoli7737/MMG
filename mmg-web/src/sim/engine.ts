@@ -1,12 +1,14 @@
 import { addDays, compareDates, CORE_ARC_END_DATE, toIsoDate } from './calendar';
 import { gradeFromScore } from './initialData';
 import type {
+  ActivePressure,
   CampaignSummary,
   CountrySimState,
   EconomyBreakdown,
   GameState,
   NotificationCategory,
   SimNotification,
+  SovereigntyProgress,
 } from './types';
 
 function clamp(val: number, min: number, max: number): number {
@@ -58,16 +60,43 @@ function runWeeklyTick(state: GameState): void {
   for (const rep of Object.values(state.republics)) {
     if (rep.status === 'independent') continue;
     if (rep.blockadedByMoscow) {
-      rep.unrest = clamp(rep.unrest + 0.8, 0, 100);
-      rep.proIndependence = clamp(rep.proIndependence + 0.5, 0, 100);
+      rep.unrest = clamp(rep.unrest + 1.2, 0, 100);
+      rep.proIndependence = clamp(rep.proIndependence + 0.9, 0, 100);
     } else if (rep.status === 'confederated') {
-      rep.unrest = clamp(rep.unrest - 0.5, 0, 100);
+      rep.unrest = clamp(rep.unrest - 0.8, 0, 100);
     } else if (ussrWeak) {
-      rep.unrest = clamp(rep.unrest + 0.6, 0, 100);
-      rep.proIndependence = clamp(rep.proIndependence + 0.4, 0, 100);
+      rep.unrest = clamp(rep.unrest + 1.0, 0, 100);
+      rep.proIndependence = clamp(rep.proIndependence + 0.8, 0, 100);
     }
     if (rep.proIndependence >= 72 && rep.status === 'constituent' && ussrWeak) {
       rep.status = 'sovereignty_declared';
+    }
+
+    // Active republic secession when unrest & separatism boil over in USSR
+    if (
+      state.playerId === 'ussr_1990' &&
+      rep.id !== 'lithuania_1990' &&
+      rep.status !== 'confederated' &&
+      rep.proIndependence >= 85 &&
+      rep.unrest >= 65
+    ) {
+      rep.status = 'independent';
+      rep.blockadedByMoscow = false;
+      if (ussr) {
+        ussr.economy.gdpBn = Number((ussr.economy.gdpBn * (1 - rep.gdpSharePct / 100)).toFixed(1));
+        ussr.economy.populationM = Number(Math.max(10, ussr.economy.populationM - rep.populationM).toFixed(2));
+        ussr.politics.stability = clamp(ussr.politics.stability - 5, 0, 100);
+      }
+      pushNotification(state, {
+        id: `rep_secede_${rep.id}_${state.dayCount}`,
+        title: `${rep.name} Secedes from the Union!`,
+        body: `Ignored unrest and separatist momentum culminated in an independence referendum. ${rep.name} has broken away (-${rep.gdpSharePct}% GDP, -5 Stability).`,
+        category: 'crisis',
+        severity: 'critical',
+        affectedIds: [rep.id, 'ussr_1990'],
+        requiresDecision: false,
+        resolved: true,
+      });
     }
   }
 
@@ -135,14 +164,34 @@ function runWeeklyTick(state: GameState): void {
   }
 }
 
+export function computeWithheldRepublicRevenuePct(state: GameState): number {
+  if (state.playerId !== 'ussr_1990') return 0;
+  let withheld = 0;
+  for (const rep of Object.values(state.republics)) {
+    if (rep.status === 'independent') continue;
+    if (rep.unrest >= 60 || rep.status === 'breakaway_contested' || rep.blockadedByMoscow) {
+      withheld += rep.gdpSharePct * 0.75;
+    }
+  }
+  return Number(Math.min(55, withheld).toFixed(1));
+}
+
 export function getEconomyBreakdown(state: GameState, countryId = state.playerId): EconomyBreakdown {
   const c = state.countries[countryId];
   if (!c) {
-    return { monthlyGdpBn: 0, revenueBn: 0, programSpendBn: 0, interestBn: 0, netBalanceBn: 0 };
+    return {
+      monthlyGdpBn: 0,
+      revenueBn: 0,
+      programSpendBn: 0,
+      interestBn: 0,
+      netBalanceBn: 0,
+      withheldRevenuePct: 0,
+    };
   }
   const eco = c.economy;
   const monthlyGdpBn = eco.gdpBn / 12;
-  const taxEfficiency = eco.inDefault ? 0.8 : 0.92;
+  const withheldRevenuePct = countryId === 'ussr_1990' ? computeWithheldRepublicRevenuePct(state) : 0;
+  const taxEfficiency = (eco.inDefault ? 0.8 : 0.92) * (1 - withheldRevenuePct / 100);
   const revenueBn = monthlyGdpBn * (eco.taxRatePct / 100) * taxEfficiency;
   const totalSpendPct =
     eco.budgets.servicesPct +
@@ -159,16 +208,21 @@ export function getEconomyBreakdown(state: GameState, countryId = state.playerId
     programSpendBn: Number(programSpendBn.toFixed(2)),
     interestBn: Number(interestBn.toFixed(2)),
     netBalanceBn: Number(netBalanceBn.toFixed(2)),
+    withheldRevenuePct,
   };
 }
 
-function updateMacroEconomyMonthly(c: CountrySimState, tradeBonusPct: number): void {
+function updateMacroEconomyMonthly(
+  c: CountrySimState,
+  tradeBonusPct: number,
+  withheldRevenuePct = 0
+): void {
   const eco = c.economy;
   const pol = c.politics;
 
   // Revenue vs expenses (monthly = 1/12 annual GDP)
   const monthlyGdp = eco.gdpBn / 12;
-  const taxEfficiency = eco.inDefault ? 0.8 : 0.92;
+  const taxEfficiency = (eco.inDefault ? 0.8 : 0.92) * (1 - withheldRevenuePct / 100);
   const revenue = monthlyGdp * (eco.taxRatePct / 100) * taxEfficiency;
   const totalSpendPct =
     eco.budgets.servicesPct +
@@ -254,10 +308,33 @@ declare module './types' {
 function runMonthlyTick(state: GameState): void {
   const player = state.countries[state.playerId];
   const tradePacts = Object.values(state.relations).filter((r) => r.tradePact).length;
+  const recognizedCount = Object.values(state.relations).filter((r) => r.recognizedPlayer).length;
   const sanctionsPenalty = Object.values(state.relations).filter((r) => r.sanctionsFromTarget).length * -0.6;
-  const tradeBonus = Math.min(3.5, tradePacts * 0.45) + sanctionsPenalty;
+  const recognitionBonus = state.playerId === 'lithuania_1990' ? Math.min(3.5, recognizedCount * 0.35) : 0;
+  const tradeBonus = Math.min(3.5, tradePacts * 0.45) + recognitionBonus + sanctionsPenalty;
+  const withheldPct = computeWithheldRepublicRevenuePct(state);
 
-  updateMacroEconomyMonthly(player, tradeBonus);
+  updateMacroEconomyMonthly(player, tradeBonus, withheldPct);
+
+  // Military budget directly drives Army Loyalty
+  const milThreshold = state.playerId === 'ussr_1990' ? 10 : 3;
+  if (player.economy.budgets.militaryPct < milThreshold) {
+    player.politics.armyLoyalty = clamp(player.politics.armyLoyalty - 1.4, 0, 100);
+  } else if (player.economy.budgets.militaryPct >= milThreshold + 4) {
+    player.politics.armyLoyalty = clamp(player.politics.armyLoyalty + 0.8, 0, 100);
+  }
+
+  // USSR Subsidies budget directly affects non-independent republic unrest
+  if (state.playerId === 'ussr_1990') {
+    const subDelta = player.economy.budgets.subsidiesPct >= 18 ? -1.2 : player.economy.budgets.subsidiesPct < 10 ? 1.5 : 0;
+    if (subDelta !== 0) {
+      for (const rep of Object.values(state.republics)) {
+        if (rep.status !== 'independent') {
+          rep.unrest = clamp(rep.unrest + subDelta, 0, 100);
+        }
+      }
+    }
+  }
 
   // Political stability, unrest & faction popularity drift
   const livingPressure =
@@ -983,11 +1060,7 @@ export function resolveEventChoice(
   return next;
 }
 
-export function advanceDay(state: GameState): GameState {
-  if (!state.endlessMode && state.arcCompleted) {
-    return state;
-  }
-  const next = structuredClone(state);
+function stepDayInPlace(next: GameState): void {
   next.date = addDays(next.date, 1);
   next.dayCount += 1;
 
@@ -999,22 +1072,153 @@ export function advanceDay(state: GameState): GameState {
   if (next.date.day === 1) {
     runMonthlyTick(next);
   }
+}
 
+export function advanceDay(state: GameState): GameState {
+  if (!state.endlessMode && state.arcCompleted) {
+    return state;
+  }
+  const next = structuredClone(state);
+  stepDayInPlace(next);
   return next;
 }
 
 export function advanceDays(state: GameState, days: number): GameState {
-  let current = state;
+  if (!state.endlessMode && state.arcCompleted) {
+    return state;
+  }
+  const current = structuredClone(state);
   for (let i = 0; i < days; i++) {
-    current = advanceDay(current);
+    stepDayInPlace(current);
     if (!current.endlessMode && current.arcCompleted) break;
     // Pause automatically if an unresolved critical decision popped up
     if (current.notifications.some((n) => n.requiresDecision && !n.resolved)) {
-      current = { ...current, speed: 0 };
+      current.speed = 0;
       break;
     }
   }
   return current;
+}
+
+export function computeSovereigntyProgress(state: GameState): SovereigntyProgress {
+  const lt = state.countries['lithuania_1990'];
+  const ltRep = state.republics['lithuania_1990'];
+  const rels = Object.values(state.relations);
+  const recogCount = rels.filter((r) => r.recognizedPlayer).length;
+  const majorIds = new Set(['united_states_1990', 'west_germany_1990', 'united_kingdom_1990', 'france_1990']);
+  const majorRecog = rels.filter((r) => r.recognizedPlayer && majorIds.has(r.targetId)).length;
+  const hasAltEnergy = rels.some((r) => r.targetId !== 'ussr_1990' && r.energyDeal);
+  const moscowSettled =
+    ltRep?.status === 'independent' || Boolean(state.relations['ussr_1990']?.recognizedPlayer);
+  const stableDemo =
+    Boolean(lt) &&
+    lt.politics.stability >= 55 &&
+    lt.politics.axes.civilLiberties >= 68 &&
+    !lt.economy.inDefault;
+
+  const milestones = [
+    {
+      id: 'recog',
+      label: 'International Recognition (8+ states, 2+ major powers)',
+      done: recogCount >= 8 && majorRecog >= 2,
+      detail: `${recogCount}/8 states (${majorRecog}/2 major)`,
+    },
+    {
+      id: 'energy',
+      label: 'Energy Corridor Outside Moscow',
+      done: hasAltEnergy,
+      detail: hasAltEnergy ? 'Secured' : 'Vulnerable to USSR blockade',
+    },
+    {
+      id: 'moscow',
+      label: 'Moscow Recognition or Union Dissolution',
+      done: moscowSettled,
+      detail: moscowSettled ? 'Sovereign' : 'Contested by Moscow',
+    },
+    {
+      id: 'demo',
+      label: 'Stable Democratic State (Stab >= 55, Lib >= 68)',
+      done: stableDemo,
+      detail: lt
+        ? `Stab ${Math.round(lt.politics.stability)}, Lib ${Math.round(lt.politics.axes.civilLiberties)}`
+        : 'N/A',
+    },
+  ];
+
+  // Weighted 0..100 score so every single recognition/action visibly moves the bar
+  const recogPts = Math.min(35, recogCount * 3 + majorRecog * 5);
+  const energyPts = hasAltEnergy ? 20 : 0;
+  const moscowPts = moscowSettled ? 25 : 0;
+  const demoPts = stableDemo ? 20 : Math.min(15, Math.round((lt?.politics.stability ?? 0) * 0.15));
+  const scorePct = Math.min(100, recogPts + energyPts + moscowPts + demoPts);
+
+  return { scorePct, milestones };
+}
+
+export function getMonthlyPressures(state: GameState): ActivePressure[] {
+  const player = state.countries[state.playerId];
+  const pressures: ActivePressure[] = [];
+  const breakdown = getEconomyBreakdown(state, state.playerId);
+
+  if (breakdown.netBalanceBn < 0) {
+    pressures.push({
+      label: 'Fiscal Deficit',
+      impact: `${breakdown.netBalanceBn.toFixed(2)}B/mo -> rising debt & inflation`,
+      severity: 'bad',
+    });
+  } else {
+    pressures.push({
+      label: 'Fiscal Surplus',
+      impact: `+${breakdown.netBalanceBn.toFixed(2)}B/mo -> growing treasury`,
+      severity: 'good',
+    });
+  }
+
+  if (breakdown.withheldRevenuePct > 0) {
+    pressures.push({
+      label: 'Rebellious Republics Withholding Taxes',
+      impact: `-${breakdown.withheldRevenuePct}% Union revenue`,
+      severity: 'bad',
+    });
+  }
+
+  if (player.economy.goodsSupply < 55) {
+    pressures.push({
+      label: 'Consumer Goods Shortages',
+      impact: 'Driving inflation & monthly unrest',
+      severity: 'bad',
+    });
+  }
+
+  if (player.economy.energySupply < 55) {
+    pressures.push({
+      label: 'Energy Supply Crunch',
+      impact: 'Dragging GDP growth & stability',
+      severity: 'bad',
+    });
+  }
+
+  const govSeats = player.politics.factions
+    .filter((f) => f.inGovernment)
+    .reduce((a, f) => a + f.seatShare, 0);
+  if (govSeats < 50) {
+    pressures.push({
+      label: 'Minority Governing Coalition',
+      impact: `Only ${govSeats}% seats -> eroding stability`,
+      severity: 'warn',
+    });
+  }
+
+  const milThreshold = state.playerId === 'ussr_1990' ? 10 : 3;
+  if (player.economy.budgets.militaryPct < milThreshold) {
+    pressures.push({
+      label: 'Military Underfunded',
+      impact: '-1.4 Army Loyalty/mo (coup risk)',
+      severity: 'warn',
+    });
+  }
+
+  return pressures;
 }
 
 export function buildCampaignSummary(state: GameState): CampaignSummary {

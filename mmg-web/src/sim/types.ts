@@ -190,6 +190,25 @@ export interface EconomyBreakdown {
   programSpendBn: number;
   interestBn: number;
   netBalanceBn: number;
+  withheldRevenuePct: number;
+}
+
+export interface SovereigntyMilestone {
+  id: string;
+  label: string;
+  done: boolean;
+  detail: string;
+}
+
+export interface SovereigntyProgress {
+  scorePct: number;
+  milestones: SovereigntyMilestone[];
+}
+
+export interface ActivePressure {
+  label: string;
+  impact: string;
+  severity: 'good' | 'warn' | 'bad';
 }
 
 export interface RecognitionPreview {

@@ -550,8 +550,9 @@ export function seekRecognition(
   if (score >= threshold) {
     rel.recognizedPlayer = true;
     rel.stance = clamp(rel.stance + 14, -100, 100);
-    player.politics.legitimacy = clamp(player.politics.legitimacy + 4, 0, 100);
-    const msg = `${target.name} formally recognized the Republic of Lithuania (+4 Legitimacy)!`;
+    player.politics.legitimacy = clamp(player.politics.legitimacy + 3, 0, 100);
+    player.economy.goodsSupply = clamp(player.economy.goodsSupply + 1.5, 0, 100);
+    const msg = `${target.name} formally recognized the Republic of Lithuania (+3 Legitimacy, +1.5 Goods Supply, unlocks Trade & Credit)!`;
     recordHistory(next, 'diplomatic', msg);
     return { state: next, result: { ok: true, message: msg, changes: [msg] } };
   }
@@ -801,9 +802,12 @@ export function negotiateRepublic(
     }
     player.politics.politicalCapital -= 8;
     rep.status = action === 'confederation' ? 'confederated' : 'constituent';
-    rep.unrest = clamp(rep.unrest - 12, 0, 100);
-    rep.proIndependence = clamp(rep.proIndependence - 8, 0, 100);
-    const msg = `Negotiated ${action} agreement with ${rep.name} (-12 Unrest, -8 Separatism).`;
+    rep.unrest = clamp(rep.unrest - (action === 'confederation' ? 18 : 14), 0, 100);
+    rep.proIndependence = clamp(rep.proIndependence - (action === 'confederation' ? 14 : 9), 0, 100);
+    if (action === 'confederation') {
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 3, 0, 100);
+    }
+    const msg = `Negotiated ${action} agreement with ${rep.name} (restores Union tax flow, lowers unrest & separatism).`;
     recordHistory(next, 'diplomatic', msg);
     return { state: next, result: { ok: true, message: msg, changes: [msg] } };
   }

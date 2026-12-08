@@ -12,6 +12,7 @@ import {
   toggleSanctions,
   toggleTradePact,
 } from '../sim/actions';
+import { computeSovereigntyProgress } from '../sim/engine';
 import type { ActionResult, BlocId, GameState } from '../sim/types';
 
 interface Props {
@@ -33,7 +34,6 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
   const [filter, setFilter] = useState<'all' | 'partners' | 'hostile'>('all');
   const player = gameState.countries[gameState.playerId];
   const allRelations = Object.values(gameState.relations).sort((a, b) => b.stance - a.stance);
-  const recognizedCount = allRelations.filter((r) => r.recognizedPlayer).length;
   const tradeCount = allRelations.filter((r) => r.tradePact).length;
   const energyCount = allRelations.filter((r) => r.energyDeal).length;
   const guaranteeCount = allRelations.filter((r) => r.securityGuarantee).length;
@@ -70,11 +70,33 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
         </button>
       </div>
 
-      {gameState.playerId === 'lithuania_1990' && tab === 'bilateral' && (
-        <div className="rounded border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
-          Formal Diplomatic Recognitions: <span className="font-bold">{recognizedCount}</span> / {relations.length} Tier-1 states
-        </div>
-      )}
+      {gameState.playerId === 'lithuania_1990' && (() => {
+        const sov = computeSovereigntyProgress(gameState);
+        return (
+          <div className="space-y-2 rounded border border-amber-500/40 bg-amber-500/10 p-2.5 text-[11px]">
+            <div className="flex items-center justify-between font-semibold text-amber-200">
+              <span>Path to Full Sovereignty</span>
+              <span className="font-mono text-amber-300">{sov.scorePct}%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
+              <div
+                className="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300"
+                style={{ width: `${sov.scorePct}%` }}
+              />
+            </div>
+            <div className="space-y-1 text-[10px]">
+              {sov.milestones.map((m) => (
+                <div key={m.id} className="flex items-center justify-between gap-2">
+                  <span className={m.done ? 'text-emerald-300' : 'text-slate-300'}>
+                    {m.done ? '✓' : '○'} {m.label}
+                  </span>
+                  <span className="shrink-0 font-mono text-slate-400">{m.detail}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {tab === 'bilateral' && (
         <div className="space-y-2">

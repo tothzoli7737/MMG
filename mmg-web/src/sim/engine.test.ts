@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, isLeapYear, toIsoDate } from './calendar';
 import { createInitialGameState } from './initialData';
-import { advanceDays, buildCampaignSummary, getEconomyBreakdown, resolveEventChoice } from './engine';
+import {
+  advanceDays,
+  buildCampaignSummary,
+  computeSovereigntyProgress,
+  computeWithheldRepublicRevenuePct,
+  getEconomyBreakdown,
+  getMonthlyPressures,
+  resolveEventChoice,
+} from './engine';
 import {
   applyOrLeaveBloc,
   createCustomFaction,
@@ -169,5 +177,23 @@ describe('multi-year headless simulation stability', () => {
     const summary = buildCampaignSummary(state);
     expect(summary.playerName).toBe('Soviet Union');
     expect(summary.highlights.length).toBeGreaterThan(0);
+  });
+
+  it('tracks Lithuania sovereignty progress and USSR republic withholding/secession', () => {
+    let lt = createInitialGameState('lithuania_1990');
+    const before = computeSovereigntyProgress(lt);
+    lt = seekRecognition(lt, 'iceland_1990').state;
+    const after = computeSovereigntyProgress(lt);
+    expect(after.scorePct).toBeGreaterThan(before.scorePct);
+
+    let ussr = createInitialGameState('ussr_1990');
+    ussr.republics['ukraine_1991'].unrest = 72;
+    ussr.republics['ukraine_1991'].proIndependence = 86;
+    const withheld = computeWithheldRepublicRevenuePct(ussr);
+    expect(withheld).toBeGreaterThan(10);
+    expect(getMonthlyPressures(ussr).some((p) => p.label.includes('Withholding Taxes'))).toBe(true);
+
+    ussr = advanceDays(ussr, 7);
+    expect(ussr.republics['ukraine_1991'].status).toBe('independent');
   });
 });

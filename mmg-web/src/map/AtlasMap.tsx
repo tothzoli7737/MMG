@@ -238,6 +238,17 @@ export function AtlasMap({
       });
 
       map.addLayer({
+        id: 'republics-sovereign-border',
+        type: 'line',
+        source: 'republics',
+        filter: ['in', ['get', 'entity_id'], ['literal', []]],
+        paint: {
+          'line-color': '#334155',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.9, 6, 1.8],
+        },
+      });
+
+      map.addLayer({
         id: 'lakes-fill',
         type: 'fill',
         source: 'lakes',
@@ -364,6 +375,42 @@ export function AtlasMap({
     };
   }, [geo]);
 
+  const isGermanyUnified = !gameState.countries['east_germany_1990'];
+  const isUssrDissolved = gameState.triggeredEventIds.includes('evt_ussr_dissolved');
+  const independentRepIdsKey = Object.values(gameState.republics)
+    .filter((r) => r.status === 'independent' && r.id !== 'lithuania_1990')
+    .map((r) => r.id)
+    .sort()
+    .join(',');
+
+  // Update GeoJSON sources when major border-changing events occur (German reunification / USSR dissolution)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const src = map.getSource('countries') as maplibregl.GeoJSONSource | undefined;
+    if (!src) return;
+
+    const filteredFeatures = geo.boundaries.features.filter((f) => {
+      const eid = (f.properties as Record<string, unknown> | null)?.entity_id;
+      if (isGermanyUnified && (eid === 'east_germany_1990' || eid === 'west_germany_1990')) {
+        return false;
+      }
+      if (isUssrDissolved && eid === 'ussr_1990') {
+        return false;
+      }
+      return true;
+    });
+
+    if (isGermanyUnified && geo.unifiedGermanyFeature) {
+      filteredFeatures.push(geo.unifiedGermanyFeature);
+    }
+
+    src.setData({
+      type: 'FeatureCollection',
+      features: filteredFeatures,
+    });
+  }, [mapReady, geo, isGermanyUnified, isUssrDissolved]);
+
   // Dynamic map styling from live gameState & mapMode
   useEffect(() => {
     const map = mapRef.current;
@@ -371,6 +418,9 @@ export function AtlasMap({
 
     map.setPaintProperty('countries-fill', 'fill-color', buildCountryColorExpression(gameState, mapMode, geo));
     map.setPaintProperty('republics-fill', 'fill-color', buildRepublicColorExpression(gameState, mapMode));
+
+    const indepIds = independentRepIdsKey ? independentRepIdsKey.split(',') : [];
+    map.setFilter('republics-sovereign-border', ['in', ['get', 'entity_id'], ['literal', indepIds]]);
 
     const ltRep = gameState.republics['lithuania_1990'];
     const ltColor =

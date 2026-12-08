@@ -1,5 +1,5 @@
 import { borrowOrRepayDebt, restructureDebt, setBudgetAllocation, setTaxRate } from '../sim/actions';
-import { getEconomyBreakdown } from '../sim/engine';
+import { getEconomyBreakdown, getMonthlyPressures } from '../sim/engine';
 import type { ActionResult, GameState } from '../sim/types';
 import { TrendCharts } from './TrendCharts';
 
@@ -12,6 +12,7 @@ export function EconomyPanel({ gameState, onApply }: Props) {
   const player = gameState.countries[gameState.playerId];
   const eco = player.economy;
   const breakdown = getEconomyBreakdown(gameState, gameState.playerId);
+  const pressures = getMonthlyPressures(gameState);
 
   const totalBudgetPct =
     eco.budgets.servicesPct +
@@ -184,6 +185,11 @@ export function EconomyPanel({ gameState, onApply }: Props) {
             {breakdown.netBalanceBn >= 0 ? '+' : ''}${breakdown.netBalanceBn.toFixed(2)}B / mo
           </span>
         </div>
+        {breakdown.withheldRevenuePct > 0 && (
+          <div className="rounded bg-rose-500/15 px-2 py-1 text-[10px] text-rose-300">
+            Rebellious republics are withholding {breakdown.withheldRevenuePct}% of Union tax revenue!
+          </div>
+        )}
         <div className="grid grid-cols-3 gap-2 text-[10px]">
           <div>
             <span className="text-slate-400">Revenue</span>
@@ -197,6 +203,30 @@ export function EconomyPanel({ gameState, onApply }: Props) {
             <span className="text-slate-400">Interest</span>
             <div className="font-mono text-amber-300">-${breakdown.interestBn.toFixed(2)}B</div>
           </div>
+        </div>
+      </section>
+
+      {/* Active Monthly Pressures */}
+      <section className="space-y-1.5 rounded border border-slate-700/80 bg-slate-900/60 p-3">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Active Monthly Pressures
+        </h3>
+        <div className="space-y-1">
+          {pressures.map((p, idx) => (
+            <div
+              key={idx}
+              className={`flex items-center justify-between rounded px-2 py-1 text-[10px] ${
+                p.severity === 'bad'
+                  ? 'bg-rose-500/15 text-rose-200'
+                  : p.severity === 'warn'
+                    ? 'bg-amber-500/15 text-amber-200'
+                    : 'bg-emerald-500/15 text-emerald-200'
+              }`}
+            >
+              <span className="font-semibold">{p.label}</span>
+              <span>{p.impact}</span>
+            </div>
+          ))}
         </div>
       </section>
 
