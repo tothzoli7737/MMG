@@ -28,6 +28,19 @@ npm test
 npm run build
 ```
 
+## Deploying to Cloudflare (Static, $0 Egress)
+
+1. **Cloudflare Pages (GitHub integration):**
+   * Root directory: `mmg-web`
+   * Build command: `npm run build`
+   * Build output directory: `dist`
+2. **Or via Wrangler CLI:**
+   ```powershell
+   cd mmg-web
+   npm run build
+   npx wrangler deploy
+   ```
+
 ## Licensing & Attribution (Non-Commercial)
 
 This project is **free and non-commercial**:

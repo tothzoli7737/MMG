@@ -1,6 +1,7 @@
 import { addDays, compareDates, CORE_ARC_END_DATE, toIsoDate } from './calendar';
 import { gradeFromScore } from './initialData';
 import type {
+  CampaignSummary,
   CountrySimState,
   EconomyBreakdown,
   GameState,
@@ -337,6 +338,46 @@ function runMonthlyTick(state: GameState): void {
   if (state.historySnapshots.length > 240) {
     state.historySnapshots.shift();
   }
+
+  // Dynamic Regime Crisis (Coup / Revolution) when stability collapses or unrest boils over
+  const hasOpenCoup = state.notifications.some((n) => n.id.startsWith('choice_dynamic_coup_') && !n.resolved);
+  const lastCoupDay = state.notifications
+    .filter((n) => n.id.startsWith('choice_dynamic_coup_'))
+    .reduce((max, n) => Math.max(max, n.dayCount), -1000);
+
+  if (
+    !hasOpenCoup &&
+    state.dayCount - lastCoupDay >= 365 &&
+    (player.politics.stability < 18 || player.politics.unrest > 88)
+  ) {
+    const lowLoyalty = player.politics.armyLoyalty < 45;
+    pushNotification(state, {
+      id: `choice_dynamic_coup_${state.dayCount}`,
+      title: lowLoyalty ? 'Mass Revolution Threatens the Government!' : 'Regime Crisis: Coup Rumors in the Capital',
+      body: `With Stability at ${Math.round(player.politics.stability)} and Unrest at ${Math.round(player.politics.unrest)}%, crowds and rival factions are challenging state authority.`,
+      category: 'crisis',
+      severity: 'critical',
+      affectedIds: [state.playerId],
+      requiresDecision: true,
+      resolved: false,
+      choices: [
+        {
+          id: 'democratic_reset',
+          label: 'Concede Emergency Reforms & Snap Transition',
+          description: 'Expand civil liberties, call fresh elections, and defuse street pressure.',
+          effectsSummary: '+18 Stability, -22 Unrest, +12 Liberties, Multiparty Rules',
+        },
+        {
+          id: 'emergency_rule',
+          label: 'Declare Martial Emergency & Purge Opposition',
+          description: 'Attempt to hold power by decree using loyal security units.',
+          effectsSummary: lowLoyalty
+            ? 'HIGH RISK: Low Army Loyalty may backfire (-15 Legitimacy)'
+            : '+14 Stability, -18 Unrest, -25 Civil Liberties, -20 Western Stance',
+        },
+      ],
+    });
+  }
 }
 
 function checkDynamicHistoricalEvents(state: GameState): void {
@@ -669,29 +710,103 @@ function checkDynamicHistoricalEvents(state: GameState): void {
 
   // 6b. 1999 & 2004 NATO/EU Accession Windows
   if (iso >= '1999-03-12' && triggerOnce('evt_1999_nato_window')) {
-    pushNotification(state, {
-      id: 'evt_1999_nato_enlargement',
-      title: 'NATO Enlargement Wave Opens',
-      body: 'Central and Eastern European democracies are entering NATO. Eligible democratic states can apply via the Blocs tab.',
-      category: 'diplomatic',
-      severity: 'info',
-      affectedIds: ['poland_1990', 'hungary_1990', 'czechoslovakia_1990', 'lithuania_1990'],
-      requiresDecision: false,
-      resolved: true,
-    });
+    const lt = state.countries['lithuania_1990'];
+    const ltRep = state.republics['lithuania_1990'];
+    const eligibleLt =
+      state.playerId === 'lithuania_1990' &&
+      lt &&
+      !lt.blocs.includes('nato') &&
+      lt.politics.axes.civilLiberties >= 68 &&
+      lt.politics.axes.electoralSystem === 'multiparty' &&
+      ltRep?.status === 'independent';
+
+    if (eligibleLt) {
+      pushNotification(state, {
+        id: 'choice_1999_nato_invite',
+        title: 'NATO Enlargement Invitation',
+        body: 'Brussels opens membership talks with Central and Eastern European democracies. Lithuania meets NATO political criteria.',
+        category: 'diplomatic',
+        severity: 'warning',
+        affectedIds: ['lithuania_1990', 'united_states_1990'],
+        requiresDecision: true,
+        resolved: false,
+        choices: [
+          {
+            id: 'join_nato',
+            label: 'Accept NATO Accession Path',
+            description: 'Integrate Lithuanian defense with NATO collective security.',
+            effectsSummary: 'Joins NATO, +12 Legitimacy, -15 Moscow Stance',
+          },
+          {
+            id: 'stay_nonaligned',
+            label: 'Remain Militarily Non-Aligned',
+            description: 'Preserve neutrality to avoid antagonizing Moscow.',
+            effectsSummary: '+10 Moscow Stance, remains outside NATO',
+          },
+        ],
+      });
+    } else {
+      pushNotification(state, {
+        id: 'evt_1999_nato_enlargement',
+        title: 'NATO Enlargement Wave Opens',
+        body: 'Central and Eastern European democracies are entering NATO. Eligible democratic states can apply via the Blocs tab.',
+        category: 'diplomatic',
+        severity: 'info',
+        affectedIds: ['poland_1990', 'hungary_1990', 'czechoslovakia_1990', 'lithuania_1990'],
+        requiresDecision: false,
+        resolved: true,
+      });
+    }
   }
 
   if (iso >= '2004-05-01' && triggerOnce('evt_2004_eu_window')) {
-    pushNotification(state, {
-      id: 'evt_2004_eu_enlargement',
-      title: 'Historic European Union Enlargement',
-      body: 'The European Union expands eastward. Check the Blocs tab to verify EU & NATO accession eligibility.',
-      category: 'diplomatic',
-      severity: 'info',
-      affectedIds: ['lithuania_1990', 'poland_1990', 'estonia_1991', 'latvia_1991'],
-      requiresDecision: false,
-      resolved: true,
-    });
+    const lt = state.countries['lithuania_1990'];
+    const ltRep = state.republics['lithuania_1990'];
+    const eligibleLt =
+      state.playerId === 'lithuania_1990' &&
+      lt &&
+      !lt.blocs.includes('eu') &&
+      lt.politics.axes.civilLiberties >= 68 &&
+      lt.politics.axes.electoralSystem === 'multiparty' &&
+      ltRep?.status === 'independent';
+
+    if (eligibleLt) {
+      pushNotification(state, {
+        id: 'choice_2004_eu_invite',
+        title: 'European Union Enlargement Treaty',
+        body: 'The European Union invites eligible post-Soviet democracies to join the single market in its historic 2004 expansion.',
+        category: 'diplomatic',
+        severity: 'warning',
+        affectedIds: ['lithuania_1990', 'west_germany_1990', 'france_1990'],
+        requiresDecision: true,
+        resolved: false,
+        choices: [
+          {
+            id: 'join_eu',
+            label: 'Sign EU Accession Treaty',
+            description: 'Join the European Union single market and institutions.',
+            effectsSummary: 'Joins EU, +10 Goods Supply, +8 Legitimacy',
+          },
+          {
+            id: 'decline_eu',
+            label: 'Decline EU Membership',
+            description: 'Retain full independent trade and regulatory policy.',
+            effectsSummary: 'Remains outside EU',
+          },
+        ],
+      });
+    } else {
+      pushNotification(state, {
+        id: 'evt_2004_eu_enlargement',
+        title: 'Historic European Union Enlargement',
+        body: 'The European Union expands eastward. Check the Blocs tab to verify EU & NATO accession eligibility.',
+        category: 'diplomatic',
+        severity: 'info',
+        affectedIds: ['lithuania_1990', 'poland_1990', 'estonia_1991', 'latvia_1991'],
+        requiresDecision: false,
+        resolved: true,
+      });
+    }
   }
 
   // 7. 2005 Core Arc Completion
@@ -818,6 +933,45 @@ export function resolveEventChoice(
         if (rep.status !== 'independent') rep.proIndependence = clamp(rep.proIndependence + 10, 0, 100);
       }
     }
+  } else if (notificationId.startsWith('choice_dynamic_coup_')) {
+    if (choiceId === 'democratic_reset') {
+      player.politics.stability = clamp(player.politics.stability + 18, 0, 100);
+      player.politics.unrest = clamp(player.politics.unrest - 22, 0, 100);
+      player.politics.axes.civilLiberties = clamp(player.politics.axes.civilLiberties + 12, 0, 100);
+      player.politics.axes.electoralSystem = 'multiparty';
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 10, 0, 100);
+    } else {
+      if (player.politics.armyLoyalty < 45) {
+        player.politics.legitimacy = clamp(player.politics.legitimacy - 15, 0, 100);
+        player.politics.stability = clamp(player.politics.stability - 5, 0, 100);
+      } else {
+        player.politics.stability = clamp(player.politics.stability + 14, 0, 100);
+        player.politics.unrest = clamp(player.politics.unrest - 18, 0, 100);
+        player.politics.axes.civilLiberties = clamp(player.politics.axes.civilLiberties - 25, 0, 100);
+        for (const rel of Object.values(next.relations)) {
+          const t = next.countries[rel.targetId];
+          if (t && t.politics.axes.civilLiberties >= 70) rel.stance = clamp(rel.stance - 20, -100, 100);
+        }
+      }
+    }
+  } else if (notificationId === 'choice_1999_nato_invite') {
+    if (choiceId === 'join_nato') {
+      if (!player.blocs.includes('nato')) player.blocs.push('nato');
+      if (!next.blocMembers.nato.includes(next.playerId)) next.blocMembers.nato.push(next.playerId);
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 12, 0, 100);
+      if (next.relations['ussr_1990']) {
+        next.relations['ussr_1990'].stance = clamp(next.relations['ussr_1990'].stance - 15, -100, 100);
+      }
+    } else if (next.relations['ussr_1990']) {
+      next.relations['ussr_1990'].stance = clamp(next.relations['ussr_1990'].stance + 10, -100, 100);
+    }
+  } else if (notificationId === 'choice_2004_eu_invite') {
+    if (choiceId === 'join_eu') {
+      if (!player.blocs.includes('eu')) player.blocs.push('eu');
+      if (!next.blocMembers.eu.includes(next.playerId)) next.blocMembers.eu.push(next.playerId);
+      player.economy.goodsSupply = clamp(player.economy.goodsSupply + 10, 0, 100);
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 8, 0, 100);
+    }
   }
 
   next.historyLog.unshift({
@@ -861,4 +1015,26 @@ export function advanceDays(state: GameState, days: number): GameState {
     }
   }
   return current;
+}
+
+export function buildCampaignSummary(state: GameState): CampaignSummary {
+  const player = state.countries[state.playerId];
+  const snaps = state.historySnapshots ?? [];
+  const startGdpBn = snaps[0]?.gdpBn ?? player.economy.gdpBn;
+  const peakInflationPct = snaps.reduce((max, s) => Math.max(max, s.inflationPct), player.economy.inflationPct);
+  const recognitionsCount = Object.values(state.relations).filter((r) => r.recognizedPlayer).length;
+  const independentRepublicsCount = Object.values(state.republics).filter((r) => r.status === 'independent').length;
+
+  return {
+    playerName: player.name,
+    startGdpBn,
+    endGdpBn: player.economy.gdpBn,
+    peakInflationPct,
+    stability: player.politics.stability,
+    legitimacy: player.politics.legitimacy,
+    recognitionsCount,
+    independentRepublicsCount,
+    blocsJoined: [...player.blocs],
+    highlights: state.historyLog.slice(0, 8),
+  };
 }

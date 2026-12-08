@@ -201,6 +201,24 @@ export interface RecognitionPreview {
   factors: string[];
 }
 
+export interface GameSettings {
+  autoPauseOnCrisesOnly: boolean;
+  autosaveIntervalMonths: 0 | 1 | 3;
+}
+
+export interface CampaignSummary {
+  playerName: string;
+  startGdpBn: number;
+  endGdpBn: number;
+  peakInflationPct: number;
+  stability: number;
+  legitimacy: number;
+  recognitionsCount: number;
+  independentRepublicsCount: number;
+  blocsJoined: BlocId[];
+  highlights: HistoryLogEntry[];
+}
+
 export interface GameState {
   version: number;
   playerId: PlayableCountryId;

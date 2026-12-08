@@ -219,9 +219,31 @@ export function PoliticsPanel({ gameState, onApply }: Props) {
 
       {/* Editable Parties & Factions */}
       <section className="space-y-2 rounded border border-slate-700/80 bg-slate-900/60 p-3">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Parties &amp; Factions (Editable Platforms)
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Parties &amp; Factions (Editable Platforms)
+          </h3>
+          {(() => {
+            const govSeats = pol.factions.filter((f) => f.inGovernment).reduce((a, f) => a + f.seatShare, 0);
+            return (
+              <span className={`text-[10px] font-semibold ${govSeats >= 50 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                Gov: {govSeats}% {govSeats >= 50 ? '(Majority)' : '(Minority)'}
+              </span>
+            );
+          })()}
+        </div>
+
+        {/* Visual Coalition Seat Bar */}
+        <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          {pol.factions.map((f) => (
+            <div
+              key={f.id}
+              title={`${f.shortName}: ${f.seatShare}% (${f.inGovernment ? 'Gov' : 'Opp'})`}
+              style={{ width: `${Math.max(2, f.seatShare)}%` }}
+              className={f.inGovernment ? 'border-r border-slate-950 bg-emerald-500/80' : 'border-r border-slate-950 bg-slate-600/70'}
+            />
+          ))}
+        </div>
         <div className="space-y-2">
           {pol.factions.map((f) => (
             <div key={f.id} className="rounded border border-slate-800 bg-slate-950/60 p-2">

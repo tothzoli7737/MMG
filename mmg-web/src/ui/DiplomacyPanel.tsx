@@ -30,9 +30,22 @@ const BLOC_LABELS: { id: BlocId; name: string }[] = [
 
 export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
   const [tab, setTab] = useState<'bilateral' | 'blocs' | 'republics'>('bilateral');
+  const [filter, setFilter] = useState<'all' | 'partners' | 'hostile'>('all');
   const player = gameState.countries[gameState.playerId];
-  const relations = Object.values(gameState.relations).sort((a, b) => b.stance - a.stance);
-  const recognizedCount = relations.filter((r) => r.recognizedPlayer).length;
+  const allRelations = Object.values(gameState.relations).sort((a, b) => b.stance - a.stance);
+  const recognizedCount = allRelations.filter((r) => r.recognizedPlayer).length;
+  const tradeCount = allRelations.filter((r) => r.tradePact).length;
+  const energyCount = allRelations.filter((r) => r.energyDeal).length;
+  const guaranteeCount = allRelations.filter((r) => r.securityGuarantee).length;
+  const hostileCount = allRelations.filter(
+    (r) => r.atWar || r.sanctionsOnTarget || r.sanctionsFromTarget || r.blockadeFromTarget || r.blockadeOnTarget
+  ).length;
+
+  const relations = allRelations.filter((r) => {
+    if (filter === 'partners') return r.recognizedPlayer || r.tradePact || r.energyDeal || r.securityGuarantee;
+    if (filter === 'hostile') return r.atWar || r.sanctionsOnTarget || r.sanctionsFromTarget || r.blockadeFromTarget || r.stance < -20;
+    return true;
+  });
 
   return (
     <div className="space-y-3 text-xs text-slate-200">
@@ -65,6 +78,27 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
 
       {tab === 'bilateral' && (
         <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 rounded border border-slate-800 bg-slate-950/70 px-2.5 py-1.5 text-[10px] text-slate-300">
+            <span>
+              Trade <strong className="text-teal-300">{tradeCount}</strong> · Energy{' '}
+              <strong className="text-sky-300">{energyCount}</strong> · Guarantees{' '}
+              <strong className="text-indigo-300">{guaranteeCount}</strong> · Hostile{' '}
+              <strong className="text-rose-300">{hostileCount}</strong>
+            </span>
+            <div className="flex gap-1">
+              {(['all', 'partners', 'hostile'] as const).map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded px-1.5 py-0.5 capitalize ${
+                    filter === f ? 'bg-amber-500 text-slate-950 font-semibold' : 'bg-slate-800 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
           {relations.map((rel) => {
             const target = gameState.countries[rel.targetId];
             if (!target) return null;

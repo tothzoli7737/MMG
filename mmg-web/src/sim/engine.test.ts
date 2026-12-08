@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, isLeapYear, toIsoDate } from './calendar';
 import { createInitialGameState } from './initialData';
-import { advanceDays, getEconomyBreakdown, resolveEventChoice } from './engine';
+import { advanceDays, buildCampaignSummary, getEconomyBreakdown, resolveEventChoice } from './engine';
 import {
   applyOrLeaveBloc,
   createCustomFaction,
@@ -148,5 +148,26 @@ describe('multi-year headless simulation stability', () => {
     expect(state.historySnapshots.length).toBeGreaterThan(12);
     expect(state.triggeredEventIds).toContain('evt_1990_03_baltic_wave');
     expect(state.triggeredEventIds).toContain('evt_1990_08_gulf_shock');
+  });
+
+  it('triggers dynamic regime crisis on collapse and builds campaign summary', () => {
+    let state = createInitialGameState('ussr_1990');
+    state.countries['ussr_1990'].politics.stability = 12;
+    state.countries['ussr_1990'].politics.unrest = 92;
+
+    state = advanceDays(state, 31);
+    const coupCrisis = state.notifications.find((n) => n.id.startsWith('choice_dynamic_coup_'));
+    expect(coupCrisis).toBeDefined();
+    expect(coupCrisis?.requiresDecision).toBe(true);
+
+    if (coupCrisis) {
+      state = resolveEventChoice(state, coupCrisis.id, 'democratic_reset');
+      expect(state.countries['ussr_1990'].politics.axes.electoralSystem).toBe('multiparty');
+      expect(state.countries['ussr_1990'].politics.stability).toBeGreaterThan(20);
+    }
+
+    const summary = buildCampaignSummary(state);
+    expect(summary.playerName).toBe('Soviet Union');
+    expect(summary.highlights.length).toBeGreaterThan(0);
   });
 });

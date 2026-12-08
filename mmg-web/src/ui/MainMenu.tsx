@@ -8,6 +8,7 @@ interface Props {
   onLoadSave: (slot: SaveSlot) => void;
   onImportJson: (file: File) => void;
   onDeleteSave: (id: string) => void;
+  onOpenSettings: () => void;
 }
 
 export function MainMenu({
@@ -16,6 +17,7 @@ export function MainMenu({
   onLoadSave,
   onImportJson,
   onDeleteSave,
+  onOpenSettings,
 }: Props) {
   const [view, setView] = useState<'home' | 'new' | 'load' | 'credits'>('home');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -64,6 +66,12 @@ export function MainMenu({
               className="w-full rounded-lg bg-slate-800 px-5 py-3 text-left font-semibold transition hover:bg-slate-700"
             >
               Load Saved Game / Import JSON ({saves.length})
+            </button>
+            <button
+              onClick={onOpenSettings}
+              className="w-full rounded-lg bg-slate-800 px-5 py-3 text-left font-semibold transition hover:bg-slate-700"
+            >
+              Settings
             </button>
             <button
               onClick={() => setView('credits')}

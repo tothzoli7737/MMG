@@ -11,6 +11,7 @@ import {
   Play,
   Save,
   Search,
+  Settings,
   SkipBack,
   SkipForward,
   Volume2,
@@ -23,13 +24,15 @@ import { deleteSave, listSaves, saveGame, validateImportedSave, type SaveSlot } 
 import { formatSimDate } from './sim/calendar';
 import { advanceDays, resolveEventChoice } from './sim/engine';
 import { createInitialGameState } from './sim/initialData';
-import type { ActionResult, GameState, PlayableCountryId, SpeedSetting } from './sim/types';
+import type { ActionResult, GameSettings, GameState, NotificationCategory, PlayableCountryId, SpeedSetting } from './sim/types';
+import { CampaignSummaryModal } from './ui/CampaignSummaryModal';
 import { DiplomacyPanel } from './ui/DiplomacyPanel';
 import { EconomyPanel } from './ui/EconomyPanel';
 import { InspectorDrawer } from './ui/InspectorDrawer';
 import { MainMenu } from './ui/MainMenu';
 import { MapModeSwitch } from './ui/MapModeSwitch';
 import { PoliticsPanel } from './ui/PoliticsPanel';
+import { loadGameSettings, saveGameSettings, SettingsModal } from './ui/SettingsModal';
 
 type ActiveTab = 'politics' | 'diplomacy' | 'economy' | 'events' | null;
 
@@ -51,7 +54,15 @@ export function App() {
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [audioState, setAudioState] = useState(() => audioManager.getState());
   const [audioOpen, setAudioOpen] = useState(false);
+  const [settings, setSettings] = useState<GameSettings>(() => loadGameSettings());
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [eventFilter, setEventFilter] = useState<'all' | NotificationCategory>('all');
   const lastNotifIdRef = useRef<string | null>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const workerReqIdRef = useRef(0);
+  const workerBusyRef = useRef(false);
+  const latestStateRef = useRef<GameState | null>(null);
+  latestStateRef.current = gameState;
 
   useEffect(() => {
     return audioManager.subscribe(() => setAudioState(audioManager.getState()));
@@ -84,30 +95,56 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
-  // Fixed-step clock loop (1x..10x game days per second)
+  // Initialize simulation Web Worker
+  useEffect(() => {
+    if (typeof Worker === 'undefined') return;
+    const worker = new Worker(new URL('./sim/simWorker.ts', import.meta.url), { type: 'module' });
+    worker.onmessage = (e: MessageEvent<{ id: number; state: GameState }>) => {
+      workerBusyRef.current = false;
+      setGameState((prev) => {
+        if (!prev) return prev;
+        return e.data.state;
+      });
+    };
+    workerRef.current = worker;
+    return () => {
+      worker.terminate();
+      workerRef.current = null;
+    };
+  }, []);
+
+  // Fixed-step clock loop (1x..10x game days per second, offloaded to Web Worker when available)
   useEffect(() => {
     if (!gameState || gameState.speed === 0) return;
     const speed = gameState.speed;
-    const tickMs = speed >= 5 ? 200 : 250; // 4-5 UI updates/sec max
+    const tickMs = speed >= 5 ? 200 : 250;
     const daysPerTick = Math.max(1, Math.round((speed * tickMs) / 1000));
 
     const timer = window.setInterval(() => {
-      setGameState((prev) => {
-        if (!prev || prev.speed === 0) return prev;
-        return advanceDays(prev, daysPerTick);
-      });
+      const current = latestStateRef.current;
+      if (!current || current.speed === 0) return;
+      if (workerRef.current) {
+        if (workerBusyRef.current) return;
+        workerBusyRef.current = true;
+        workerReqIdRef.current += 1;
+        workerRef.current.postMessage({ id: workerReqIdRef.current, state: current, days: daysPerTick });
+      } else {
+        setGameState((prev) => (prev && prev.speed !== 0 ? advanceDays(prev, daysPerTick) : prev));
+      }
     }, tickMs);
 
     return () => window.clearInterval(timer);
   }, [gameState?.speed]);
 
-  // Rolling monthly autosave
+  // Rolling autosave (respecting Settings cadence)
   useEffect(() => {
     if (!gameState || gameState.dayCount === 0 || gameState.date.day !== 1) return;
+    if (settings.autosaveIntervalMonths === 0) return;
+    if (settings.autosaveIntervalMonths === 3 && (gameState.date.month - 1) % 3 !== 0) return;
     saveGame('autosave_latest', 'Autosave', gameState, true)
       .then(() => listSaves().then(setSaves))
       .catch(() => {});
-  }, [gameState?.dayCount]);
+  }, [gameState?.dayCount, settings.autosaveIntervalMonths]);
 
   // Keyboard shortcuts (Space = pause/resume)
   useEffect(() => {
@@ -217,9 +254,12 @@ export function App() {
     }
     if (lastNotifIdRef.current && lastNotifIdRef.current !== latestNotif.id) {
       audioManager.playNotification();
+      if (!settings.autoPauseOnCrisesOnly && latestNotif.severity !== 'info') {
+        setGameState((prev) => (prev ? { ...prev, speed: 0 } : prev));
+      }
     }
     lastNotifIdRef.current = latestNotif.id;
-  }, [latestNotif?.id]);
+  }, [latestNotif?.id, settings.autoPauseOnCrisesOnly]);
 
   if (geoError) {
     return (
@@ -239,20 +279,33 @@ export function App() {
 
   if (!gameState) {
     return (
-      <MainMenu
-        saves={saves}
-        onStartNew={handleStartNew}
-        onLoadSave={(slot) => {
-          setGameState({ ...structuredClone(slot.state), speed: 0 });
-          setSelectedEntityId(slot.state.playerId);
-          void audioManager.playIfUnmuted();
-        }}
-        onImportJson={handleImportJson}
-        onDeleteSave={async (id) => {
-          await deleteSave(id);
-          setSaves(await listSaves());
-        }}
-      />
+      <>
+        <MainMenu
+          saves={saves}
+          onStartNew={handleStartNew}
+          onLoadSave={(slot) => {
+            setGameState({ ...structuredClone(slot.state), speed: 0 });
+            setSelectedEntityId(slot.state.playerId);
+            void audioManager.playIfUnmuted();
+          }}
+          onImportJson={handleImportJson}
+          onDeleteSave={async (id) => {
+            await deleteSave(id);
+            setSaves(await listSaves());
+          }}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
+        {settingsOpen && (
+          <SettingsModal
+            settings={settings}
+            onChange={(next) => {
+              setSettings(next);
+              saveGameSettings(next);
+            }}
+            onClose={() => setSettingsOpen(false)}
+          />
+        )}
+      </>
     );
   }
 
@@ -348,6 +401,14 @@ export function App() {
             title="Export JSON Save"
           >
             <Download className="h-3.5 w-3.5" />
+          </button>
+          <button
+            onClick={() => setSettingsOpen(true)}
+            className="rounded bg-slate-800 p-1.5 hover:bg-slate-700"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <Settings className="h-3.5 w-3.5" />
           </button>
 
           {/* Audio / Music Controls */}
@@ -519,16 +580,46 @@ export function App() {
               )}
               {activeTab === 'events' && (
                 <div className="space-y-2.5 text-xs">
-                  {gameState.notifications.map((n) => (
-                    <div key={n.id} className="rounded border border-slate-800 bg-slate-950/70 p-2.5">
-                      <div className="flex justify-between text-[10px] text-slate-400">
-                        <span className="uppercase">{n.category}</span>
-                        <span>{formatSimDate(n.date)}</span>
+                  <div className="flex flex-wrap gap-1">
+                    {(['all', 'crisis', 'political', 'diplomatic', 'economic'] as const).map((cat) => (
+                      <button
+                        key={cat}
+                        onClick={() => setEventFilter(cat)}
+                        className={`rounded px-2 py-0.5 text-[10px] capitalize ${
+                          eventFilter === cat
+                            ? 'bg-amber-500 font-semibold text-slate-950'
+                            : 'bg-slate-800 text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                  {gameState.notifications
+                    .filter((n) => eventFilter === 'all' || n.category === eventFilter)
+                    .map((n) => (
+                      <div key={n.id} className="rounded border border-slate-800 bg-slate-950/70 p-2.5">
+                        <div className="flex justify-between text-[10px] text-slate-400">
+                          <span className="uppercase">{n.category}</span>
+                          <span>{formatSimDate(n.date)}</span>
+                        </div>
+                        <div className="mt-0.5 font-semibold text-slate-100">{n.title}</div>
+                        <p className="mt-1 text-slate-300">{n.body}</p>
+                        {n.affectedIds.length > 0 && (
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {n.affectedIds.map((eid) => (
+                              <button
+                                key={eid}
+                                onClick={() => focusEntity(eid)}
+                                className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-sky-300 hover:bg-slate-700"
+                              >
+                                {geo.entitiesById[eid]?.common_name ?? eid}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                      <div className="mt-0.5 font-semibold text-slate-100">{n.title}</div>
-                      <p className="mt-1 text-slate-300">{n.body}</p>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               )}
             </div>
@@ -560,24 +651,6 @@ export function App() {
               {toast.text}
             </div>
           )}
-
-          {/* Arc completion banner */}
-          {gameState.arcCompleted && !gameState.endlessMode && (
-            <div className="absolute top-12 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-amber-500/50 bg-slate-900/95 px-5 py-3 text-center shadow-2xl">
-              <div className="text-sm font-bold text-amber-300">1990–2005 Core Arc Complete</div>
-              <p className="mt-1 text-xs text-slate-300">
-                Continue in Endless Sandbox mode to simulate past 2005?
-              </p>
-              <button
-                onClick={() =>
-                  setGameState((prev) => (prev ? { ...prev, endlessMode: true } : prev))
-                }
-                className="mt-2 rounded bg-amber-500 px-3 py-1 text-xs font-semibold text-slate-950 hover:bg-amber-400"
-              >
-                Enable Endless Sandbox
-              </button>
-            </div>
-          )}
         </main>
 
         {/* Right Contextual Inspector */}
@@ -588,6 +661,28 @@ export function App() {
           onApply={handleApplyAction}
         />
       </div>
+
+      {settingsOpen && (
+        <SettingsModal
+          settings={settings}
+          onChange={(next) => {
+            setSettings(next);
+            saveGameSettings(next);
+          }}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
+      {gameState.arcCompleted && !gameState.endlessMode && !pendingCrisis && (
+        <CampaignSummaryModal
+          gameState={gameState}
+          onContinueEndless={() =>
+            setGameState((prev) => (prev ? { ...prev, endlessMode: true } : prev))
+          }
+          onExportJson={handleExportJson}
+          onMainMenu={() => setGameState(null)}
+        />
+      )}
 
       {/* Interactive Crisis Modal (forces decision when critical event triggers) */}
       {pendingCrisis && (
