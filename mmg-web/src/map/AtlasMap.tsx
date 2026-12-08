@@ -134,29 +134,57 @@ export function AtlasMap({
 
   const isGermanyUnified = !gameState.countries['east_germany_1990'];
   const isUssrDissolved = gameState.triggeredEventIds.includes('evt_ussr_dissolved');
+  const isYugoslaviaDissolved = !gameState.countries['yugoslavia_1990'];
+  const isCzechoslovakiaDissolved = !gameState.countries['czechoslovakia_1990'];
   const independentRepIdsKey = Object.values(gameState.republics)
     .filter((r) => r.status === 'independent' && r.id !== 'lithuania_1990')
     .map((r) => r.id)
     .sort()
     .join(',');
+  const activeWorldSuccessorIds = useMemo(() => {
+    return [
+      'slovenia_1991',
+      'croatia_1991',
+      'macedonia_1991',
+      'bosnia_1992',
+      'fr_yugoslavia_1992',
+      'czech_republic_1993',
+      'slovakia_1993',
+    ].filter((id) => Boolean(gameState.countries[id]));
+  }, [isYugoslaviaDissolved, isCzechoslovakiaDissolved, gameState.countries]);
 
   const visibleLabels = useMemo(() => {
     const indepSet = new Set(independentRepIdsKey ? independentRepIdsKey.split(',') : []);
+    const activeWorldSet = new Set(activeWorldSuccessorIds);
     const baseLabels = geo.labels.filter((l) => {
       const eid = l.properties.entity_id;
       if (eid === 'east_germany_1990' && isGermanyUnified) return false;
       if (eid === 'ussr_1990' && isUssrDissolved) return false;
+      if (eid === 'yugoslavia_1990' && isYugoslaviaDissolved) return false;
+      if (eid === 'czechoslovakia_1990' && isCzechoslovakiaDissolved) return false;
       return true;
     });
     const activeRepLabels = geo.republicLabels.filter((l) => indepSet.has(l.properties.entity_id));
-    const combined = [...baseLabels, ...activeRepLabels];
+    const activeWorldLabels = geo.worldSuccessorLabels.filter((l) => activeWorldSet.has(l.properties.entity_id));
+    const combined = [...baseLabels, ...activeRepLabels, ...activeWorldLabels];
 
     return combined.filter((l) => {
       if (zoom < 2.6) return l.properties.priority === 1 && l.properties.min_zoom <= 2.5;
       if (zoom < 4.2) return l.properties.min_zoom <= 4.0;
       return l.properties.min_zoom <= zoom + 0.5;
     });
-  }, [geo.labels, geo.republicLabels, zoom, isGermanyUnified, isUssrDissolved, independentRepIdsKey]);
+  }, [
+    geo.labels,
+    geo.republicLabels,
+    geo.worldSuccessorLabels,
+    zoom,
+    isGermanyUnified,
+    isUssrDissolved,
+    isYugoslaviaDissolved,
+    isCzechoslovakiaDissolved,
+    independentRepIdsKey,
+    activeWorldSuccessorIds,
+  ]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -196,6 +224,7 @@ export function AtlasMap({
       map.addSource('lakes', { type: 'geojson', data: geo.lakes });
       map.addSource('countries', { type: 'geojson', data: geo.boundaries, promoteId: 'entity_id' });
       map.addSource('republics', { type: 'geojson', data: geo.sovietRepublics, promoteId: 'entity_id' });
+      map.addSource('world-successors', { type: 'geojson', data: geo.worldSuccessors, promoteId: 'entity_id' });
       map.addSource('overlays', { type: 'geojson', data: geo.overlays, promoteId: 'entity_id' });
       map.addSource('capitals', { type: 'geojson', data: geo.capitals });
 
@@ -260,6 +289,28 @@ export function AtlasMap({
         paint: {
           'line-color': '#334155',
           'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.9, 6, 1.8],
+        },
+      });
+
+      map.addLayer({
+        id: 'world-successors-fill',
+        type: 'fill',
+        source: 'world-successors',
+        filter: ['in', ['get', 'entity_id'], ['literal', []]],
+        paint: {
+          'fill-color': '#dcd6c8',
+          'fill-opacity': 0.9,
+        },
+      });
+
+      map.addLayer({
+        id: 'world-successors-border',
+        type: 'line',
+        source: 'world-successors',
+        filter: ['in', ['get', 'entity_id'], ['literal', []]],
+        paint: {
+          'line-color': '#475569',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.7, 6, 1.6],
         },
       });
 
@@ -348,6 +399,10 @@ export function AtlasMap({
             return repEid;
           }
         }
+        const worldSuccHits = map.queryRenderedFeatures(point, { layers: ['world-successors-fill'] });
+        if (worldSuccHits.length > 0) {
+          return String(worldSuccHits[0].properties?.entity_id ?? '');
+        }
         const countryHits = map.queryRenderedFeatures(point, { layers: ['countries-fill'] });
         if (countryHits.length > 0) {
           return String(countryHits[0].properties?.entity_id ?? '');
@@ -413,6 +468,12 @@ export function AtlasMap({
       if (isUssrDissolved && eid === 'ussr_1990') {
         return false;
       }
+      if (isYugoslaviaDissolved && eid === 'yugoslavia_1990') {
+        return false;
+      }
+      if (isCzechoslovakiaDissolved && eid === 'czechoslovakia_1990') {
+        return false;
+      }
       return true;
     });
 
@@ -424,7 +485,7 @@ export function AtlasMap({
       type: 'FeatureCollection',
       features: filteredFeatures,
     });
-  }, [mapReady, geo, isGermanyUnified, isUssrDissolved]);
+  }, [mapReady, geo, isGermanyUnified, isUssrDissolved, isYugoslaviaDissolved, isCzechoslovakiaDissolved]);
 
   // Dynamic map styling from live gameState & mapMode
   useEffect(() => {
@@ -433,6 +494,10 @@ export function AtlasMap({
 
     map.setPaintProperty('countries-fill', 'fill-color', buildCountryColorExpression(gameState, mapMode, geo));
     map.setPaintProperty('republics-fill', 'fill-color', buildRepublicColorExpression(gameState, mapMode));
+
+    map.setFilter('world-successors-fill', ['in', ['get', 'entity_id'], ['literal', activeWorldSuccessorIds]]);
+    map.setFilter('world-successors-border', ['in', ['get', 'entity_id'], ['literal', activeWorldSuccessorIds]]);
+    map.setPaintProperty('world-successors-fill', 'fill-color', buildCountryColorExpression(gameState, mapMode, geo));
 
     const indepIds = independentRepIdsKey ? independentRepIdsKey.split(',') : [];
     map.setFilter('republics-sovereign-border', ['in', ['get', 'entity_id'], ['literal', indepIds]]);

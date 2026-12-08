@@ -862,7 +862,93 @@ function checkDynamicHistoricalEvents(state: GameState): void {
     }
   }
 
-  // 6b. 1999 & 2004 NATO/EU Accession Windows
+  // 6b. 1992 Yugoslavia Breakup & 1993 Czechoslovakia Split
+  if (iso >= '1992-04-27' && triggerOnce('evt_1992_yugoslavia_breakup')) {
+    const yugo = state.countries['yugoslavia_1990'];
+    if (yugo) {
+      const isLtIndep = state.republics['lithuania_1990']?.status === 'independent';
+      const specs = [
+        { id: 'slovenia_1991', name: 'Slovenia', gdp: 12.6, pop: 2.0, lib: 82, power: 22 },
+        { id: 'croatia_1991', name: 'Croatia', gdp: 18.0, pop: 4.8, lib: 66, power: 36 },
+        { id: 'bosnia_1992', name: 'Bosnia and Herzegovina', gdp: 6.5, pop: 4.4, lib: 52, power: 28 },
+        { id: 'macedonia_1991', name: 'North Macedonia', gdp: 4.2, pop: 2.0, lib: 68, power: 18 },
+        { id: 'fr_yugoslavia_1992', name: 'FR Yugoslavia', gdp: 28.0, pop: 10.6, lib: 38, power: 48 },
+      ];
+      for (const s of specs) {
+        state.countries[s.id] = makeDefaultTier1Country(s.id, s.name, {
+          gdpBn: s.gdp,
+          popM: s.pop,
+          growth: -8.0,
+          inflation: 45,
+          unemp: 16,
+          debtBn: s.gdp * 0.3,
+          power: s.power,
+          liberties: s.lib,
+          ownership: 'mixed',
+          blocs: [],
+          infraScore: 52,
+        });
+        state.relations[s.id] = makeRelation(s.id, 15, {
+          recognizedPlayer: state.playerId === 'ussr_1990' || isLtIndep,
+        });
+      }
+      delete state.countries['yugoslavia_1990'];
+      delete state.relations['yugoslavia_1990'];
+      pushNotification(state, {
+        id: 'evt_yugoslavia_breakup_notif',
+        title: 'Breakup of Yugoslavia',
+        body: 'Slovenia, Croatia, Bosnia and Herzegovina, and North Macedonia emerge as independent states alongside the Federal Republic of Yugoslavia.',
+        category: 'political',
+        severity: 'warning',
+        affectedIds: ['slovenia_1991', 'croatia_1991', 'bosnia_1992', 'fr_yugoslavia_1992'],
+        requiresDecision: false,
+        resolved: true,
+      });
+    }
+  }
+
+  if (iso >= '1993-01-01' && triggerOnce('evt_1993_czechoslovakia_split')) {
+    const cz = state.countries['czechoslovakia_1990'];
+    if (cz) {
+      const isLtIndep = state.republics['lithuania_1990']?.status === 'independent';
+      const specs = [
+        { id: 'czech_republic_1993', name: 'Czech Republic', gdp: 35.0, pop: 10.3, lib: 86, power: 32 },
+        { id: 'slovakia_1993', name: 'Slovakia', gdp: 14.5, pop: 5.3, lib: 76, power: 24 },
+      ];
+      for (const s of specs) {
+        state.countries[s.id] = makeDefaultTier1Country(s.id, s.name, {
+          gdpBn: s.gdp,
+          popM: s.pop,
+          growth: 1.5,
+          inflation: 12,
+          unemp: 4.5,
+          debtBn: s.gdp * 0.2,
+          power: s.power,
+          liberties: s.lib,
+          ownership: 'mixed',
+          blocs: [],
+          infraScore: 62,
+        });
+        state.relations[s.id] = makeRelation(s.id, 28, {
+          recognizedPlayer: state.playerId === 'ussr_1990' || isLtIndep,
+        });
+      }
+      delete state.countries['czechoslovakia_1990'];
+      delete state.relations['czechoslovakia_1990'];
+      pushNotification(state, {
+        id: 'evt_czechoslovakia_split_notif',
+        title: 'Velvet Divorce: Czech Republic & Slovakia',
+        body: 'Czechoslovakia peacefully dissolves into the Czech Republic and Slovakia.',
+        category: 'political',
+        severity: 'info',
+        affectedIds: ['czech_republic_1993', 'slovakia_1993'],
+        requiresDecision: false,
+        resolved: true,
+      });
+    }
+  }
+
+  // 6c. 1999 & 2004 NATO/EU Accession Windows
   if (iso >= '1999-03-12' && triggerOnce('evt_1999_nato_window')) {
     const lt = state.countries['lithuania_1990'];
     const ltRep = state.republics['lithuania_1990'];

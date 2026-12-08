@@ -12,8 +12,11 @@ import {
 } from './engine';
 import {
   applyOrLeaveBloc,
+  callReferendum,
   createCustomFaction,
+  declareOrEndWar,
   enactConstitution,
+  negotiatePeaceTreaty,
   negotiateRepublic,
   orderSecurityCrackdown,
   previewBlocEligibility,
@@ -217,5 +220,54 @@ describe('multi-year headless simulation stability', () => {
       expect(lt.countries['russia_1991']?.name).toBe('Russia');
       expect(lt.relations['brazil_1990']?.recognizedPlayer).toBe(true);
     }
+  });
+
+  it('uses distinct 1990 baselines, supports referendums, faction splits, peace treaties, and world splits', () => {
+    let lt = createInitialGameState('lithuania_1990', 19900311, [
+      { id: 'brazil_1990', common_name: 'Brazil', selectable: true },
+      { id: 'india_1990', common_name: 'India', selectable: true },
+    ]);
+    expect(lt.countries['brazil_1990']?.economy.gdpBn).toBeGreaterThan(400);
+    expect(lt.countries['india_1990']?.economy.populationM).toBeGreaterThan(800);
+
+    // Referendum
+    const ref = callReferendum(lt, 'sovereignty_mandate');
+    expect(ref.result.ok).toBe(true);
+    expect(ref.state.countries['lithuania_1990'].politics.legitimacy).toBeGreaterThan(
+      lt.countries['lithuania_1990'].politics.legitimacy
+    );
+
+    // Faction 180-degree pivot splinter
+    const ussr = createInitialGameState('ussr_1990');
+    const pivot = shiftFactionPlatform(ussr, 'cpsu_hardliners', {
+      ownership: 'private',
+      libertiesTarget: 90,
+    });
+    expect(pivot.result.ok).toBe(true);
+    expect(pivot.state.countries['ussr_1990'].politics.factions.some((f) => f.shortName.includes('-Trad'))).toBe(true);
+
+    // Peace treaty reparations
+    let warState = declareOrEndWar(ussr, 'turkey_1990', true).state;
+    warState.relations['turkey_1990'].warScore = 25;
+    const prevTreas = warState.countries['ussr_1990'].economy.treasuryBn;
+    const peace = negotiatePeaceTreaty(warState, 'turkey_1990', 'reparations');
+    expect(peace.result.ok).toBe(true);
+    expect(peace.state.relations['turkey_1990'].atWar).toBe(false);
+    expect(peace.state.countries['ussr_1990'].economy.treasuryBn).toBeGreaterThan(prevTreas);
+
+    // Yugoslavia & Czechoslovakia splits by 1993-02
+    let world = createInitialGameState('lithuania_1990');
+    for (let i = 0; i < 36; i++) {
+      world = advanceDays(world, 31);
+      for (const n of world.notifications) {
+        if (n.requiresDecision && !n.resolved && n.choices?.length) {
+          world = resolveEventChoice(world, n.id, n.choices[0].id);
+        }
+      }
+    }
+    expect(world.countries['yugoslavia_1990']).toBeUndefined();
+    expect(world.countries['slovenia_1991']?.name).toBe('Slovenia');
+    expect(world.countries['czechoslovakia_1990']).toBeUndefined();
+    expect(world.countries['czech_republic_1993']?.name).toBe('Czech Republic');
   });
 });

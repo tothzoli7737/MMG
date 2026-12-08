@@ -1,3 +1,4 @@
+import { BASELINE_1990_BY_ID } from './baseline1990';
 import { START_DATE } from './calendar';
 import type {
   BilateralRelation,
@@ -383,22 +384,25 @@ export function ensureRegistryCountries(
     if (ent.id === next.playerId) continue;
     if (DORMANT_SUCCESSOR_IDS.has(ent.id)) continue;
     if (!next.countries[ent.id]) {
+      const b = BASELINE_1990_BY_ID[ent.id];
       next.countries[ent.id] = {
         ...makeDefaultTier1Country(ent.id, ent.common_name, {
-          gdpBn: 18,
-          popM: 8.0,
-          growth: 2.0,
-          inflation: 6.0,
-          unemp: 6.5,
-          debtBn: 6,
-          power: 22,
-          liberties: 55,
-          ownership: 'mixed',
+          gdpBn: b?.gdpBn ?? 14,
+          popM: b?.popM ?? 6.5,
+          growth: b?.growth ?? 2.0,
+          inflation: b?.inflation ?? 6.5,
+          unemp: b?.unemp ?? 7.0,
+          debtBn: b?.debtBn ?? 5,
+          power: b?.power ?? 20,
+          nuclear: b?.nuclear,
+          liberties: b?.liberties ?? 55,
+          ownership: b?.ownership ?? 'mixed',
           blocs: [],
-          infraScore: 52,
+          infraScore: b?.infraScore ?? 50,
         }),
         tier: 'tier2',
       };
+      next.countries[ent.id].economy.dataNote = b?.note ?? '1990 baseline estimate for unreported/smaller state.';
     }
     if (!next.relations[ent.id]) {
       next.relations[ent.id] = makeRelation(ent.id, 5, {

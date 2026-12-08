@@ -47,9 +47,11 @@ export interface LoadedGeographyBundle {
   unifiedGermanyFeature: GeoJSON.Feature | null;
   overlays: GeoJSON.FeatureCollection;
   sovietRepublics: GeoJSON.FeatureCollection;
+  worldSuccessors: GeoJSON.FeatureCollection;
   capitals: GeoJSON.FeatureCollection;
   labels: LabelPointFeature[];
   republicLabels: LabelPointFeature[];
+  worldSuccessorLabels: LabelPointFeature[];
   entitiesById: Record<string, EntityRecord>;
   searchableEntities: EntityRecord[];
 }
@@ -69,6 +71,16 @@ export const SOVIET_REPUBLIC_IDS = new Set([
   'kyrgyzstan_1991',
   'estonia_1991',
   'latvia_1991',
+]);
+
+export const WORLD_SUCCESSOR_IDS = new Set([
+  'slovenia_1991',
+  'croatia_1991',
+  'macedonia_1991',
+  'bosnia_1992',
+  'fr_yugoslavia_1992',
+  'czech_republic_1993',
+  'slovakia_1993',
 ]);
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -149,12 +161,20 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       }),
     };
 
+    const worldSuccessors: GeoJSON.FeatureCollection = {
+      type: 'FeatureCollection',
+      features: allSuccessors.features.filter((f) => {
+        const eid = (f.properties as Record<string, unknown> | null)?.entity_id;
+        return typeof eid === 'string' && WORLD_SUCCESSOR_IDS.has(eid);
+      }),
+    };
+
     const entitiesById: Record<string, EntityRecord> = {};
     for (const ent of registryJson.entities) {
       entitiesById[ent.id] = ent;
     }
     for (const ent of successorRegistryJson.entities) {
-      if (SOVIET_REPUBLIC_IDS.has(ent.id)) {
+      if (SOVIET_REPUBLIC_IDS.has(ent.id) || WORLD_SUCCESSOR_IDS.has(ent.id)) {
         entitiesById[ent.id] = ent;
       }
     }
@@ -195,6 +215,31 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       geometry: { type: 'Point', coordinates: info.coords },
     }));
 
+    const WORLD_SUCC_COORDS: Record<string, { text: string; coords: [number, number]; minZoom: number }> = {
+      slovenia_1991: { text: 'Slovenia', coords: [14.8, 46.1], minZoom: 4.5 },
+      croatia_1991: { text: 'Croatia', coords: [16.2, 45.2], minZoom: 4.2 },
+      bosnia_1992: { text: 'Bosnia', coords: [17.7, 44.0], minZoom: 4.2 },
+      macedonia_1991: { text: 'N. Macedonia', coords: [21.7, 41.6], minZoom: 4.6 },
+      fr_yugoslavia_1992: { text: 'FR Yugoslavia', coords: [20.5, 43.8], minZoom: 3.8 },
+      czech_republic_1993: { text: 'Czechia', coords: [15.5, 49.8], minZoom: 3.8 },
+      slovakia_1993: { text: 'Slovakia', coords: [19.5, 48.7], minZoom: 4.0 },
+    };
+
+    const worldSuccessorLabels: LabelPointFeature[] = Object.entries(WORLD_SUCC_COORDS).map(([eid, info]) => ({
+      type: 'Feature',
+      id: `label:${eid}`,
+      properties: {
+        id: `label:${eid}`,
+        entity_id: eid,
+        text: info.text,
+        priority: 2,
+        min_zoom: info.minZoom,
+        method: 'successor-anchor',
+        verified: true,
+      },
+      geometry: { type: 'Point', coordinates: info.coords },
+    }));
+
     return {
       land,
       lakes,
@@ -202,9 +247,11 @@ export function loadGeographyBundle(): Promise<LoadedGeographyBundle> {
       unifiedGermanyFeature,
       overlays,
       sovietRepublics,
+      worldSuccessors,
       capitals: capitalsJson,
       labels: labelsJson.features,
       republicLabels,
+      worldSuccessorLabels,
       entitiesById,
       searchableEntities,
     };

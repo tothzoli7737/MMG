@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   applyOrLeaveBloc,
   declareOrEndWar,
+  negotiatePeaceTreaty,
   negotiateRepublic,
   previewBlocEligibility,
   previewRecognition,
@@ -11,6 +12,7 @@ import {
   toggleEnergyDeal,
   toggleSanctions,
   toggleTradePact,
+  type PeaceTerm,
 } from '../sim/actions';
 import { computeSovereigntyProgress } from '../sim/engine';
 import type { ActionResult, BlocId, GameState } from '../sim/types';
@@ -263,15 +265,45 @@ export function DiplomacyPanel({ gameState, onApply, onFocusEntity }: Props) {
                   >
                     {rel.sanctionsOnTarget ? 'Lift Sanctions' : 'Sanction'}
                   </button>
-                  <button
-                    onClick={() => {
-                      const { state, result } = declareOrEndWar(gameState, rel.targetId, !rel.atWar);
-                      onApply(state, result);
-                    }}
-                    className="rounded bg-rose-900/60 px-2 py-1 text-rose-200 hover:bg-rose-800"
-                  >
-                    {rel.atWar ? 'Ceasefire' : 'War'}
-                  </button>
+                  {!rel.atWar ? (
+                    <button
+                      onClick={() => {
+                        const { state, result } = declareOrEndWar(gameState, rel.targetId, true);
+                        onApply(state, result);
+                      }}
+                      title={
+                        target.blocs.some((b) => b === 'nato' || b === 'warsaw_pact' || b === 'eu')
+                          ? 'Warning: Target has bloc allies who will impose sanctions!'
+                          : 'Initiate armed conflict'
+                      }
+                      className="rounded bg-rose-900/60 px-2 py-1 text-rose-200 hover:bg-rose-800"
+                    >
+                      War
+                    </button>
+                  ) : (
+                    <div className="mt-1 flex w-full flex-wrap gap-1 border-t border-rose-900/40 pt-1">
+                      <span className="mr-1 text-[10px] text-rose-300">Peace Terms:</span>
+                      {(
+                        [
+                          ['white_peace', 'White Peace'],
+                          ['reparations', 'Reparations (+15 WS)'],
+                          ['trade_access', 'Trade Access (+10 WS)'],
+                          ['force_recognition', 'Force Recog (+25 WS)'],
+                        ] as [PeaceTerm, string][]
+                      ).map(([term, label]) => (
+                        <button
+                          key={term}
+                          onClick={() => {
+                            const { state, result } = negotiatePeaceTreaty(gameState, rel.targetId, term);
+                            onApply(state, result);
+                          }}
+                          className="rounded bg-emerald-800/70 px-1.5 py-0.5 text-[10px] text-emerald-100 hover:bg-emerald-700"
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             );

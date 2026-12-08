@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  callReferendum,
   callSnapElection,
   createCustomFaction,
   enactConstitution,
@@ -7,6 +8,7 @@ import {
   setPolicyAxis,
   shiftFactionPlatform,
   toggleFactionInGovernment,
+  type ReferendumTopic,
 } from '../sim/actions';
 import type {
   ActionResult,
@@ -216,6 +218,32 @@ export function PoliticsPanel({ gameState, onApply }: Props) {
           >
             Crackdown (10 PC · -16 Unrest)
           </button>
+        </div>
+        <div className="space-y-1 border-t border-slate-800 pt-2">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            National Referendum (12 PC)
+          </div>
+          <div className="grid grid-cols-2 gap-1 text-[10px]">
+            {(
+              [
+                ['sovereignty_mandate', 'Sovereignty Mandate'],
+                ['confederal_union', 'Union / Confederal'],
+                ['market_transition', 'Market Reform'],
+                ['eu_nato_mandate', 'EU / NATO Mandate'],
+              ] as [ReferendumTopic, string][]
+            ).map(([topic, label]) => (
+              <button
+                key={topic}
+                onClick={() => {
+                  const { state, result } = callReferendum(gameState, topic);
+                  onApply(state, result);
+                }}
+                className="rounded bg-slate-800 px-2 py-1 text-slate-200 hover:bg-slate-700"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="text-[10px] text-slate-400">
           State axes directly govern goods supply, republic unrest, bloc eligibility (EU/NATO require Multiparty &amp; Lib ≥ 68), and election mechanics.

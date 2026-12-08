@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BarChart3,
   Bell,
   Coins,
   Download,
@@ -33,6 +34,7 @@ import { MainMenu } from './ui/MainMenu';
 import { MapModeSwitch } from './ui/MapModeSwitch';
 import { PoliticsPanel } from './ui/PoliticsPanel';
 import { loadGameSettings, saveGameSettings, SettingsModal } from './ui/SettingsModal';
+import { WorldLedgerModal } from './ui/WorldLedgerModal';
 
 type ActiveTab = 'politics' | 'diplomacy' | 'economy' | 'events' | null;
 
@@ -56,6 +58,7 @@ export function App() {
   const [audioOpen, setAudioOpen] = useState(false);
   const [settings, setSettings] = useState<GameSettings>(() => loadGameSettings());
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [ledgerOpen, setLedgerOpen] = useState(false);
   const [eventFilter, setEventFilter] = useState<'all' | NotificationCategory>('all');
   const lastNotifIdRef = useRef<string | null>(null);
   const workerRef = useRef<Worker | null>(null);
@@ -146,7 +149,7 @@ export function App() {
       .catch(() => {});
   }, [gameState?.dayCount, settings.autosaveIntervalMonths]);
 
-  // Keyboard shortcuts (Space = pause/resume)
+  // Keyboard shortcuts (Space = pause/resume, 1-4 = speeds, Esc = close modals/inspector)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!gameState) return;
@@ -160,6 +163,19 @@ export function App() {
       if (e.code === 'Space') {
         e.preventDefault();
         setGameState((prev) => (prev ? { ...prev, speed: prev.speed === 0 ? 1 : 0 } : prev));
+      } else if (e.key === '1') {
+        setGameState((prev) => (prev ? { ...prev, speed: 1 } : prev));
+      } else if (e.key === '2') {
+        setGameState((prev) => (prev ? { ...prev, speed: 2 } : prev));
+      } else if (e.key === '3') {
+        setGameState((prev) => (prev ? { ...prev, speed: 5 } : prev));
+      } else if (e.key === '4') {
+        setGameState((prev) => (prev ? { ...prev, speed: 10 } : prev));
+      } else if (e.key === 'Escape') {
+        setSettingsOpen(false);
+        setLedgerOpen(false);
+        setAudioOpen(false);
+        setSelectedEntityId(null);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -302,7 +318,7 @@ export function App() {
           }}
           onOpenSettings={() => setSettingsOpen(true)}
         />
-        {settingsOpen && (
+      {settingsOpen && (
           <SettingsModal
             settings={settings}
             onChange={(next) => {
@@ -410,6 +426,14 @@ export function App() {
             <Download className="h-3.5 w-3.5" />
           </button>
           <button
+            onClick={() => setLedgerOpen(true)}
+            className="rounded bg-slate-800 p-1.5 hover:bg-slate-700"
+            title="World Ledger"
+            aria-label="World Ledger"
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+          </button>
+          <button
             onClick={() => setSettingsOpen(true)}
             className="rounded bg-slate-800 p-1.5 hover:bg-slate-700"
             title="Settings"
@@ -434,7 +458,10 @@ export function App() {
             {audioOpen && (
               <div className="absolute top-9 right-0 z-40 w-60 space-y-2.5 rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-slate-200">Sound Controls</span>
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-200">Sound Controls</div>
+                    <div className="text-[9px] text-slate-400">Track {audioState.trackIndex + 1}/{audioState.trackCount}: Main Theme</div>
+                  </div>
                   <button
                     onClick={() => audioManager.setMuted(!audioState.muted)}
                     className={`rounded p-1 ${
@@ -668,6 +695,14 @@ export function App() {
           onApply={handleApplyAction}
         />
       </div>
+
+      {ledgerOpen && (
+        <WorldLedgerModal
+          gameState={gameState}
+          onFocusEntity={focusEntity}
+          onClose={() => setLedgerOpen(false)}
+        />
+      )}
 
       {settingsOpen && (
         <SettingsModal

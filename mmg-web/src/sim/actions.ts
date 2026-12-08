@@ -160,11 +160,34 @@ export function shiftFactionPlatform(
     faction.stances.libertiesTarget = clamp(updates.libertiesTarget, 0, 100);
   }
 
-  const popLoss = Math.min(12, Math.max(2, Math.round(shiftSeverity * 0.6)));
+  const popLoss = Math.min(14, Math.max(2, Math.round(shiftSeverity * 0.6)));
   faction.popularity = clamp(faction.popularity - popLoss, 2, 100);
   player.politics.stability = clamp(player.politics.stability - Math.round(popLoss * 0.4), 0, 100);
 
-  const msg = `${faction.shortName} shifted its platform (-${popLoss} faction popularity from ideological pivot).`;
+  let splitMsg = '';
+  if (shiftSeverity >= 10 && faction.seatShare >= 15 && player.politics.factions.length < 7) {
+    const splitSeats = Math.max(4, Math.round(faction.seatShare * 0.3));
+    const splitPop = Math.max(3, Math.round(faction.popularity * 0.3));
+    faction.seatShare = Math.max(2, faction.seatShare - splitSeats);
+    faction.popularity = Math.max(2, faction.popularity - splitPop);
+    player.politics.factions.push({
+      id: `splinter_${next.dayCount}_${player.politics.factions.length}`,
+      name: `${faction.shortName} Traditionalist Splinter`,
+      shortName: `${faction.shortName}-Trad`,
+      inGovernment: false,
+      seatShare: splitSeats,
+      popularity: splitPop,
+      stances: {
+        ownership: state.countries[state.playerId].politics.factions.find((f) => f.id === factionId)?.stances.ownership ?? 'state',
+        libertiesTarget: state.countries[state.playerId].politics.factions.find((f) => f.id === factionId)?.stances.libertiesTarget ?? 40,
+        centralization: faction.stances.centralization,
+        militaryPosture: faction.stances.militaryPosture,
+      },
+    });
+    splitMsg = ` A splinter faction (${faction.shortName}-Trad) broke away with ${splitSeats}% seats!`;
+  }
+
+  const msg = `${faction.shortName} shifted its platform (-${popLoss} faction popularity).${splitMsg}`;
   recordHistory(next, 'political', msg);
   return {
     state: next,
@@ -313,6 +336,73 @@ export function callSnapElection(state: GameState): { state: GameState; result: 
 
   const leader = [...player.politics.factions].sort((a, b) => b.seatShare - a.seatShare)[0];
   const msg = `Snap election held: ${leader?.shortName ?? 'Plurality'} led with ${leader?.seatShare ?? 0}% of seats (+8 Legitimacy, -6 Unrest).`;
+  recordHistory(next, 'political', msg);
+  return { state: next, result: { ok: true, message: msg, changes: [msg] } };
+}
+
+export type ReferendumTopic =
+  | 'sovereignty_mandate'
+  | 'confederal_union'
+  | 'market_transition'
+  | 'eu_nato_mandate';
+
+export function callReferendum(
+  state: GameState,
+  topic: ReferendumTopic
+): { state: GameState; result: ActionResult } {
+  const next = cloneForAction(state);
+  const player = next.countries[next.playerId];
+  if (player.politics.politicalCapital < 12) {
+    return { state, result: { ok: false, message: 'National referendum requires 12 Political Capital.', changes: [] } };
+  }
+  player.politics.politicalCapital -= 12;
+
+  let msg = '';
+  if (topic === 'sovereignty_mandate') {
+    const passed = player.politics.legitimacy >= 45;
+    if (passed) {
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 10, 0, 100);
+      player.politics.stability = clamp(player.politics.stability + 5, 0, 100);
+      msg = 'Sovereignty Referendum PASSED (+10 Legitimacy, +5 Stability).';
+    } else {
+      player.politics.stability = clamp(player.politics.stability - 8, 0, 100);
+      msg = 'Sovereignty Referendum failed due to low legitimacy (-8 Stability).';
+    }
+  } else if (topic === 'confederal_union') {
+    const passed = player.politics.legitimacy >= 40;
+    if (passed) {
+      player.politics.axes.centralization = 'confederal';
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 8, 0, 100);
+      for (const rep of Object.values(next.republics)) {
+        if (rep.status !== 'independent') rep.unrest = clamp(rep.unrest - 10, 0, 100);
+      }
+      msg = 'Union Referendum PASSED: Confederal mandate (-10 republic unrest, +8 Legitimacy).';
+    } else {
+      player.politics.unrest = clamp(player.politics.unrest + 8, 0, 100);
+      msg = 'Union Referendum rejected (+8 Unrest).';
+    }
+  } else if (topic === 'market_transition') {
+    player.politics.axes.ownership = 'mixed';
+    player.politics.legitimacy = clamp(player.politics.legitimacy + 5, 0, 100);
+    player.economy.goodsSupply = clamp(player.economy.goodsSupply + 6, 0, 100);
+    msg = 'Economic Reform Referendum backed a Mixed Market transition (+6 Goods Supply, +5 Legitimacy).';
+  } else {
+    const passed = player.politics.axes.civilLiberties >= 60;
+    if (passed) {
+      player.politics.legitimacy = clamp(player.politics.legitimacy + 8, 0, 100);
+      for (const rel of Object.values(next.relations)) {
+        const t = next.countries[rel.targetId];
+        if (t && (t.blocs.includes('eu') || t.blocs.includes('nato'))) {
+          rel.stance = clamp(rel.stance + 6, -100, 100);
+        }
+      }
+      msg = 'Euro-Atlantic Integration Referendum PASSED (+8 Legitimacy, +6 EU/NATO stance).';
+    } else {
+      player.politics.stability = clamp(player.politics.stability - 6, 0, 100);
+      msg = 'Integration Referendum failed while Civil Liberties < 60 (-6 Stability).';
+    }
+  }
+
   recordHistory(next, 'political', msg);
   return { state: next, result: { ok: true, message: msg, changes: [msg] } };
 }
@@ -859,16 +949,80 @@ export function declareOrEndWar(
     if (target.military.nuclearDeterrent && player.military.nuclearDeterrent) {
       player.politics.stability = clamp(player.politics.stability - 20, 0, 100);
     }
-    const msg = `Armed conflict initiated with ${target.name}!`;
+    let alliedSanctions = 0;
+    for (const bloc of target.blocs) {
+      if (bloc === 'nato' || bloc === 'warsaw_pact' || bloc === 'eu') {
+        for (const memberId of next.blocMembers[bloc] ?? []) {
+          const mRel = next.relations[memberId];
+          if (mRel && memberId !== next.playerId) {
+            mRel.sanctionsFromTarget = true;
+            mRel.tradePact = false;
+            mRel.stance = clamp(mRel.stance - 30, -100, 100);
+            alliedSanctions += 1;
+          }
+        }
+      }
+    }
+    const msg = `Armed conflict initiated with ${target.name}!${alliedSanctions > 0 ? ` (${alliedSanctions} bloc allies imposed sanctions)` : ''}`;
     recordHistory(next, 'military', msg);
     return { state: next, result: { ok: true, message: msg, changes: [msg] } };
   } else {
-    if (!rel.atWar) return { state, result: { ok: false, message: 'Not at war with this country.', changes: [] } };
-    rel.atWar = false;
-    rel.warScore = 0;
-    rel.stance = clamp(rel.stance + 25, -100, 100);
-    const msg = `Signed peace ceasefire with ${target.name}.`;
-    recordHistory(next, 'military', msg);
-    return { state: next, result: { ok: true, message: msg, changes: [msg] } };
+    return negotiatePeaceTreaty(state, targetId, 'white_peace');
   }
+}
+
+export type PeaceTerm = 'white_peace' | 'reparations' | 'force_recognition' | 'trade_access';
+
+export function negotiatePeaceTreaty(
+  state: GameState,
+  targetId: string,
+  term: PeaceTerm
+): { state: GameState; result: ActionResult } {
+  const next = cloneForAction(state);
+  const player = next.countries[next.playerId];
+  const rel = next.relations[targetId];
+  const target = next.countries[targetId];
+  if (!rel || !target || !rel.atWar) {
+    return { state, result: { ok: false, message: 'Not currently at war with this country.', changes: [] } };
+  }
+
+  if (term === 'reparations' && rel.warScore < 15) {
+    return { state, result: { ok: false, message: 'War Reparations require War Score >= +15.', changes: [] } };
+  }
+  if (term === 'force_recognition' && rel.warScore < 25) {
+    return { state, result: { ok: false, message: 'Forced Recognition & Lifting Blockade requires War Score >= +25.', changes: [] } };
+  }
+  if (term === 'trade_access' && rel.warScore < 10) {
+    return { state, result: { ok: false, message: 'Forced Trade Access requires War Score >= +10.', changes: [] } };
+  }
+
+  rel.atWar = false;
+  let msg = `Signed peace treaty with ${target.name}`;
+
+  if (term === 'reparations') {
+    const repBn = Number(Math.max(0.5, Math.min(25, target.economy.gdpBn * 0.04)).toFixed(2));
+    player.economy.treasuryBn = Number((player.economy.treasuryBn + repBn).toFixed(2));
+    msg = `Peace Treaty with ${target.name}: Collected $${repBn.toFixed(1)}B in war reparations.`;
+  } else if (term === 'force_recognition') {
+    rel.recognizedPlayer = true;
+    rel.blockadeFromTarget = false;
+    rel.sanctionsFromTarget = false;
+    player.politics.legitimacy = clamp(player.politics.legitimacy + 8, 0, 100);
+    msg = `Peace Treaty with ${target.name}: Secured formal recognition & lifted blockades (+8 Legitimacy).`;
+  } else if (term === 'trade_access') {
+    rel.tradePact = true;
+    rel.energyDeal = true;
+    msg = `Peace Treaty with ${target.name}: Secured bilateral trade & energy access.`;
+  } else if (rel.warScore <= -20) {
+    const indemnity = Number(Math.max(0.2, player.economy.gdpBn * 0.02).toFixed(2));
+    player.economy.treasuryBn = Number(Math.max(0, player.economy.treasuryBn - indemnity).toFixed(2));
+    msg = `Signed unfavorable peace with ${target.name} (-$${indemnity.toFixed(1)}B indemnity).`;
+  } else {
+    msg = `Signed white peace ceasefire with ${target.name}.`;
+  }
+
+  rel.warScore = 0;
+  rel.stance = clamp(rel.stance + 25, -100, 100);
+  recordHistory(next, 'military', msg);
+  return { state: next, result: { ok: true, message: msg, changes: [msg] } };
 }
